@@ -14,18 +14,18 @@ window.AURA_DEFAULT = {
     map: "https://www.google.com/maps/search/?api=1&query=Aura+Studio+Abubakar+Block+New+Garden+Town+Lahore"
   },
   services: [
-    { id: "m-cut", sec: "Gents", cat: "Hair", name: "Haircut & styling", img: "img/px/39559315.jpg", home: true },
+    { id: "m-cut", sec: "Gents", cat: "Hair", name: "Haircut & styling", img: "img/px/32329615.jpg", home: true },
     { id: "m-fade", sec: "Gents", cat: "Hair", name: "Skin fade / taper", img: "img/px/39559268.jpg", home: true },
-    { id: "m-beard", sec: "Gents", cat: "Beard", name: "Beard shave & shaping", img: "img/px/12464838.jpg", home: true },
-    { id: "m-polish", sec: "Gents", cat: "Hair", name: "Hair polish & treatment", img: "img/px/39559262.jpg", home: false },
-    { id: "m-facial", sec: "Gents", cat: "Skin", name: "Facial, skin polish & black mask", img: "img/px/7446671.jpg", home: true },
-    { id: "m-mani", sec: "Gents", cat: "Hands & feet", name: "Manicure & pedicure", img: "img/px/14267564.jpg", home: true },
-    { id: "w-thread", sec: "Ladies", cat: "Face", name: "Threading", img: "img/px/3985323.jpg", home: true },
-    { id: "w-facial", sec: "Ladies", cat: "Skin", name: "Facial, Hydra facial & whitening", img: "img/px/3985329.jpg", home: true },
-    { id: "w-polish", sec: "Ladies", cat: "Skin", name: "Skin polish & cleansing", img: "img/px/3993290.jpg", home: true },
-    { id: "w-wax", sec: "Ladies", cat: "Body", name: "Waxing (half / full body)", img: "img/px/7750120.jpg", home: true },
-    { id: "w-mani", sec: "Ladies", cat: "Hands & feet", name: "Manicure & pedicure", img: "img/px/14267567.jpg", home: true },
-    { id: "w-makeup", sec: "Ladies", cat: "Makeup", name: "Party & bridal makeup", img: "img/px/11742218.jpg", home: true }
+    { id: "m-beard", sec: "Gents", cat: "Beard", name: "Beard shave & shaping", img: "img/px/3998419.jpg", home: true },
+    { id: "m-polish", sec: "Gents", cat: "Hair", name: "Hair polish & treatment", img: "img/px/7755473.jpg", home: false },
+    { id: "m-facial", sec: "Gents", cat: "Skin", name: "Facial, skin polish & black mask", img: "img/px/18704463.jpg", home: true },
+    { id: "m-mani", sec: "Gents", cat: "Hands & feet", name: "Manicure & pedicure", img: "img/px/34930123.jpg", home: true },
+    { id: "w-thread", sec: "Ladies", cat: "Face", name: "Threading", img: "img/px/6135628.jpg", home: true },
+    { id: "w-facial", sec: "Ladies", cat: "Skin", name: "Facial, Hydra facial & whitening", img: "img/px/12115040.jpg", home: true },
+    { id: "w-polish", sec: "Ladies", cat: "Skin", name: "Skin polish & cleansing", img: "img/px/37229309.jpg", home: true },
+    { id: "w-wax", sec: "Ladies", cat: "Body", name: "Waxing (half / full body)", img: "img/px/6763618.jpg", home: true },
+    { id: "w-mani", sec: "Ladies", cat: "Hands & feet", name: "Manicure & pedicure", img: "img/px/3997384.jpg", home: true },
+    { id: "w-makeup", sec: "Ladies", cat: "Makeup", name: "Party & bridal makeup", img: "img/px/20181205.jpg", home: true }
   ],
   deals: [
     { id: "m1", sec: "Gents", name: "Deal 1", price: 1500, items: ["Haircut", "Beard / shave", "Hair styling", "Face cleansing", "Face mask"], active: true },
