@@ -103,6 +103,7 @@ footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:
 @media(max-width:600px){.totop{right:18px;bottom:88px;width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.car .trk{animation:none}}
 .card.deal{display:flex;flex-direction:column;height:100%}.card.deal ul{flex:1}.card.deal .btn{margin-top:auto}
+#fStyNote .alert{margin-top:10px;border:1px solid #e0796a;background:rgba(224,121,106,.12);color:#ffd9d2;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}#fStyNote .alert b{color:#fff}#fStyNote .sug{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}#fStyNote .sug button{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}#fStyNote .sug button:hover{background:var(--gold);color:#120c03}
 </style>
 </head>
 <body>
@@ -212,12 +213,20 @@ function deals(sec){$$('#dealTabs button').forEach(b=>b.classList.toggle('on',b.
 $('#svcTabs').onclick=e=>{if(e.target.dataset.sec)svc(e.target.dataset.sec)};$('#dealTabs').onclick=e=>{if(e.target.dataset.sec)deals(e.target.dataset.sec)};
 function opts(){const sec=$('input[name=sec]:checked').value,home=$('input[name=type]:checked').value==='Home service';
  $('#fSvc').innerHTML='<optgroup label="Deals">'+A.deals.filter(d=>d.sec===sec&&d.active).map(d=>`<option value="d:${d.id}">${esc(d.name)} · ${rs(d.price)}</option>`).join('')+'</optgroup><optgroup label="Services">'+A.services.filter(x=>x.sec===sec&&(!home||x.home)).map(x=>`<option value="s:${x.id}">${esc(x.name)}</option>`).join('')+'</optgroup><optgroup label="Packages">'+A.packages.map(p=>`<option value="p:${p.id}">${esc(p.name)}</option>`).join('')+'</optgroup>';
- $('#fSty').innerHTML='<option value="">Any available stylist</option>'+A.staff.filter(x=>x.show&&(x.sec===sec||x.sec==='Both')&&(!home||x.home)).map(x=>`<option value="${x.id}">${esc(x.name)} · ${esc(x.role)}</option>`).join('');
+ const cur=$('#fSty').value,d=$('#fDate').value;$('#fSty').innerHTML='<option value="">Any available stylist</option>'+stList().map(x=>{const a=d&&stAway(x,d);return `<option value="${x.id}"${a?' disabled':''}>${esc(x.name)} · ${esc(x.role)}${a?' — '+a:''}</option>`}).join('');if(cur&&[...$('#fSty').options].some(o=>o.value===cur))$('#fSty').value=cur;
  $('#addrBox').style.display=home?'block':'none';$('#fAddr').required=home;styCheck()}
-function styCheck(){const id=$('#fSty').value,d=$('#fDate').value;let n='';if(id&&d){const s=A.staff.find(x=>x.id===id);const l=onLeave(s,d);if(l)n=`${s.name} is away on this date. Please pick another date or "Any available stylist".`;else if(dayOff(s,d))n=`${s.name} is off on this day of the week. Please pick another day.`}$('#fStyNote').textContent=n;return !n}
-function formInit(){$('#fDate').min=TODAY;if(!$('#fDate').value)$('#fDate').value=TODAY;$$('input[name=sec],input[name=type]').forEach(r=>r.onchange=opts);$('#fSty').onchange=styCheck;$('#fDate').onchange=styCheck;opts()}
+function stList(){const sec=$('input[name=sec]:checked').value,home=$('input[name=type]:checked').value==='Home service';return A.staff.filter(x=>x.show&&(x.sec===sec||x.sec==='Both')&&(!home||x.home))}
+function stAway(s,d){return onLeave(s,d)?'on leave':dayOff(s,d)?'day off':''}
+function fmtD(d){return new Date(d+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
+function nextFree(s,d){let t=new Date(d+'T00:00');for(let i=1;i<=60;i++){t.setDate(t.getDate()+1);const v=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');if(!stAway(s,v))return v}return ''}
+function pickSty(id){$('#fSty').value=id;styCheck()}function pickDate(v){$('#fDate').value=v;opts()}
+function styCheck(){const id=$('#fSty').value,d=$('#fDate').value,box=$('#fStyNote');let bad=false;
+ if(id&&d){const s=A.staff.find(x=>x.id===id),a=s&&stAway(s,d);if(a){bad=true;const others=stList().filter(x=>x.id!==id&&!stAway(x,d)),nf=nextFree(s,d);
+  box.innerHTML=`<div class="alert" role="alert"><b>⚠ ${esc(s.name)} is ${a==='on leave'?'on leave':'off'} on ${fmtD(d)}.</b><div>Please book with another stylist, or choose another day.</div>${others.length?`<div class="sug">Available that day: ${others.map(x=>`<button type="button" onclick="pickSty('${x.id}')">${esc(x.name)}</button>`).join('')}<button type="button" onclick="pickSty('')">Any available stylist</button></div>`:`<div class="sug"><button type="button" onclick="pickSty('')">Any available stylist</button></div>`}${nf?`<div class="sug">Next day ${esc(s.name)} is in: <button type="button" onclick="pickDate('${nf}')">${fmtD(nf)}</button></div>`:''}</div>`}}
+ if(!bad)box.innerHTML='';return !bad}
+function formInit(){$('#fDate').min=TODAY;if(!$('#fDate').value)$('#fDate').value=TODAY;$$('input[name=sec],input[name=type]').forEach(r=>r.onchange=opts);$('#fSty').onchange=styCheck;$('#fDate').onchange=opts;opts()}
 function pre(id){const d=A.deals.find(x=>x.id===id);$(`input[name=sec][value=${d.sec}]`).checked=true;opts();$('#fSvc').value='d:'+id}
-function sendBooking(e){e.preventDefault();if(!styCheck())return false;const ph=$('#fPhone').value.replace(/\D/g,'');if(ph.length<10){alert('Please enter a valid mobile number');return false}
+function sendBooking(e){e.preventDefault();if(!styCheck()){$('#fStyNote').scrollIntoView({block:'center',behavior:'smooth'});return false}const ph=$('#fPhone').value.replace(/\D/g,'');if(ph.length<10){alert('Please enter a valid mobile number');return false}
  const sty=$('#fSty').value?A.staff.find(x=>x.id===$('#fSty').value).name:'Any available';const t=$('input[name=type]:checked').value;
  const msg=`Hi Aura Studio, I would like to book:\n• ${t} (${$('input[name=sec]:checked').value})\n• ${$('#fSvc').selectedOptions[0].text}\n• Stylist: ${sty}\n• Date: ${$('#fDate').value} at ${$('#fTime').value}\n• Name: ${$('#fName').value}\n• Mobile: ${$('#fPhone').value}${t==='Home service'?'\n• Address: '+$('#fAddr').value:''}${$('#fNote').value?'\n• Note: '+$('#fNote').value:''}`;
  window.open(wa(msg),'_blank','noopener');return false}
