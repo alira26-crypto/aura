@@ -6,6 +6,21 @@
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
 <meta name="description" content="Aura Studio, ladies and gents salon in New Garden Town, Lahore. Haircuts, fades, beard, facials, waxing, makeup, groom and bridal packages. Book by call or WhatsApp. Home service available.">
 <link rel="icon" href="img/logo.png">
+<link rel="canonical" href="https://alira26-crypto.github.io/aura/site/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b0a09">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aura Studio">
+<meta property="og:title" content="Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore">
+<meta property="og:description" content="Haircuts, fades, facials, makeup, groom & bridal packages. Book by call or WhatsApp. Home service in Lahore.">
+<meta property="og:url" content="https://alira26-crypto.github.io/aura/site/">
+<meta property="og:image" content="https://alira26-crypto.github.io/aura/site/img/px/19664872.jpg">
+<meta property="og:locale" content="en_PK">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="img/logo.png">
+<link rel="preload" as="image" href="img/px/39559315.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BeautySalon", "name": "Aura Studio", "description": "Ladies & gents salon in New Garden Town, Lahore: haircuts, fades, beard, facials, waxing, makeup, groom and bridal packages, and home service.", "url": "https://alira26-crypto.github.io/aura/site/", "image": "https://alira26-crypto.github.io/aura/site/img/px/19664872.jpg", "logo": "https://alira26-crypto.github.io/aura/site/img/logo.png", "telephone": "+92-334-9407650", "priceRange": "PKR 1,500 - 22,000", "address": {"@type": "PostalAddress", "streetAddress": "108 Abubakar Block, Raja Market, New Garden Town", "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK"}, "areaServed": "Lahore", "sameAs": ["https://www.instagram.com/officialaurastudio8055/"], "contactPoint": [{"@type": "ContactPoint", "telephone": "+92-334-9407650", "contactType": "reservations", "availableLanguage": ["en", "ur"]}, {"@type": "ContactPoint", "telephone": "+92-300-4692279", "contactType": "customer service"}]}</script>
+
 <style>
 :root{--bg:#0b0a09;--ink:#f6f1e7;--mut:#b9ae9a;--gold:#f5a623;--gold2:#ffd28a;--card:#15120e;--line:#2d261c;--cream:#ffecc8}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55}
@@ -184,7 +199,7 @@ function render(){const s=A.salon;
  ['#instaBtn','#instaBtn2','#fInsta'].forEach(x=>$(x).href=s.instagram);['#waBtn2','#fWa','#floatWa'].forEach(x=>$(x).href=wa('Hi Aura Studio!'));
  $('#careerBtn').href=wa('Hi Aura Studio, I want to apply for a job. My work:');
  $('#addr').textContent=s.address;$('#fAddrTxt').textContent=s.address;$('#phones').innerHTML=s.phones.map(p=>`<a href="tel:${p.replace(/\D/g,'')}" style="text-decoration:none">${esc(p)}</a>`).join(' · ');$('#hours').textContent=s.hours;$('#mapBtn').href=s.map;$('#yr').textContent=new Date().getFullYear();
- const I=A.images||{};if(I.hero)$('#heroBg').innerHTML=I.hero.map(u=>`<img src="${esc(u)}" alt="" onerror="this.src='img/salon.jpg'">`).join('');[['#imAbout',I.about],['#imHome',I.home],['#imVisit',I.visit]].forEach(([k,u])=>{if(u)$(k).src=u});if(I.wedding)$('#wedding').style.background=`linear-gradient(rgba(14,12,10,.86),rgba(14,12,10,.94)),url(${I.wedding}) center/cover`;
+ const I=A.images||{};if(I.hero)$('#heroBg').innerHTML=I.hero.map((u,k)=>`<img src="${esc(u)}" alt="Aura Studio salon Lahore"${k?' loading="lazy"':' fetchpriority="high"'} onerror="this.src='img/salon.jpg'">`).join('');[['#imAbout',I.about],['#imHome',I.home],['#imVisit',I.visit]].forEach(([k,u])=>{if(u)$(k).src=u});if(I.wedding)$('#wedding').style.background=`linear-gradient(rgba(14,12,10,.86),rgba(14,12,10,.94)),url(${I.wedding}) center/cover`;
  $('#homeNote').textContent=(A.settings&&A.settings.homeNote)||'';
  svc('Gents');deals('Gents');ticker();carousel();heroSlider();heroText();
  $('#pkList').innerHTML=A.packages.map(p=>`<div class="card pk"><h3 style="font-size:26px">${esc(p.name)}</h3><div class="price">${p.price?rs(p.price):`<small style="font-size:18px;color:var(--gold2)">${esc(p.priceText||'Call for price')}</small>`}</div>${p.days.map(([d,it])=>`<div class="day"><b>${esc(d)}</b><ul style="margin:6px 0 0">${it.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}<div class="ctas"><a class="btn" href="${wa('Hi Aura Studio, I want to book the '+p.name+'. Wedding dates: ')}" target="_blank" rel="noopener">Book on WhatsApp</a></div></div>`).join('');

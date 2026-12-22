@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /aura/site/admin.html
+Sitemap: https://alira26-crypto.github.io/aura/site/sitemap.xml
