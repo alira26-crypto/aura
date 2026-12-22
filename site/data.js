@@ -14,35 +14,35 @@ window.AURA_DEFAULT = {
     map: "https://www.google.com/maps/search/?api=1&query=Aura+Studio+Abubakar+Block+New+Garden+Town+Lahore"
   },
   services: [
-    { id: "m-cut", sec: "Gents", cat: "Hair", name: "Haircut & styling", img: "img/px/32329615.jpg", home: true },
-    { id: "m-fade", sec: "Gents", cat: "Hair", name: "Skin fade / taper", img: "img/px/39559268.jpg", home: true },
-    { id: "m-beard", sec: "Gents", cat: "Beard", name: "Beard shave & shaping", img: "img/px/3998419.jpg", home: true },
-    { id: "m-polish", sec: "Gents", cat: "Hair", name: "Hair polish & treatment", img: "img/px/7755473.jpg", home: false },
-    { id: "m-facial", sec: "Gents", cat: "Skin", name: "Facial, skin polish & black mask", img: "img/px/18704463.jpg", home: true },
-    { id: "m-mani", sec: "Gents", cat: "Hands & feet", name: "Manicure & pedicure", img: "img/px/34930123.jpg", home: true },
-    { id: "w-thread", sec: "Ladies", cat: "Face", name: "Threading", img: "img/px/6135628.jpg", home: true },
-    { id: "w-facial", sec: "Ladies", cat: "Skin", name: "Facial, Hydra facial & whitening", img: "img/px/12115040.jpg", home: true },
-    { id: "w-polish", sec: "Ladies", cat: "Skin", name: "Skin polish & cleansing", img: "img/px/37229309.jpg", home: true },
-    { id: "w-wax", sec: "Ladies", cat: "Body", name: "Waxing (half / full body)", img: "img/px/6763618.jpg", home: true },
-    { id: "w-mani", sec: "Ladies", cat: "Hands & feet", name: "Manicure & pedicure", img: "img/px/3997384.jpg", home: true },
-    { id: "w-makeup", sec: "Ladies", cat: "Makeup", name: "Party & bridal makeup", img: "img/px/20181205.jpg", home: true }
+    { id: "m-cut", dur: 30, sec: "Gents", cat: "Hair", name: "Haircut & styling", img: "img/px/32329615.jpg", home: true },
+    { id: "m-fade", dur: 45, sec: "Gents", cat: "Hair", name: "Skin fade / taper", img: "img/px/39559268.jpg", home: true },
+    { id: "m-beard", dur: 20, sec: "Gents", cat: "Beard", name: "Beard shave & shaping", img: "img/px/3998419.jpg", home: true },
+    { id: "m-polish", dur: 45, sec: "Gents", cat: "Hair", name: "Hair polish & treatment", img: "img/px/7755473.jpg", home: false },
+    { id: "m-facial", dur: 60, sec: "Gents", cat: "Skin", name: "Facial, skin polish & black mask", img: "img/px/18704463.jpg", home: true },
+    { id: "m-mani", dur: 60, sec: "Gents", cat: "Hands & feet", name: "Manicure & pedicure", img: "img/px/34930123.jpg", home: true },
+    { id: "w-thread", dur: 15, sec: "Ladies", cat: "Face", name: "Threading", img: "img/px/6135628.jpg", home: true },
+    { id: "w-facial", dur: 60, sec: "Ladies", cat: "Skin", name: "Facial, Hydra facial & whitening", img: "img/px/12115040.jpg", home: true },
+    { id: "w-polish", dur: 45, sec: "Ladies", cat: "Skin", name: "Skin polish & cleansing", img: "img/px/37229309.jpg", home: true },
+    { id: "w-wax", dur: 60, sec: "Ladies", cat: "Body", name: "Waxing (half / full body)", img: "img/px/6763618.jpg", home: true },
+    { id: "w-mani", dur: 60, sec: "Ladies", cat: "Hands & feet", name: "Manicure & pedicure", img: "img/px/3997384.jpg", home: true },
+    { id: "w-makeup", dur: 90, sec: "Ladies", cat: "Makeup", name: "Party & bridal makeup", img: "img/px/20181205.jpg", home: true }
   ],
   deals: [
-    { id: "m1", sec: "Gents", name: "Deal 1", price: 1500, items: ["Haircut", "Beard / shave", "Hair styling", "Face cleansing", "Face mask"], active: true },
-    { id: "m2", sec: "Gents", name: "Deal 2", price: 2000, items: ["Haircut", "Beard / shave", "Hair polish", "Hair styling", "5-min massage"], active: true },
-    { id: "m3", sec: "Gents", name: "Deal 3", price: 3000, items: ["Haircut", "Beard / shave", "10-min head massage", "Skin polish", "Cleansing / scrubbing", "Black mask"], active: true },
-    { id: "m4", sec: "Gents", name: "Deal 4", price: 8000, items: ["Haircut", "Beard / shave", "Hair treatment / head steaming", "Skin polish", "Facial", "Black mask", "Manicure / pedicure"], active: true },
-    { id: "w1", sec: "Ladies", name: "Deal 1", price: 4000, items: ["Threading", "Facial", "Manicure", "Pedicure"], active: true },
-    { id: "w2", sec: "Ladies", name: "Deal 2", price: 3000, items: ["Skin polish", "Cleansing", "Threading", "Hand & foot polish", "Massage"], active: true },
-    { id: "w3", sec: "Ladies", name: "Deal 3", price: 6000, items: ["Manicure", "Pedicure", "Hydra facial", "Threading"], active: true },
-    { id: "w4", sec: "Ladies", name: "Student Deal", price: 4000, items: ["Threading", "Skin polish", "Manicure", "Pedicure", "Half arm & half leg wax", "Whitening facial"], active: true }
+    { id: "m1", dur: 60, sec: "Gents", name: "Deal 1", price: 1500, items: ["Haircut", "Beard / shave", "Hair styling", "Face cleansing", "Face mask"], active: true },
+    { id: "m2", dur: 60, sec: "Gents", name: "Deal 2", price: 2000, items: ["Haircut", "Beard / shave", "Hair polish", "Hair styling", "5-min massage"], active: true },
+    { id: "m3", dur: 90, sec: "Gents", name: "Deal 3", price: 3000, items: ["Haircut", "Beard / shave", "10-min head massage", "Skin polish", "Cleansing / scrubbing", "Black mask"], active: true },
+    { id: "m4", dur: 150, sec: "Gents", name: "Deal 4", price: 8000, items: ["Haircut", "Beard / shave", "Hair treatment / head steaming", "Skin polish", "Facial", "Black mask", "Manicure / pedicure"], active: true },
+    { id: "w1", dur: 120, sec: "Ladies", name: "Deal 1", price: 4000, items: ["Threading", "Facial", "Manicure", "Pedicure"], active: true },
+    { id: "w2", dur: 90, sec: "Ladies", name: "Deal 2", price: 3000, items: ["Skin polish", "Cleansing", "Threading", "Hand & foot polish", "Massage"], active: true },
+    { id: "w3", dur: 120, sec: "Ladies", name: "Deal 3", price: 6000, items: ["Manicure", "Pedicure", "Hydra facial", "Threading"], active: true },
+    { id: "w4", dur: 150, sec: "Ladies", name: "Student Deal", price: 4000, items: ["Threading", "Skin polish", "Manicure", "Pedicure", "Half arm & half leg wax", "Whitening facial"], active: true }
   ],
   packages: [
-    { id: "groom", name: "Groom Package · 3 days", price: 22000, days: [
+    { id: "groom", dur: 180, name: "Groom Package · 3 days", price: 22000, days: [
       ["Mehndi", ["Whitening facial", "Manicure & pedicure", "Haircut & beard shaping", "Mehndi hair styling"]],
       ["Barat", ["Glow facial & polish", "Groom makeup & touch-up", "Hair styling & setting", "Beard styling"]],
       ["Walima", ["Fresh cleansing facial", "Light groom makeup", "Hair & beard styling", "Final touch-up"]]] },
-    { id: "bridal", name: "Bridal Package · 3 days", price: 0, priceText: "Call for bridal pricing", days: [
+    { id: "bridal", dur: 180, name: "Bridal Package · 3 days", price: 0, priceText: "Call for bridal pricing", days: [
       ["Mehndi", ["Pre-bridal whitening facial", "Full body wax & polish", "Mehndi makeup & hairstyle", "Manicure & pedicure"]],
       ["Wedding day", ["HD bridal makeup", "Bridal hairstyle", "Dupatta & jewellery setting", "Lashes & nail colour"]],
       ["Walima", ["Soft glam makeup", "Elegant hairstyle", "Dupatta setting", "Touch-up kit"]]] }

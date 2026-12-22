@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223042620">
+<meta name="build" content="20261223043040">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -172,8 +172,8 @@ footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura. · Stock photos: Pexels (free license)</p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="rules.js?v=20261223042620"></script>
-<script src="data.js?v=20261223042620"></script>
+<script src="rules.js?v=20261223043040"></script>
+<script src="data.js?v=20261223043040"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -229,12 +229,12 @@ function styCheck(){const id=$('#fSty').value,d=$('#fDate').value,time=$('#fTime
  const H=AuraRules.hours(A);$('#fTime').min=H.open;$('#fTime').max=H.close;
  let r={ok:true};const s=id&&A.staff.find(x=>x.id===id),a=s&&d&&stAway(s,d);
  if(a)r={ok:false,msg:`${s.name} is ${a==='on leave'?'on leave':'off'} on ${fmtD(d)}.`,staff:stList().filter(x=>x.id!==id&&!stAway(x,d)),times:[]};
- else if(d&&time)r=AuraRules.check(A,busyNow(),{sec,home,sid:id,d,time,dur:45});
+ else if(d&&time)r=AuraRules.check(A,busyNow(),{sec,home,sid:id,d,time,dur:AuraRules.durOf(A,$('#fSvc').value)});
  if(r.ok){box.innerHTML='';return true}
  const nf=a?nextFree(s,d):'';const st=(r.staff||[]).filter(x=>x.id!==id);
  box.innerHTML=`<div class="alert" role="alert"><b>⚠ ${esc(r.msg)}</b><div>${id?'Please book with another stylist, or choose another time or day.':'Please choose another time or day.'}</div>${st.length?`<div class="sug">Free ${time&&!a?'at '+AuraRules.t12(time):'that day'}: ${st.map(x=>`<button type="button" onclick="pickSty('${x.id}')">${esc(x.name)}</button>`).join('')}${id?`<button type="button" onclick="pickSty('')">Any available stylist</button>`:''}</div>`:''}${(r.times||[]).length?`<div class="sug">Free times: ${r.times.map(t=>`<button type="button" onclick="pickTime('${t}')">${AuraRules.t12(t)}</button>`).join('')}</div>`:''}${nf?`<div class="sug">Next day ${esc(s.name)} is in: <button type="button" onclick="pickDate('${nf}')">${fmtD(nf)}</button></div>`:''}</div>`;return false}
 function pickTime(t){$('#fTime').value=t;styCheck()}
-function formInit(){$('#fDate').min=TODAY;if(!$('#fDate').value)$('#fDate').value=TODAY;$$('input[name=sec],input[name=type]').forEach(r=>r.onchange=opts);$('#fSty').onchange=styCheck;$('#fDate').onchange=opts;$('#fTime').onchange=styCheck;$('#fTime').step=900;opts()}
+function formInit(){$('#fDate').min=TODAY;if(!$('#fDate').value)$('#fDate').value=TODAY;$$('input[name=sec],input[name=type]').forEach(r=>r.onchange=opts);$('#fSty').onchange=styCheck;$('#fDate').onchange=opts;$('#fTime').onchange=styCheck;$('#fSvc').onchange=styCheck;$('#fTime').step=900;opts()}
 function pre(id){const d=A.deals.find(x=>x.id===id);$(`input[name=sec][value=${d.sec}]`).checked=true;opts();$('#fSvc').value='d:'+id}
 function sendBooking(e){e.preventDefault();if(!styCheck()){$('#fStyNote').scrollIntoView({block:'center',behavior:'smooth'});return false}const ph=$('#fPhone').value.replace(/\D/g,'');if(ph.length<10){alert('Please enter a valid mobile number');return false}
  const sty=$('#fSty').value?A.staff.find(x=>x.id===$('#fSty').value).name:'Any available';const t=$('input[name=type]:checked').value;

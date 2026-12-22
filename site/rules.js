@@ -17,7 +17,7 @@
   function inStaffHours(s, time, dur) { return tm(time) >= tm(s.start || '00:00') && tm(time) + dur <= tm(s.end || '23:59'); }
   function fromBookings(list) {
     return (list || []).filter(function (b) { return ACTIVE.indexOf(b.status) >= 0; })
-      .map(function (b) { return { id: b.id, s: b.staff || '', d: b.date, t: b.time, u: +b.dur || 45, h: b.type === 'home' ? 1 : 0 }; });
+      .map(function (b) { var u = +b.dur || 45; if (b.status === 'done' && b.endAt) u = Math.max(5, Math.min(u, tm(b.endAt) - tm(b.time))); return { id: b.id, s: b.staff || '', d: b.date, t: b.time, u: u, h: b.type === 'home' ? 1 : 0 }; });
   }
   function overlaps(x, d, time, dur, home, tr) {
     if (x.d !== d) return false;
@@ -69,7 +69,7 @@
       var a = away(s, o.d);
       if (a) { r.ok = false; r.msg = s.name + ' is ' + (a === 'on leave' ? 'on leave' : 'off') + ' on this day.'; }
       else if (!inStaffHours(s, o.time, o.dur)) { r.ok = false; r.msg = s.name + ' works ' + t12(s.start) + ' – ' + t12(s.end) + '. Please choose a time in those hours.'; }
-      else if (staffBusy(busy, s.id, o.d, o.time, o.dur, o.home, travel(site), o.except)) { r.ok = false; r.msg = s.name + ' is already booked at ' + t12(o.time) + ' on this day.'; }
+      else if (staffBusy(busy, s.id, o.d, o.time, o.dur, o.home, travel(site), o.except)) { r.ok = false; r.msg = s.name + ' is already booked during ' + t12(o.time) + ' – ' + t12(hhmm(tm(o.time) + o.dur)) + ' on this day.'; }
       if (r.ok && !capacityOk(site, busy, o)) { r.ok = false; r.msg = s.name + ' is already reserved at ' + t12(o.time) + ' for another booking on this day.'; }
       if (!r.ok) { r.staff = freeStaff(site, busy, o).filter(function (x) { return x.id !== o.sid && capacityOk(site, busy, { sec: o.sec, home: o.home, sid: x.id, d: o.d, time: o.time, dur: o.dur, except: o.except }); }); r.times = a ? [] : suggest(site, busy, o); }
       return r;
@@ -93,5 +93,7 @@
     }
     return out.sort();
   }
-  g.AuraRules = { tm: tm, t12: t12, hours: hours, away: away, fromBookings: fromBookings, check: check, freeStaff: freeStaff, suggest: suggest };
+  // minutes for a service / deal / package picked as 's:id' | 'd:id' | 'p:id'
+  function durOf(site, v) { if (!v) return 45; var p = String(v).split(':'), L = p[0] === 'd' ? site.deals : p[0] === 'p' ? site.packages : site.services; var x = (L || []).filter(function (y) { return y.id === p[1]; })[0]; return (x && +x.dur) || (p[0] === 'p' ? 180 : 45); }
+  g.AuraRules = { durOf: durOf, tm: tm, t12: t12, hours: hours, away: away, fromBookings: fromBookings, check: check, freeStaff: freeStaff, suggest: suggest };
 })(window);
