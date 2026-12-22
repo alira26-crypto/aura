@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
+<meta name="description" content="Aura Studio, ladies and gents salon in New Garden Town, Lahore. Haircuts, fades, beard, facials, waxing, makeup, groom and bridal packages. Book by call or WhatsApp. Home service available.">
+<link rel="icon" href="img/logo.png">
+<style>
+:root{--bg:#0b0a09;--ink:#f6f1e7;--mut:#b9ae9a;--gold:#f5a623;--gold2:#ffd28a;--card:#15120e;--line:#2d261c;--cream:#ffecc8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55}
+a{color:inherit}img{max-width:100%;display:block}
+.serif{font-family:Georgia,"Times New Roman",serif}
+header{position:sticky;top:0;z-index:20;background:rgba(11,10,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:12px 22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand img{width:46px;height:46px;border-radius:50%}
+.brand b{font-family:Georgia,serif;font-size:22px;letter-spacing:.5px}.brand small{display:block;color:var(--mut);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+nav.main{display:flex;gap:22px;margin-left:auto;align-items:center}nav.main a{text-decoration:none;font-size:13px;letter-spacing:1.6px;text-transform:uppercase}nav.main a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#120c03;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:14px;letter-spacing:.6px;text-decoration:none;cursor:pointer}
+.btn.o{background:transparent;color:var(--ink);border:1px solid #5a4a30}.btn.o:hover{border-color:var(--gold);color:var(--gold)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:14px}
+.drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:30}.drawer .in{position:absolute;right:0;top:0;bottom:0;width:min(340px,86vw);background:#100d0a;padding:24px;display:flex;flex-direction:column;gap:14px;border-left:1px solid var(--line)}
+.drawer a{text-decoration:none;font-size:18px;font-family:Georgia,serif}
+section{padding:84px 22px}.wrap{max-width:1240px;margin:0 auto}
+.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;margin:0}
+h2{font-size:clamp(30px,4vw,48px);margin:10px 0 14px}
+.lead{color:var(--mut);font-size:18px;max-width:640px}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;padding:0;overflow:hidden}
+.hero .bg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}.hero .bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(to top,#0b0a09 8%,rgba(11,10,9,.35) 55%,rgba(11,10,9,.1))}
+.hero .txt{position:relative;max-width:1240px;margin:0 auto;padding:0 22px 80px;width:100%}
+.hero h1{font-size:clamp(44px,7vw,96px);line-height:1.02}.hero h1 i{color:var(--gold2)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.badges span{border:1px solid #4a3d29;border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:1px;color:var(--cream)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.split img{border-radius:18px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.grid{display:grid;gap:18px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.tabs{display:flex;gap:8px;margin:18px 0 26px}.tabs button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 20px;cursor:pointer;font-size:14px;letter-spacing:1px}.tabs button.on{background:var(--gold);color:#120c03;border-color:var(--gold);font-weight:700}
+.deal h3{font-size:22px}.price{font-family:Georgia,serif;font-size:34px;color:var(--gold2);margin:8px 0 12px}.price small{font-size:14px;color:var(--mut)}
+.deal ul,.pk ul{list-style:none;padding:0;margin:0 0 18px}.deal li,.pk li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}.deal li:before,.pk li:before{content:"✦ ";color:var(--gold)}
+.look{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.look figure{margin:0;position:relative;overflow:hidden;border-radius:14px}.look img{aspect-ratio:3/4;object-fit:cover;width:100%;transition:transform .5s}.look figure:hover img{transform:scale(1.05)}
+.look figcaption{position:absolute;left:12px;bottom:10px;font-family:Georgia,serif;font-size:16px;text-shadow:0 1px 8px #000}
+.svc{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.svc .th{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#221b12;flex:none;display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:Georgia,serif}
+.svc b{font-family:Georgia,serif;font-size:18px;font-weight:400}.svc .home{font-size:11px;letter-spacing:1px;color:var(--gold);border:1px solid #4a3d29;border-radius:999px;padding:2px 8px;margin-left:8px}
+.pk .day{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.pk .day b{color:var(--gold);letter-spacing:2px;font-size:12px;text-transform:uppercase}
+.team .av{width:84px;height:84px;border-radius:50%;background:#221b12 center/cover;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:30px;color:var(--gold)}
+.st{display:inline-block;font-size:12px;border-radius:999px;padding:3px 10px;margin-top:8px}.st.in{background:#163322;color:#a8eac0}.st.out{background:#3a1d18;color:#f5b3a9}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}.steps div{border-top:2px solid var(--gold);padding-top:14px}.steps div:before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:Georgia,serif;color:var(--gold);font-size:28px;display:block}
+form label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}form input,form select,form textarea{width:100%;font:inherit;background:#0f0c09;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg label{margin:0;cursor:pointer}.seg input{display:none}.seg span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--ink)}.seg input:checked+span{background:var(--gold);color:#120c03;border-color:var(--gold);font-weight:700}
+.community{background:linear-gradient(135deg,#1c150c,#0b0a09);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}footer h4{color:var(--ink);letter-spacing:2px;text-transform:uppercase;font-size:12px;margin:0 0 12px}footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:var(--gold)}
+.float-wa{position:fixed;right:18px;bottom:18px;z-index:25;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+@media(max-width:920px){nav.main{display:none}.menu-btn{display:inline-block;margin-left:auto}.split,.g2,.g3,.g4{grid-template-columns:1fr}.look{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.hero .bg{grid-template-columns:repeat(2,1fr)}footer .cols{grid-template-columns:1fr 1fr}section{padding:60px 18px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+ <a class="brand" href="#top"><img src="img/logo.png" alt="Aura Studio logo"><span><b>Aura Studio</b><small>Ladies &amp; Gents Salon</small></span></a>
+ <nav class="main" aria-label="Main"><a href="#services">Services &amp; prices</a><a href="#deals">Deals</a><a href="#wedding">Bridal &amp; Groom</a><a href="#lookbook">Lookbook</a><a href="#team">Team</a><a href="#visit">Visit</a><a class="btn" href="#book">Book now</a></nav>
+ <button class="menu-btn" onclick="drawer(1)" aria-label="Open menu">Menu ☰</button>
+</div></header>
+<div class="drawer" id="drawer" onclick="if(event.target.id==='drawer')drawer(0)"><div class="in"><button class="menu-btn" style="display:block;align-self:flex-end" onclick="drawer(0)">Close ✕</button>
+ <a href="#services" onclick="drawer(0)">Services &amp; prices</a><a href="#deals" onclick="drawer(0)">Deals</a><a href="#wedding" onclick="drawer(0)">Bridal &amp; Groom</a><a href="#lookbook" onclick="drawer(0)">Lookbook</a><a href="#team" onclick="drawer(0)">Team</a><a href="#home" onclick="drawer(0)">Home service</a><a href="#visit" onclick="drawer(0)">Visit us</a><a href="#careers" onclick="drawer(0)">Careers</a><a class="btn" href="#book" onclick="drawer(0)">Book now</a></div></div>
+
+<main id="top">
+<section class="hero"><div class="bg"><img src="img/fade2.jpg" alt=""><img src="img/final1.jpg" alt=""><img src="img/cut1.jpg" alt=""><img src="img/final2.jpg" alt=""></div><div class="shade"></div>
+ <div class="txt"><div class="eyebrow">New Garden Town · Lahore</div><h1>Look Good.<br><i>Feel Aura.</i></h1><p class="lead">A ladies &amp; gents salon for sharp cuts, clean fades, glowing skin and wedding-day looks. Book by phone or WhatsApp, at the salon or at your home.</p>
+ <div class="ctas"><a class="btn" href="#book">Book an appointment</a><a class="btn o" id="callTop" href="#">Call now</a><a class="btn o" href="#deals">See deals</a></div>
+ <div class="badges"><span>Expert barbers</span><span>Ladies only section</span><span>Premium products</span><span>Hygiene guaranteed</span><span>Relaxing ambience</span></div></div></section>
+
+<section id="about"><div class="wrap split"><div><div class="eyebrow">Our salon</div><h2>Grooming redefined.<br>Confidence delivered.</h2><p class="lead">Aura Studio brings expert barbers and beauticians under one roof, with a separate ladies section, premium products and strict hygiene. Walk in, call ahead, or have us come to you.</p><div class="ctas"><a class="btn" href="#book">Book now</a><a class="btn o" href="#visit">Find us</a></div></div><img src="img/salon.jpg" alt="Inside Aura Studio"></div></section>
+
+<section id="services" style="background:#0e0c0a"><div class="wrap"><div class="eyebrow">Services &amp; prices</div><h2>What we do</h2><p class="lead">Prices depend on hair length, products and stylist. Our deals below have fixed prices; for anything else, call or WhatsApp and reception will quote you.</p>
+ <div class="tabs" id="svcTabs"><button class="on" data-sec="Gents">Gents</button><button data-sec="Ladies">Ladies</button></div><div class="grid g2" id="svcList"></div></div></section>
+
+<section id="deals"><div class="wrap"><div class="eyebrow">Fixed-price deals</div><h2>Deals</h2><div class="tabs" id="dealTabs"><button class="on" data-sec="Gents">For men</button><button data-sec="Ladies">For women</button></div><div class="grid g4" id="dealList"></div></div></section>
+
+<section id="wedding" style="background:#0e0c0a"><div class="wrap"><div class="eyebrow">Shaadi season</div><h2>Bridal &amp; Groom packages</h2><p class="lead">Three days, three looks: Mehndi, Barat / Wedding day and Walima. At the salon or at home.</p><div class="grid g2" id="pkList" style="margin-top:26px"></div></div></section>
+
+<section id="lookbook"><div class="wrap"><div class="row" style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px"><div><div class="eyebrow">Find your style</div><h2>Lookbook</h2></div><a class="btn o" id="instaBtn" href="#" target="_blank" rel="noopener">More on Instagram</a></div><div class="look" id="look" style="margin-top:20px"></div></div></section>
+
+<section id="team" style="background:#0e0c0a"><div class="wrap"><div class="eyebrow">The team</div><h2>Our stylists</h2><p class="lead">Ask for your favourite stylist when you book. We only offer times when they are in.</p><div class="grid g4 team" id="teamList" style="margin-top:26px"></div></div></section>
+
+<section id="home"><div class="wrap split"><img src="img/style1.jpg" alt="Styling at Aura Studio"><div><div class="eyebrow">Aura at home</div><h2>We come to you</h2><p class="lead" id="homeNote"></p><div class="steps"><div><b>Call or WhatsApp</b><br><span style="color:var(--mut)">Tell us services, date and address.</span></div><div><b>Reception confirms</b><br><span style="color:var(--mut)">Stylist, time and charges by phone.</span></div><div><b>On the way</b><br><span style="color:var(--mut)">We message you when the stylist leaves.</span></div><div><b>Relax at home</b><br><span style="color:var(--mut)">Pay after the service.</span></div></div><div class="ctas"><a class="btn" href="#book">Book home service</a></div></div></div></section>
+
+<section id="book" style="background:#0e0c0a"><div class="wrap split" style="align-items:start"><div><div class="eyebrow">Book an appointment</div><h2>Book by call or WhatsApp</h2><p class="lead">Fill this in and tap Send: it opens WhatsApp with your request ready for our reception. Reception confirms your stylist and time on the phone and keeps you updated until you are done.</p>
+ <div class="steps" style="grid-template-columns:repeat(2,1fr)"><div><b>Send request</b><br><span style="color:var(--mut)">WhatsApp or call.</span></div><div><b>We confirm</b><br><span style="color:var(--mut)">Stylist, time, price.</span></div><div><b>Reminder</b><br><span style="color:var(--mut)">On WhatsApp before your time.</span></div><div><b>Walk-ins welcome</b><br><span style="color:var(--mut)">Subject to availability.</span></div></div>
+ <div class="ctas" id="callBtns"></div></div>
+ <form class="card" id="bookForm" onsubmit="return sendBooking(event)">
+  <label>Where</label><div class="seg"><label><input type="radio" name="type" value="At the salon" checked><span>At the salon</span></label><label><input type="radio" name="type" value="Home service"><span>At my home</span></label></div>
+  <label>For</label><div class="seg"><label><input type="radio" name="sec" value="Gents" checked><span>Gents</span></label><label><input type="radio" name="sec" value="Ladies"><span>Ladies</span></label></div>
+  <label for="fSvc">Service or deal</label><select id="fSvc"></select>
+  <label for="fSty">Stylist (optional)</label><select id="fSty"></select>
+  <div class="grid g2" style="gap:12px"><div><label for="fDate">Preferred date</label><input id="fDate" type="date" required></div><div><label for="fTime">Preferred time</label><input id="fTime" type="time" required></div></div>
+  <div id="fStyNote" style="color:#f5b3a9;font-size:13px;margin-top:6px"></div>
+  <label for="fName">Your name</label><input id="fName" required autocomplete="name">
+  <label for="fPhone">Mobile number</label><input id="fPhone" required inputmode="tel" placeholder="03xx xxxxxxx" autocomplete="tel">
+  <div id="addrBox" style="display:none"><label for="fAddr">Home address (area, house, landmark)</label><textarea id="fAddr" rows="2"></textarea></div>
+  <label for="fNote">Anything else</label><input id="fNote" placeholder="e.g. keep length on top">
+  <button class="btn" style="margin-top:18px;width:100%;justify-content:center" type="submit">Send on WhatsApp</button>
+  <p style="color:var(--mut);font-size:12px;margin:10px 0 0">Your booking is confirmed only when reception replies.</p>
+ </form></div></section>
+
+<section class="community"><div class="wrap" style="text-align:center"><div class="eyebrow">Join the community</div><h2>Offers, new looks &amp; deals first</h2><p class="lead" style="margin:0 auto">Follow us for transformations, festive deals and wedding-season offers.</p><div class="ctas" style="justify-content:center"><a class="btn" id="instaBtn2" href="#" target="_blank" rel="noopener">Instagram</a><a class="btn o" id="waBtn2" href="#" target="_blank" rel="noopener">WhatsApp us</a></div></div></section>
+
+<section id="visit"><div class="wrap split"><div><div class="eyebrow">Visit us</div><h2>Aura Studio</h2><p class="lead" id="addr"></p><p id="phones" style="font-size:20px;font-family:Georgia,serif"></p><p style="color:var(--mut)" id="hours"></p><div class="ctas"><a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn o" href="#book">Book now</a></div></div><img src="img/final1.jpg" alt="Aura Studio client"></div></section>
+
+<section id="careers" style="background:#0e0c0a;padding:60px 22px"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap"><div><div class="eyebrow">Careers</div><h2 style="font-size:32px">Join the Aura team</h2><p class="lead">Barbers, beauticians and makeup artists: send us your work on WhatsApp.</p></div><a class="btn" id="careerBtn" href="#" target="_blank" rel="noopener">Send your portfolio</a></div></section>
+</main>
+
+<footer><div class="cols"><div><a class="brand" href="#top"><img src="img/logo.png" alt=""><span><b style="color:var(--ink)">Aura Studio</b><small>Ladies &amp; Gents Salon</small></span></a><p id="fAddrTxt" style="margin-top:14px"></p></div>
+ <div><h4>Quick links</h4><a href="#book">Book now</a><a href="#services">Services &amp; prices</a><a href="#deals">Deals</a><a href="#wedding">Bridal &amp; Groom</a><a href="#lookbook">Lookbook</a></div>
+ <div><h4>Follow us</h4><a id="fInsta" href="#" target="_blank" rel="noopener">Instagram</a><a id="fWa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+ <div><h4>Salon</h4><a href="#about">About</a><a href="#home">Home service</a><a href="#visit">Contact</a><a href="#careers">Careers</a></div></div>
+ <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura.</p></footer>
+<a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
+
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rs=n=>'Rs '+Number(n).toLocaleString('en-PK');
+function drawer(o){$('#drawer').style.display=o?'block':'none'}
+let A=window.AURA_DEFAULT;
+// published data (data.json from the reception dashboard) overrides the defaults; the same device's draft (localStorage) too
+async function load(){try{const r=await fetch('data.json?'+Date.now());if(r.ok)A=await r.json()}catch(e){}try{const d=JSON.parse(localStorage.getItem('aura_site_draft'));if(d&&d.salon&&location.hash==='#preview')A=d}catch(e){}render()}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=iso(new Date());
+const onLeave=(s,d)=>(s.leaves||[]).find(l=>l.status!=='Pending'&&d>=l.from&&d<=l.to);
+const dayOff=(s,d)=>(s.off||[]).includes(new Date(d+'T00:00').getDay());
+const wa=(t)=>'https://wa.me/'+A.salon.whatsapp+(t?'?text='+encodeURIComponent(t):'');
+function render(){const s=A.salon;
+ $('#callTop').href='tel:'+s.phones[0].replace(/\D/g,'');
+ $('#callBtns').innerHTML=s.phones.map(p=>`<a class="btn o" href="tel:${p.replace(/\D/g,'')}">Call ${esc(p)}</a>`).join('')+`<a class="btn" href="${wa('Hi Aura Studio, I want to book an appointment.')}" target="_blank" rel="noopener">WhatsApp</a>`;
+ ['#instaBtn','#instaBtn2','#fInsta'].forEach(x=>$(x).href=s.instagram);['#waBtn2','#fWa','#floatWa'].forEach(x=>$(x).href=wa('Hi Aura Studio!'));
+ $('#careerBtn').href=wa('Hi Aura Studio, I want to apply for a job. My work:');
+ $('#addr').textContent=s.address;$('#fAddrTxt').textContent=s.address;$('#phones').innerHTML=s.phones.map(p=>`<a href="tel:${p.replace(/\D/g,'')}" style="text-decoration:none">${esc(p)}</a>`).join(' · ');$('#hours').textContent=s.hours;$('#mapBtn').href=s.map;$('#yr').textContent=new Date().getFullYear();
+ $('#homeNote').textContent=(A.settings&&A.settings.homeNote)||'';
+ svc('Gents');deals('Gents');
+ $('#pkList').innerHTML=A.packages.map(p=>`<div class="card pk"><h3 style="font-size:26px">${esc(p.name)}</h3><div class="price">${p.price?rs(p.price):`<small style="font-size:18px;color:var(--gold2)">${esc(p.priceText||'Call for price')}</small>`}</div>${p.days.map(([d,it])=>`<div class="day"><b>${esc(d)}</b><ul style="margin:6px 0 0">${it.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}<div class="ctas"><a class="btn" href="${wa('Hi Aura Studio, I want to book the '+p.name+'. Wedding dates: ')}" target="_blank" rel="noopener">Book on WhatsApp</a></div></div>`).join('');
+ $('#look').innerHTML=A.lookbook.map(l=>`<figure><img src="${esc(l.img)}" alt="${esc(l.t)}" loading="lazy"><figcaption>${esc(l.t)}</figcaption></figure>`).join('');
+ $('#teamList').innerHTML=A.staff.filter(x=>x.show).map(x=>{const l=onLeave(x,TODAY),o=dayOff(x,TODAY);return `<div class="card" style="text-align:center"><div class="av" style="margin:0 auto;${x.photo?`background-image:url(${x.photo})`:''}">${x.photo?'':esc(x.name[0])}</div><h3 style="margin-top:12px;font-size:20px">${esc(x.name)}</h3><div style="color:var(--mut);font-size:14px">${esc(x.role)} · ${esc(x.sec)}</div><span class="st ${l||o?'out':'in'}">${l?'Away until '+new Date(l.to+'T00:00').toDateString().slice(4,10):o?'Day off today':'In today'}</span></div>`}).join('');
+ formInit()}
+function svc(sec){$$('#svcTabs button').forEach(b=>b.classList.toggle('on',b.dataset.sec===sec));$('#svcList').innerHTML=A.services.filter(x=>x.sec===sec).map(x=>`<div class="svc">${x.img?`<img class="th" src="${esc(x.img)}" alt="">`:`<div class="th">✦</div>`}<div><b>${esc(x.name)}</b>${x.home?'<span class="home">HOME SERVICE</span>':''}<div style="color:var(--mut);font-size:13px">${esc(x.cat)} · price on call</div></div></div>`).join('')}
+function deals(sec){$$('#dealTabs button').forEach(b=>b.classList.toggle('on',b.dataset.sec===sec));$('#dealList').innerHTML=A.deals.filter(d=>d.sec===sec&&d.active).map(d=>`<div class="card deal"><div class="eyebrow">${sec==='Gents'?'For men':'For women'}</div><h3>${esc(d.name)}</h3><div class="price">${rs(d.price)}</div><ul>${d.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><a class="btn" style="width:100%;justify-content:center" href="#book" onclick="pre('${d.id}')">Book this deal</a></div>`).join('')}
+$('#svcTabs').onclick=e=>{if(e.target.dataset.sec)svc(e.target.dataset.sec)};$('#dealTabs').onclick=e=>{if(e.target.dataset.sec)deals(e.target.dataset.sec)};
+function opts(){const sec=$('input[name=sec]:checked').value,home=$('input[name=type]:checked').value==='Home service';
+ $('#fSvc').innerHTML='<optgroup label="Deals">'+A.deals.filter(d=>d.sec===sec&&d.active).map(d=>`<option value="d:${d.id}">${esc(d.name)} · ${rs(d.price)}</option>`).join('')+'</optgroup><optgroup label="Services">'+A.services.filter(x=>x.sec===sec&&(!home||x.home)).map(x=>`<option value="s:${x.id}">${esc(x.name)}</option>`).join('')+'</optgroup><optgroup label="Packages">'+A.packages.map(p=>`<option value="p:${p.id}">${esc(p.name)}</option>`).join('')+'</optgroup>';
+ $('#fSty').innerHTML='<option value="">Any available stylist</option>'+A.staff.filter(x=>x.show&&(x.sec===sec||x.sec==='Both')&&(!home||x.home)).map(x=>`<option value="${x.id}">${esc(x.name)} · ${esc(x.role)}</option>`).join('');
+ $('#addrBox').style.display=home?'block':'none';$('#fAddr').required=home;styCheck()}
+function styCheck(){const id=$('#fSty').value,d=$('#fDate').value;let n='';if(id&&d){const s=A.staff.find(x=>x.id===id);const l=onLeave(s,d);if(l)n=`${s.name} is away on this date. Please pick another date or "Any available stylist".`;else if(dayOff(s,d))n=`${s.name} is off on this day of the week. Please pick another day.`}$('#fStyNote').textContent=n;return !n}
+function formInit(){$('#fDate').min=TODAY;if(!$('#fDate').value)$('#fDate').value=TODAY;$$('input[name=sec],input[name=type]').forEach(r=>r.onchange=opts);$('#fSty').onchange=styCheck;$('#fDate').onchange=styCheck;opts()}
+function pre(id){const d=A.deals.find(x=>x.id===id);$(`input[name=sec][value=${d.sec}]`).checked=true;opts();$('#fSvc').value='d:'+id}
+function sendBooking(e){e.preventDefault();if(!styCheck())return false;const ph=$('#fPhone').value.replace(/\D/g,'');if(ph.length<10){alert('Please enter a valid mobile number');return false}
+ const sty=$('#fSty').value?A.staff.find(x=>x.id===$('#fSty').value).name:'Any available';const t=$('input[name=type]:checked').value;
+ const msg=`Hi Aura Studio, I would like to book:\n• ${t} (${$('input[name=sec]:checked').value})\n• ${$('#fSvc').selectedOptions[0].text}\n• Stylist: ${sty}\n• Date: ${$('#fDate').value} at ${$('#fTime').value}\n• Name: ${$('#fName').value}\n• Mobile: ${$('#fPhone').value}${t==='Home service'?'\n• Address: '+$('#fAddr').value:''}${$('#fNote').value?'\n• Note: '+$('#fNote').value:''}`;
+ window.open(wa(msg),'_blank','noopener');return false}
+load();
+</script>
+</body>
+</html>
