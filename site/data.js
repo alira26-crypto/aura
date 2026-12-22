@@ -52,6 +52,21 @@ window.AURA_DEFAULT = {
     { id: "s2", name: "Barber 2", role: "Barber", sec: "Gents", start: "12:00", end: "23:00", off: [2], phone: "", home: true, show: true, leaves: [] },
     { id: "s3", name: "Beautician 1", role: "Senior beautician", sec: "Ladies", start: "11:00", end: "20:00", off: [1], phone: "", home: true, show: true, leaves: [] }
   ],
+  sliderLabel: "OUR SERVICES",
+  slider: [
+    { img: "img/px/32329615.jpg", top: "Gents \u00b7 Hair", title: "Haircut & styling", tag: "HOME SERVICE" },
+    { img: "img/px/39559268.jpg", top: "Gents \u00b7 Hair", title: "Skin fade / taper", tag: "HOME SERVICE" },
+    { img: "img/px/3998419.jpg", top: "Gents \u00b7 Beard", title: "Beard shave & shaping", tag: "HOME SERVICE" },
+    { img: "img/px/7755473.jpg", top: "Gents \u00b7 Hair", title: "Hair polish & treatment", tag: "" },
+    { img: "img/px/18704463.jpg", top: "Gents \u00b7 Skin", title: "Facial, skin polish & black mask", tag: "HOME SERVICE" },
+    { img: "img/px/34930123.jpg", top: "Gents \u00b7 Hands & feet", title: "Manicure & pedicure", tag: "HOME SERVICE" },
+    { img: "img/px/6135628.jpg", top: "Ladies \u00b7 Face", title: "Threading", tag: "HOME SERVICE" },
+    { img: "img/px/12115040.jpg", top: "Ladies \u00b7 Skin", title: "Facial, Hydra facial & whitening", tag: "HOME SERVICE" },
+    { img: "img/px/37229309.jpg", top: "Ladies \u00b7 Skin", title: "Skin polish & cleansing", tag: "HOME SERVICE" },
+    { img: "img/px/6763618.jpg", top: "Ladies \u00b7 Body", title: "Waxing (half / full body)", tag: "HOME SERVICE" },
+    { img: "img/px/3997384.jpg", top: "Ladies \u00b7 Hands & feet", title: "Manicure & pedicure", tag: "HOME SERVICE" },
+    { img: "img/px/20181205.jpg", top: "Ladies \u00b7 Makeup", title: "Party & bridal makeup", tag: "HOME SERVICE" }
+  ],
   lookbook: [
     { img: "img/px/8784918.jpg", t: "Bridal elegance" },
     { img: "img/px/39559268.jpg", t: "Precision fade" },

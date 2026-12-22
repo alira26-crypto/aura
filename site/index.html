@@ -70,11 +70,11 @@ footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:
 @media(max-width:600px){.car .ci{width:200px;height:260px}.ticker{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.ticker .tk{animation:none}}
 
-.hs{position:absolute;z-index:2;right:max(22px,calc((100vw - 1240px)/2 + 22px));bottom:80px;width:min(380px,32vw);aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:1px solid rgba(245,166,35,.45);box-shadow:0 30px 80px rgba(0,0,0,.6);background:#140f0a}
+.hs{position:absolute;z-index:2;pointer-events:none;user-select:none;right:max(22px,calc((100vw - 1240px)/2 + 22px));bottom:80px;width:min(380px,32vw);aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:1px solid rgba(245,166,35,.45);box-shadow:0 30px 80px rgba(0,0,0,.6);background:#140f0a}
 .hs .sl{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}.hs .sl.on{opacity:1}.hs .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 6s ease}.hs .sl.on img{transform:scale(1.14)}
 .hs .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 46px;background:linear-gradient(transparent,rgba(0,0,0,.9))}.hs .cap small{color:var(--gold2);font-size:11px;letter-spacing:2px;text-transform:uppercase}.hs .cap b{display:block;font-family:Georgia,serif;font-weight:400;font-size:24px;color:#fff;margin-top:4px}
 .hs .hb{position:absolute;top:14px;left:14px;background:var(--gold);color:#140d03;font-size:10px;font-weight:700;letter-spacing:1px;border-radius:999px;padding:4px 10px}
-.hs .nav{position:absolute;left:20px;right:20px;bottom:16px;display:flex;align-items:center;gap:6px;z-index:3}.hs .dots{display:flex;gap:6px;flex:1}.hs .dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.35);cursor:pointer;transition:all .3s}.hs .dots i.on{width:22px;background:var(--gold)}
+.hs .nav{position:absolute;left:20px;right:20px;bottom:16px;display:flex;align-items:center;gap:6px;z-index:3}.hs .dots{display:flex;gap:6px;flex:1}.hs .dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.35);transition:all .3s}.hs .dots i.on{width:22px;background:var(--gold)}
 .hs .ar{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer}.hs .ar:hover{border-color:var(--gold);color:var(--gold)}
 .hs .lbl{position:absolute;top:14px;right:14px;z-index:3;font-size:10px;letter-spacing:2px;color:#fff;background:rgba(0,0,0,.5);border-radius:999px;padding:4px 10px}
 @media(min-width:921px){.hero .txt>*{max-width:min(640px,55vw)}}
@@ -144,7 +144,7 @@ footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura. · Stock photos: Pexels (free license)</p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="data.js?v=7658f81"></script>
+<script src="data.js?v=slider1"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -168,12 +168,10 @@ if(c._r)return;c._r=1;let pause=0,last=0;const stop=()=>{pause=Date.now()+2500};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 let x=0;(function f(t){const dt=last?Math.min(t-last,50):16;last=t;const half=c.scrollWidth/2;if(Date.now()>pause&&half>c.clientWidth){x+=dt*0.045;if(x>=half)x-=half;c.scrollLeft=x}else x=c.scrollLeft;requestAnimationFrame(f)})()}
 
-function heroSlider(){const L=A.services.filter(x=>x.img);const el=$('#hs');if(!L.length){el.style.display='none';return}
-el.innerHTML=L.map((x,k)=>`<a class="sl${k?'':' on'}" href="#services" data-sec="${esc(x.sec)}"><img src="${esc(x.img)}" alt="${esc(x.name)}"${k>1?' loading="lazy"':''}>${x.home?'<span class="hb">HOME SERVICE</span>':''}<div class="cap"><small>${esc(x.sec)} · ${esc(x.cat)}</small><b>${esc(x.name)}</b></div></a>`).join('')+`<span class="lbl">OUR SERVICES</span><div class="nav"><div class="dots">${L.map((_,k)=>`<i data-k="${k}"${k?'':' class="on"'}></i>`).join('')}</div><button class="ar" data-d="-1" aria-label="Previous">‹</button><button class="ar" data-d="1" aria-label="Next">›</button></div>`;
-let cur=0,t;const sl=el.querySelectorAll('.sl'),dt=el.querySelectorAll('.dots i');const go=n=>{cur=(n+L.length)%L.length;sl.forEach((s,k)=>s.classList.toggle('on',k===cur));dt.forEach((d,k)=>d.classList.toggle('on',k===cur))};
-const play=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(cur+1),3800)};
-el.onclick=e=>{const a=e.target.closest('.ar'),d=e.target.closest('.dots i'),s=e.target.closest('.sl');if(a){e.preventDefault();go(cur+ +a.dataset.d);play()}else if(d){go(+d.dataset.k);play()}else if(s)svc(s.dataset.sec)};
-el.onmouseenter=()=>clearInterval(t);el.onmouseleave=play;let x0=null;el.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});el.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(cur+(dx<0?1:-1));play()}x0=null});play()}
+function heroSlider(){const L=(A.slider&&A.slider.length?A.slider:A.services.map(x=>({img:x.img,top:x.sec+' · '+x.cat,title:x.name,tag:x.home?'HOME SERVICE':''}))).filter(x=>x.img);const el=$('#hs');clearInterval(el._t);if(!L.length){el.style.display='none';return}el.style.display='';
+el.innerHTML=L.map((x,k)=>`<div class="sl${k?'':' on'}"><img src="${esc(x.img)}" alt="${esc(x.title||'')}"${k>1?' loading="lazy"':''}>${x.tag?`<span class="hb">${esc(x.tag)}</span>`:''}<div class="cap">${x.top?`<small>${esc(x.top)}</small>`:''}${x.title?`<b>${esc(x.title)}</b>`:''}</div></div>`).join('')+(A.sliderLabel?`<span class="lbl">${esc(A.sliderLabel)}</span>`:'')+(L.length>1?`<div class="nav"><div class="dots">${L.map((_,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</div></div>`:'');
+let cur=0;const sl=el.querySelectorAll('.sl'),dt=el.querySelectorAll('.dots i');if(L.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+el._t=setInterval(()=>{cur=(cur+1)%L.length;sl.forEach((s,k)=>s.classList.toggle('on',k===cur));dt.forEach((d,k)=>d.classList.toggle('on',k===cur))},3800)}
 function render(){const s=A.salon;
  $('#callTop').href='tel:'+s.phones[0].replace(/\D/g,'');
  $('#callBtns').innerHTML=s.phones.map(p=>`<a class="btn o" href="tel:${p.replace(/\D/g,'')}">Call ${esc(p)}</a>`).join('')+`<a class="btn" href="${wa('Hi Aura Studio, I want to book an appointment.')}" target="_blank" rel="noopener">WhatsApp</a>`;
