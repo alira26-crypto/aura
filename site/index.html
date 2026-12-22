@@ -56,6 +56,19 @@ form label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}form 
 footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}footer h4{color:var(--ink);letter-spacing:2px;text-transform:uppercase;font-size:12px;margin:0 0 12px}footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:var(--gold)}
 .float-wa{position:fixed;right:18px;bottom:18px;z-index:25;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 @media(max-width:920px){nav.main{display:none}.menu-btn{display:inline-block;margin-left:auto}.split,.g2,.g3,.g4{grid-template-columns:1fr}.look{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.hero .bg{grid-template-columns:repeat(2,1fr)}footer .cols{grid-template-columns:1fr 1fr}section{padding:60px 18px}}
+
+.ticker{background:linear-gradient(90deg,#f5a623,#ffd28a,#f5a623);color:#140d03;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:600;letter-spacing:.4px}
+.ticker .tk{display:inline-flex;animation:tk 45s linear infinite;padding:7px 0}.ticker:hover .tk{animation-play-state:paused}
+.ticker span{padding:0 18px;display:inline-flex;align-items:center;gap:6px}.ticker a{color:inherit;text-decoration:none}.ticker i{font-style:normal;opacity:.55}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.carsec{padding:46px 0 40px;background:#0e0c0a;border-bottom:1px solid var(--line)}.carsec .hd{max-width:1240px;margin:0 auto 18px;padding:0 22px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.car{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:4px 22px;cursor:grab}.car::-webkit-scrollbar{display:none}
+.car .ci{flex:none;width:250px;height:320px;position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:#fff;background:#1a140d}
+.car .ci img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.car .ci:hover img{transform:scale(1.07)}
+.car .ci .ov{position:absolute;inset:auto 0 0 0;padding:50px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.9))}.car .ci b{display:block;font-family:Georgia,serif;font-weight:400;font-size:19px}
+.car .ci small{color:var(--gold2);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.car .ci .tag{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);border:1px solid var(--gold);color:var(--gold2);font-size:10px;letter-spacing:1px;border-radius:999px;padding:3px 9px}
+@media(max-width:600px){.car .ci{width:200px;height:260px}.ticker{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.ticker .tk{animation:none}}
 </style>
 </head>
 <body>
@@ -63,7 +76,7 @@ footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:
  <a class="brand" href="#top"><img src="img/logo.png" alt="Aura Studio logo"><span><b>Aura Studio</b><small>Ladies &amp; Gents Salon</small></span></a>
  <nav class="main" aria-label="Main"><a href="#services">Services &amp; prices</a><a href="#deals">Deals</a><a href="#wedding">Bridal &amp; Groom</a><a href="#lookbook">Lookbook</a><a href="#team">Team</a><a href="#visit">Visit</a><a class="btn" href="#book">Book now</a></nav>
  <button class="menu-btn" onclick="drawer(1)" aria-label="Open menu">Menu ☰</button>
-</div></header>
+</div><div class="ticker" aria-label="Salon info"><div class="tk" id="tk"></div></div></header>
 <div class="drawer" id="drawer" onclick="if(event.target.id==='drawer')drawer(0)"><div class="in"><button class="menu-btn" style="display:block;align-self:flex-end" onclick="drawer(0)">Close ✕</button>
  <a href="#services" onclick="drawer(0)">Services &amp; prices</a><a href="#deals" onclick="drawer(0)">Deals</a><a href="#wedding" onclick="drawer(0)">Bridal &amp; Groom</a><a href="#lookbook" onclick="drawer(0)">Lookbook</a><a href="#team" onclick="drawer(0)">Team</a><a href="#home" onclick="drawer(0)">Home service</a><a href="#visit" onclick="drawer(0)">Visit us</a><a href="#careers" onclick="drawer(0)">Careers</a><a class="btn" href="#book" onclick="drawer(0)">Book now</a></div></div>
 
@@ -73,6 +86,7 @@ footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:
  <div class="ctas"><a class="btn" href="#book">Book an appointment</a><a class="btn o" id="callTop" href="#">Call now</a><a class="btn o" href="#deals">See deals</a></div>
  <div class="badges"><span>Expert barbers</span><span>Ladies only section</span><span>Premium products</span><span>Hygiene guaranteed</span><span>Relaxing ambience</span></div></div></section>
 
+<section class="carsec" aria-label="Our services"><div class="hd"><div><div class="eyebrow">Ladies &amp; Gents</div><h2 style="margin:0">Our services</h2></div><a class="btn o" href="#services">All services</a></div><div class="car" id="car"></div></section>
 <section id="about"><div class="wrap split"><div><div class="eyebrow">Our salon</div><h2>Grooming redefined.<br>Confidence delivered.</h2><p class="lead">Aura Studio brings expert barbers and beauticians under one roof, with a separate ladies section, premium products and strict hygiene. Walk in, call ahead, or have us come to you.</p><div class="ctas"><a class="btn" href="#book">Book now</a><a class="btn o" href="#visit">Find us</a></div></div><img id="imAbout" src="img/salon.jpg" alt="Inside Aura Studio"></div></section>
 
 <section id="services" style="background:#0e0c0a"><div class="wrap"><div class="eyebrow">Services &amp; prices</div><h2>What we do</h2><p class="lead">Prices depend on hair length, products and stylist. Our deals below have fixed prices; for anything else, call or WhatsApp and reception will quote you.</p>
@@ -134,6 +148,15 @@ const TODAY=iso(new Date());
 const onLeave=(s,d)=>(s.leaves||[]).find(l=>l.status!=='Pending'&&d>=l.from&&d<=l.to);
 const dayOff=(s,d)=>(s.off||[]).includes(new Date(d+'T00:00').getDay());
 const wa=(t)=>'https://wa.me/'+A.salon.whatsapp+(t?'?text='+encodeURIComponent(t):'');
+
+function ticker(){const s=A.salon,ig=(s.instagram||'').replace(/\/$/,'').split('/').pop(),tel=p=>p.replace(/[^0-9+]/g,'');
+const it=[`<span><b>✦ ${esc(s.name||'Aura Studio')}</b> · Ladies &amp; Gents Salon</span>`,`<span>📍 ${esc(s.address)}</span>`,...(s.phones||[]).map(p=>`<span>📞 <a href="tel:${tel(p)}">${esc(p)}</a></span>`),s.whatsapp?`<span>💬 <a href="https://wa.me/${esc(s.whatsapp)}" target="_blank" rel="noopener">WhatsApp to book</a></span>`:'',ig?`<span>📸 <a href="${esc(s.instagram)}" target="_blank" rel="noopener">@${esc(ig)}</a></span>`:'',`<span>🏠 Home service available</span>`,`<span>🚶 Walk-ins welcome</span>`,s.hours?`<span>🕘 ${esc(s.hours)}</span>`:'',`<span><i>Look Good. Feel Aura.</i></span>`].filter(Boolean).join('<span><i>•</i></span>');
+$('#tk').innerHTML=it+'<span><i>•</i></span>'+it+'<span><i>•</i></span>'}
+function carousel(){const L=A.services.filter(x=>x.img);const h=L.map(x=>`<a class="ci" href="#services" data-sec="${esc(x.sec)}"><img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy" onerror="this.parentNode.remove()">${x.home?'<span class="tag">HOME SERVICE</span>':''}<div class="ov"><small>${esc(x.sec)} · ${esc(x.cat)}</small><b>${esc(x.name)}</b></div></a>`).join('');
+const c=$('#car');c.innerHTML=h+h;c.onclick=e=>{const a=e.target.closest('.ci');if(a)svc(a.dataset.sec)};
+if(c._r)return;c._r=1;let pause=0,last=0;const stop=()=>{pause=Date.now()+2500};['pointerdown','wheel','touchstart'].forEach(ev=>c.addEventListener(ev,stop,{passive:true}));c.onmouseenter=()=>pause=1e15;c.onmouseleave=()=>pause=0;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let x=0;(function f(t){const dt=last?Math.min(t-last,50):16;last=t;const half=c.scrollWidth/2;if(Date.now()>pause&&half>c.clientWidth){x+=dt*0.045;if(x>=half)x-=half;c.scrollLeft=x}else x=c.scrollLeft;requestAnimationFrame(f)})()}
 function render(){const s=A.salon;
  $('#callTop').href='tel:'+s.phones[0].replace(/\D/g,'');
  $('#callBtns').innerHTML=s.phones.map(p=>`<a class="btn o" href="tel:${p.replace(/\D/g,'')}">Call ${esc(p)}</a>`).join('')+`<a class="btn" href="${wa('Hi Aura Studio, I want to book an appointment.')}" target="_blank" rel="noopener">WhatsApp</a>`;
@@ -142,7 +165,7 @@ function render(){const s=A.salon;
  $('#addr').textContent=s.address;$('#fAddrTxt').textContent=s.address;$('#phones').innerHTML=s.phones.map(p=>`<a href="tel:${p.replace(/\D/g,'')}" style="text-decoration:none">${esc(p)}</a>`).join(' · ');$('#hours').textContent=s.hours;$('#mapBtn').href=s.map;$('#yr').textContent=new Date().getFullYear();
  const I=A.images||{};if(I.hero)$('#heroBg').innerHTML=I.hero.map(u=>`<img src="${esc(u)}" alt="" onerror="this.src='img/salon.jpg'">`).join('');[['#imAbout',I.about],['#imHome',I.home],['#imVisit',I.visit]].forEach(([k,u])=>{if(u)$(k).src=u});if(I.wedding)$('#wedding').style.background=`linear-gradient(rgba(14,12,10,.86),rgba(14,12,10,.94)),url(${I.wedding}) center/cover`;
  $('#homeNote').textContent=(A.settings&&A.settings.homeNote)||'';
- svc('Gents');deals('Gents');
+ svc('Gents');deals('Gents');ticker();carousel();
  $('#pkList').innerHTML=A.packages.map(p=>`<div class="card pk"><h3 style="font-size:26px">${esc(p.name)}</h3><div class="price">${p.price?rs(p.price):`<small style="font-size:18px;color:var(--gold2)">${esc(p.priceText||'Call for price')}</small>`}</div>${p.days.map(([d,it])=>`<div class="day"><b>${esc(d)}</b><ul style="margin:6px 0 0">${it.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}<div class="ctas"><a class="btn" href="${wa('Hi Aura Studio, I want to book the '+p.name+'. Wedding dates: ')}" target="_blank" rel="noopener">Book on WhatsApp</a></div></div>`).join('');
  $('#look').innerHTML=A.lookbook.map(l=>`<figure><img src="${esc(l.img)}" alt="${esc(l.t)}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${esc(l.t)}</figcaption></figure>`).join('');
  $('#teamList').innerHTML=A.staff.filter(x=>x.show).map(x=>{const l=onLeave(x,TODAY),o=dayOff(x,TODAY);return `<div class="card" style="text-align:center"><div class="av" style="margin:0 auto;${x.photo?`background-image:url(${x.photo})`:''}">${x.photo?'':esc(x.name[0])}</div><h3 style="margin-top:12px;font-size:20px">${esc(x.name)}</h3><div style="color:var(--mut);font-size:14px">${esc(x.role)} · ${esc(x.sec)}</div><span class="st ${l||o?'out':'in'}">${l?'Away until '+new Date(l.to+'T00:00').toDateString().slice(4,10):o?'Day off today':'In today'}</span></div>`}).join('');
