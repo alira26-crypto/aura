@@ -22,9 +22,9 @@
   function overlaps(x, d, time, dur, home, tr) {
     if (x.d !== d) return false;
     var a = tm(x.t), e = a + (x.u || 45);
-    if (x.h) { a -= tr; e += tr; }
+    if (x.h && !x.g) { a -= tr; e += tr; }
     var s = tm(time), f = s + dur;
-    if (home) { s -= tr; f += tr; }
+    if (home && !x.g) { s -= tr; f += tr; }
     return s < e && f > a;
   }
   function staffBusy(busy, sid, d, time, dur, home, tr, except) {
@@ -95,5 +95,20 @@
   }
   // minutes for a service / deal / package picked as 's:id' | 'd:id' | 'p:id'
   function durOf(site, v) { if (!v) return 45; var p = String(v).split(':'), L = p[0] === 'd' ? site.deals : p[0] === 'p' ? site.packages : site.services; var x = (L || []).filter(function (y) { return y.id === p[1]; })[0]; return (x && +x.dur) || (p[0] === 'p' ? 180 : 45); }
-  g.AuraRules = { durOf: durOf, tm: tm, t12: t12, hours: hours, away: away, fromBookings: fromBookings, check: check, freeStaff: freeStaff, suggest: suggest };
+  /* free start-time ranges per stylist for a date/duration: [{staff, ranges:[[startMin,endMin],...]}]
+     extra(time) may veto a time (e.g. the client is busy with another service then) */
+  function freeSlots(site, busy, o, extra) {
+    var H = hours(site), out = [];
+    eligible(site, o.sec, o.home).forEach(function (s) {
+      if (s.show === false || away(s, o.d)) return;
+      var a = Math.max(tm(H.open), tm(s.start || H.open)), b = Math.min(tm(H.close), tm(s.end || H.close)) - o.dur, ranges = [], cur = null;
+      for (var m = a; m <= b; m += 15) {
+        var t = hhmm(m), ok = check(site, busy, { sec: o.sec, home: o.home, sid: s.id, d: o.d, time: t, dur: o.dur, except: o.except }).ok && (!extra || extra(t));
+        if (ok) { if (cur && cur[1] === m - 15) cur[1] = m; else { cur = [m, m]; ranges.push(cur); } }
+      }
+      out.push({ staff: s, ranges: ranges });
+    });
+    return out;
+  }
+  g.AuraRules = { durOf: durOf, freeSlots: freeSlots, hhmm: hhmm, tm: tm, t12: t12, hours: hours, away: away, fromBookings: fromBookings, check: check, freeStaff: freeStaff, suggest: suggest };
 })(window);

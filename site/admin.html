@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223043040">
+<meta name="build" content="20261223043500">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Reception</title><link rel="icon" href="img/logo.png"><meta name="robots" content="noindex">
 <style>
@@ -34,8 +34,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--mut);tex
 </style></head>
 <body>
 <div id="app"></div><div class="modal" id="modal" onclick="if(event.target.id==='modal')closeM()"><div class="card" id="mb"></div></div><div class="toast" id="toast"></div>
-<script src="rules.js?v=20261223043040"></script>
-<script src="data.js?v=20261223043040"></script>
+<script src="rules.js?v=20261223043500"></script>
+<script src="data.js?v=20261223043500"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -103,24 +103,27 @@ P.new=()=>{const s=SITE();return `<h2>New booking</h2><div class="info">Use this
  <div><label>Client name</label><input id="nn"></div><div><label>Mobile</label><input id="np" placeholder="03xx xxxxxxx" oninput="nbClient()"></div>
  <div><label>For</label><select id="nsec" onchange="nbChange()"><option>Gents</option><option>Ladies</option></select></div>
  <div style="grid-column:span 2"><label>Service / deal / package</label><select id="nw" onchange="nbPrice()"></select></div>
- <div><label>Price (Rs)</label><input id="npr" type="number"></div><div><label>Duration (min)</label><input id="ndu" type="number" value="45"></div>
+ <div><label>Price (Rs)</label><input id="npr" type="number"></div><div><label>Duration (min)</label><input id="ndu" type="number" value="45" onchange="nbSlots()"></div>
  <div><label>Date</label><input id="nd" type="date" value="${TODAY}" onchange="nbChange()"></div><div><label>Time</label><input id="ntm" type="time" step="900" value="${tT(Math.ceil((new Date().getHours()*60+new Date().getMinutes()+15)/15)*15%1440)}" onchange="nbChange()"></div>
- <div style="grid-column:span 2"><label>Stylist</label><select id="nst"></select></div>
+ <div style="grid-column:span 2"><label>Stylist</label><select id="nst" onchange="nbSlots()"></select></div>
  <div id="naddrW" style="grid-column:span 3;display:none"><label>Home address (area, house, landmark)</label><input id="naddr"></div>
  <div style="grid-column:span 3"><label>Note</label><input id="nnote"></div></div>
- <div id="nmsg" class="mut" style="margin-top:8px"></div><div class="row" style="margin-top:12px"><button class="btn" onclick="nbSave(false)">Save booking</button><button class="btn wa" onclick="nbSave(true)">Save + send WhatsApp confirmation</button></div></div>`};
+ <div id="nmsg" class="mut" style="margin-top:8px"></div><div class="row" style="margin-top:12px"><button class="btn" onclick="nbSave(false)">Save booking</button><button class="btn wa" onclick="nbSave(true)">Save + send WhatsApp confirmation</button><button class="btn o" onclick="nbSave(false,true)">Save + next service (same client)</button></div><div id="nslots" style="margin-top:12px"></div></div>`};
 AF.new=()=>nbChange();
 function nbChange(){const s=SITE(),sec=$('#nsec').value,home=$('#nt').value==='home',d=$('#nd').value;$('#naddrW').style.display=home?'block':'none';
- const cur=$('#nw').value;$('#nw').innerHTML='<optgroup label="Deals">'+s.deals.filter(x=>x.sec===sec&&x.active).map(x=>`<option value="d:${x.id}">${esc(x.name)} · ${rs(x.price)}</option>`).join('')+'</optgroup><optgroup label="Services">'+s.services.filter(x=>x.sec===sec&&(!home||x.home)).map(x=>`<option value="s:${x.id}">${esc(x.name)}</option>`).join('')+'</optgroup><optgroup label="Packages">'+s.packages.map(p=>`<option value="p:${p.id}">${esc(p.name)}</option>`).join('')+'</optgroup>';if(cur)$('#nw').value=cur;
+ const cur=$('#nw').value;$('#nw').innerHTML='<optgroup label="Deals">'+s.deals.filter(x=>x.sec===sec&&x.active).map(x=>`<option value="d:${x.id}">${esc(x.name)} · ${rs(x.price)}</option>`).join('')+'</optgroup><optgroup label="Services">'+s.services.filter(x=>x.sec===sec&&(!home||x.home)).map(x=>`<option value="s:${x.id}">${esc(x.name)}</option>`).join('')+'</optgroup><optgroup label="Packages">'+s.packages.map(p=>`<option value="p:${p.id}">${esc(p.name)}</option>`).join('')+'</optgroup>';if(cur)$('#nw').value=cur;setTimeout(nbSlots,0);
  $('#nst').innerHTML='<option value="">Any / decide later</option>'+s.staff.filter(x=>x.sec===sec||x.sec==='Both').map(x=>{const a=away(x,d);const nh=home&&!x.home;return `<option value="${x.id}" ${a||nh?'disabled':''}>${esc(x.name)}${a?' — '+a:nh?' — no home visits':''}</option>`}).join('');nbPrice()}
-function nbPrice(){const v=$('#nw').value;if(!v)return;if($('#ndu'))$('#ndu').value=AuraRules.durOf(SITE(),v);const[k,id]=v.split(':');const s=SITE();if(k==='d')$('#npr').value=s.deals.find(x=>x.id===id).price;if(k==='p')$('#npr').value=s.packages.find(x=>x.id===id).price||'';if(k==='s')$('#npr').value=''}
+function nbSlots(){const el=$('#nslots');if(!el||!$('#nd'))return;const d=$('#nd').value,dur=+$('#ndu').value||45,sec=$('#nsec').value,home=$('#nt').value==='home';if(!d){el.innerHTML='';return}
+ const F=AuraRules.freeSlots(SITE(),AuraRules.fromBookings(D.bookings),{sec,home,d,dur}),H=AuraRules.hhmm,T=t12;const off=SITE().staff.filter(x=>(x.sec===sec||x.sec==='Both')&&away(x,d));
+ el.innerHTML=`<div class="card" style="background:transparent;border-style:dashed"><b>Free slots · ${dur} min · ${fD(d)}</b><div class="mut">Click a time to fill stylist and time.</div>${F.map(f=>`<div style="display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line,#eee);margin-top:6px"><div style="width:110px;font-weight:600">${esc(f.staff.name)}</div><div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center">${f.ranges.length?f.ranges.map(g=>{const pts=[];for(let m=g[0];m<=g[1]&&pts.length<8;m+=30)pts.push(m);return `<span class="mut" style="font-size:11px">${T(H(g[0]))}–${T(H(g[1]))}</span>`+pts.map(m=>`<button class="btn o s" onclick="nst.value='${f.staff.id}';ntm.value='${H(m)}';nbSlots()">${T(H(m))}</button>`).join('')}).join(''):'<span class="mut">Fully booked</span>'}</div></div>`).join('')}${off.map(x=>`<div style="display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line,#eee);margin-top:6px"><div style="width:110px;font-weight:600">${esc(x.name)}</div><span class="mut">${away(x,d)}</span></div>`).join('')}</div>`}
+function nbPrice(){const v=$('#nw').value;if(!v)return;if($('#ndu'))$('#ndu').value=AuraRules.durOf(SITE(),v);setTimeout(nbSlots,0);const[k,id]=v.split(':');const s=SITE();if(k==='d')$('#npr').value=s.deals.find(x=>x.id===id).price;if(k==='p')$('#npr').value=s.packages.find(x=>x.id===id).price||'';if(k==='s')$('#npr').value=''}
 function nbClient(){const ph=$('#np').value.replace(/\D/g,'');const b=[...D.bookings].reverse().find(x=>x.phone.replace(/\D/g,'')===ph);if(b&&!$('#nn').value){$('#nn').value=b.client;$('#nmsg').textContent='Returning client: '+D.bookings.filter(x=>x.phone.replace(/\D/g,'')===ph).length+' past bookings'}}
-function nbSave(sendIt){const t=$('#nt').value,sid=$('#nst').value,d=$('#nd').value,time=$('#ntm').value,dur=+$('#ndu').value||45;
+function nbSave(sendIt,next){const t=$('#nt').value,sid=$('#nst').value,d=$('#nd').value,time=$('#ntm').value,dur=+$('#ndu').value||45;
  if(!$('#nn').value.trim())return toast('Enter client name');if(t!=='walkin'&&$('#np').value.replace(/\D/g,'').length<10)return toast('Enter a valid mobile number');if(t==='home'&&!$('#naddr').value.trim())return toast('Enter home address');
  {const r=ruleCheck({sec:$('#nsec').value,home:t==='home',sid,d,time,dur});if(!r.ok)return toast(r.msg+(r.times.length?' Free: '+r.times.map(t12).join(', '):'')+(r.staff.length&&sid?' · Free stylists: '+r.staff.map(x=>x.name).join(', '):''))}
  const b={id:uid(),ref:'AUR-'+(++D.seq),type:t,client:$('#nn').value.trim(),phone:$('#np').value.trim(),sec:$('#nsec').value,what:$('#nw').selectedOptions[0].text,staff:sid,date:d,time,dur,total:+$('#npr').value||0,paid:0,addr:$('#naddr').value,note:$('#nnote').value,status:t==='walkin'?'arrived':'booked',log:[]};
  log(b,'Booking created ('+(t==='walkin'?'walk-in':t==='home'?'home service by phone':'phone/WhatsApp')+')');D.bookings.push(b);save();
- if(sendIt&&b.phone){b.status=b.status==='booked'?'confirmed':b.status;log(b,'Confirmed');save();sendWA(b.id,'confirmed')}toast('Saved '+b.ref);go('today')}
+ if(sendIt&&b.phone){b.status=b.status==='booked'?'confirmed':b.status;log(b,'Confirmed');save();sendWA(b.id,'confirmed')}toast('Saved '+b.ref);if(next){const k={nt:t,nsec:b.sec,nd:d,nn:b.client,np:b.phone,naddr:b.addr};go('new');Object.keys(k).forEach(x=>{if($('#'+x))$('#'+x).value=k[x]});$('#ntm').value=AuraRules.hhmm(tm(time)+dur);nbChange();toast('Saved '+b.ref+' · now add the next service')}else go('today')}
 // ---------- booking detail ----------
 function setS(id,s){const b=BK(id);b.status=s;if(s==='done'){const n=new Date();b.endAt=(b.date===iso(n)&&tm(pad(n.getHours())+':'+pad(n.getMinutes()))>tm(b.time))?pad(n.getHours())+':'+pad(n.getMinutes()):''}else delete b.endAt;log(b,'Status: '+lab(b,s));save();if(WA_T[s]&&b.phone&&confirmWA(s))sendWA(id,s);if(s==='done'&&b.total>b.paid){openB(id);toast('Take payment');return}go(cur);if($('#modal').style.display==='flex')openB(id)}
 const confirmWA=s=>['confirmed','onway','arrived','done','cancelled'].includes(s);
