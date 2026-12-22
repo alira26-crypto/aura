@@ -52,6 +52,7 @@ window.AURA_DEFAULT = {
     { id: "s2", name: "Barber 2", role: "Barber", sec: "Gents", start: "12:00", end: "23:00", off: [2], phone: "", home: true, show: true, leaves: [] },
     { id: "s3", name: "Beautician 1", role: "Senior beautician", sec: "Ladies", start: "11:00", end: "20:00", off: [1], phone: "", home: true, show: true, leaves: [] }
   ],
+  hero: { eyebrow: "New Garden Town · Lahore", line1: "Look Good.", line2: "Feel Aura.", text: "A ladies & gents salon for sharp cuts, clean fades, glowing skin and wedding-day looks. Book by phone or WhatsApp, at the salon or at your home." },
   sliderLabel: "OUR SERVICES",
   slider: [
     { img: "img/px/32329615.jpg", top: "Gents \u00b7 Hair", title: "Haircut & styling", tag: "HOME SERVICE" },

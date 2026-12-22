@@ -100,7 +100,7 @@ footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:
 
 <main id="top">
 <section class="hero"><div class="bg" id="heroBg"></div><div class="shade"></div>
- <div class="txt"><div class="eyebrow">New Garden Town · Lahore</div><h1>Look Good.<br><i>Feel Aura.</i></h1><p class="lead">A ladies &amp; gents salon for sharp cuts, clean fades, glowing skin and wedding-day looks. Book by phone or WhatsApp, at the salon or at your home.</p>
+ <div class="txt"><div class="eyebrow" id="hEye">New Garden Town · Lahore</div><h1><span id="hL1">Look Good.</span><br><i id="hL2">Feel Aura.</i></h1><p class="lead" id="hTxt">A ladies &amp; gents salon for sharp cuts, clean fades, glowing skin and wedding-day looks. Book by phone or WhatsApp, at the salon or at your home.</p>
  <div class="ctas"><a class="btn" href="#book">Book an appointment</a><a class="btn o" id="callTop" href="#">Call now</a><a class="btn o" href="#deals">See deals</a></div>
  <div class="badges"><span>Expert barbers</span><span>Ladies only section</span><span>Premium products</span><span>Hygiene guaranteed</span><span>Relaxing ambience</span></div></div><div class="hs" id="hs" aria-label="Services slider"></div></section>
 
@@ -152,7 +152,7 @@ footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura. · Stock photos: Pexels (free license)</p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="data.js?v=slider1"></script>
+<script src="data.js?v=hero1"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -173,6 +173,7 @@ $('#tk').innerHTML=it+'<span><i>•</i></span>'+it+'<span><i>•</i></span>'}
 function carousel(){const L=A.services.filter(x=>x.img);const h=L.map(x=>`<a class="ci" href="#services" data-sec="${esc(x.sec)}"><img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy" onerror="this.parentNode.remove()">${x.home?'<span class="tag">HOME SERVICE</span>':''}<div class="ov"><small>${esc(x.sec)} · ${esc(x.cat)}</small><b>${esc(x.name)}</b></div></a>`).join('');
 const c=$('#car');c.innerHTML=`<div class="trk" style="--dur:${Math.max(30,L.length*5)}s">${h}${h}</div>`;c.onclick=e=>{const a=e.target.closest('.ci');if(a)svc(a.dataset.sec)};
 if('IntersectionObserver' in window&&!c._io){c._io=new IntersectionObserver(es=>es.forEach(en=>{const t=c.querySelector('.trk');if(t)t.style.animationPlayState=en.isIntersecting?'':'paused'}));c._io.observe(c)}}
+function heroText(){const H=A.hero||{};[['#hEye','eyebrow'],['#hL1','line1'],['#hL2','line2'],['#hTxt','text']].forEach(([q,k])=>{if(H[k]!=null)$(q).textContent=H[k]})}
 function heroSlider(){const L=(A.slider&&A.slider.length?A.slider:A.services.map(x=>({img:x.img,top:x.sec+' · '+x.cat,title:x.name,tag:x.home?'HOME SERVICE':''}))).filter(x=>x.img);const el=$('#hs');clearInterval(el._t);if(!L.length){el.style.display='none';return}el.style.display='';
 el.innerHTML=L.map((x,k)=>`<div class="sl${k?'':' on'}"><img src="${esc(x.img)}" alt="${esc(x.title||'')}"${k>1?' loading="lazy"':''}>${x.tag?`<span class="hb">${esc(x.tag)}</span>`:''}<div class="cap">${x.top?`<small>${esc(x.top)}</small>`:''}${x.title?`<b>${esc(x.title)}</b>`:''}</div></div>`).join('')+(A.sliderLabel?`<span class="lbl">${esc(A.sliderLabel)}</span>`:'')+(L.length>1?`<div class="nav"><div class="dots">${L.map((_,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</div></div>`:'');
 let cur=0;const sl=el.querySelectorAll('.sl'),dt=el.querySelectorAll('.dots i');if(L.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -185,7 +186,7 @@ function render(){const s=A.salon;
  $('#addr').textContent=s.address;$('#fAddrTxt').textContent=s.address;$('#phones').innerHTML=s.phones.map(p=>`<a href="tel:${p.replace(/\D/g,'')}" style="text-decoration:none">${esc(p)}</a>`).join(' · ');$('#hours').textContent=s.hours;$('#mapBtn').href=s.map;$('#yr').textContent=new Date().getFullYear();
  const I=A.images||{};if(I.hero)$('#heroBg').innerHTML=I.hero.map(u=>`<img src="${esc(u)}" alt="" onerror="this.src='img/salon.jpg'">`).join('');[['#imAbout',I.about],['#imHome',I.home],['#imVisit',I.visit]].forEach(([k,u])=>{if(u)$(k).src=u});if(I.wedding)$('#wedding').style.background=`linear-gradient(rgba(14,12,10,.86),rgba(14,12,10,.94)),url(${I.wedding}) center/cover`;
  $('#homeNote').textContent=(A.settings&&A.settings.homeNote)||'';
- svc('Gents');deals('Gents');ticker();carousel();heroSlider();
+ svc('Gents');deals('Gents');ticker();carousel();heroSlider();heroText();
  $('#pkList').innerHTML=A.packages.map(p=>`<div class="card pk"><h3 style="font-size:26px">${esc(p.name)}</h3><div class="price">${p.price?rs(p.price):`<small style="font-size:18px;color:var(--gold2)">${esc(p.priceText||'Call for price')}</small>`}</div>${p.days.map(([d,it])=>`<div class="day"><b>${esc(d)}</b><ul style="margin:6px 0 0">${it.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}<div class="ctas"><a class="btn" href="${wa('Hi Aura Studio, I want to book the '+p.name+'. Wedding dates: ')}" target="_blank" rel="noopener">Book on WhatsApp</a></div></div>`).join('');
  $('#look').innerHTML=A.lookbook.map(l=>`<figure><img src="${esc(l.img)}" alt="${esc(l.t)}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${esc(l.t)}</figcaption></figure>`).join('');
  $('#teamList').innerHTML=A.staff.filter(x=>x.show).map(x=>{const l=onLeave(x,TODAY),o=dayOff(x,TODAY);return `<div class="card" style="text-align:center"><div class="av" style="margin:0 auto;${x.photo?`background-image:url(${x.photo})`:''}">${x.photo?'':esc(x.name[0])}</div><h3 style="margin-top:12px;font-size:20px">${esc(x.name)}</h3><div style="color:var(--mut);font-size:14px">${esc(x.role)} · ${esc(x.sec)}</div><span class="st ${l||o?'out':'in'}">${l?'Away until '+new Date(l.to+'T00:00').toDateString().slice(4,10):o?'Day off today':'In today'}</span></div>`}).join('');
