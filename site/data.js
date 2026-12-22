@@ -18,14 +18,14 @@ window.AURA_DEFAULT = {
     { id: "m-fade", sec: "Gents", cat: "Hair", name: "Skin fade / taper", img: "img/fade1.jpg", home: true },
     { id: "m-beard", sec: "Gents", cat: "Beard", name: "Beard shave & shaping", img: "img/beard1.jpg", home: true },
     { id: "m-polish", sec: "Gents", cat: "Hair", name: "Hair polish & treatment", img: "img/style1.jpg", home: false },
-    { id: "m-facial", sec: "Gents", cat: "Skin", name: "Facial, skin polish & black mask", img: "", home: true },
+    { id: "m-facial", sec: "Gents", cat: "Skin", name: "Facial, skin polish & black mask", img: "https://images.pexels.com/photos/7446671/pexels-photo-7446671.jpeg?auto=compress&cs=tinysrgb&w=800", home: true },
     { id: "m-mani", sec: "Gents", cat: "Hands & feet", name: "Manicure & pedicure", img: "", home: true },
     { id: "w-thread", sec: "Ladies", cat: "Face", name: "Threading", img: "", home: true },
-    { id: "w-facial", sec: "Ladies", cat: "Skin", name: "Facial, Hydra facial & whitening", img: "", home: true },
-    { id: "w-polish", sec: "Ladies", cat: "Skin", name: "Skin polish & cleansing", img: "", home: true },
+    { id: "w-facial", sec: "Ladies", cat: "Skin", name: "Facial, Hydra facial & whitening", img: "https://images.pexels.com/photos/3985329/pexels-photo-3985329.jpeg?auto=compress&cs=tinysrgb&w=800", home: true },
+    { id: "w-polish", sec: "Ladies", cat: "Skin", name: "Skin polish & cleansing", img: "https://images.pexels.com/photos/3985323/pexels-photo-3985323.jpeg?auto=compress&cs=tinysrgb&w=800", home: true },
     { id: "w-wax", sec: "Ladies", cat: "Body", name: "Waxing (half / full body)", img: "", home: true },
     { id: "w-mani", sec: "Ladies", cat: "Hands & feet", name: "Manicure & pedicure", img: "", home: true },
-    { id: "w-makeup", sec: "Ladies", cat: "Makeup", name: "Party & bridal makeup", img: "", home: true }
+    { id: "w-makeup", sec: "Ladies", cat: "Makeup", name: "Party & bridal makeup", img: "https://images.pexels.com/photos/34025162/pexels-photo-34025162.jpeg?auto=compress&cs=tinysrgb&w=800", home: true }
   ],
   deals: [
     { id: "m1", sec: "Gents", name: "Deal 1", price: 1500, items: ["Haircut", "Beard / shave", "Hair styling", "Face cleansing", "Face mask"], active: true },
@@ -53,10 +53,12 @@ window.AURA_DEFAULT = {
     { id: "s3", name: "Beautician 1", role: "Senior beautician", sec: "Ladies", start: "11:00", end: "20:00", off: [1], phone: "", home: true, show: true, leaves: [] }
   ],
   lookbook: [
-    { img: "img/fade2.jpg", t: "Clean skin fade" }, { img: "img/final1.jpg", t: "Textured volume" },
+    { img: "https://images.pexels.com/photos/34025162/pexels-photo-34025162.jpeg?auto=compress&cs=tinysrgb&w=800", t: "Bridal look" }, { img: "img/fade2.jpg", t: "Clean skin fade" }, { img: "img/final1.jpg", t: "Textured volume" },
     { img: "img/cut2.jpg", t: "Scissor precision" }, { img: "img/final2.jpg", t: "Sharp beard line" },
     { img: "img/top.jpg", t: "Shaping the top" }, { img: "img/product.jpg", t: "Premium products" },
-    { img: "img/scissor.jpg", t: "Detail work" }, { img: "img/salon.jpg", t: "Relaxing ambience" }
+    { img: "img/scissor.jpg", t: "Detail work" }, { img: "img/salon.jpg", t: "Relaxing ambience" },
+    { img: "https://images.pexels.com/photos/29624010/pexels-photo-29624010.jpeg?auto=compress&cs=tinysrgb&w=800", t: "Bridal glam" }, { img: "https://images.pexels.com/photos/11742218/pexels-photo-11742218.jpeg?auto=compress&cs=tinysrgb&w=800", t: "Party makeup" },
+    { img: "https://images.pexels.com/photos/29555469/pexels-photo-29555469.jpeg?auto=compress&cs=tinysrgb&w=800", t: "Hair colour" }, { img: "https://images.pexels.com/photos/696285/pexels-photo-696285.jpeg?auto=compress&cs=tinysrgb&w=800", t: "Blow-dry & styling" }
   ],
   settings: { homeService: true, homeNote: "Home service in Lahore. Visit charge depends on area: ask reception." }
 };
