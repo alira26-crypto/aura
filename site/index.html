@@ -11,7 +11,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55}
 a{color:inherit}img{max-width:100%;display:block}
 .serif{font-family:Georgia,"Times New Roman",serif}
-header{position:sticky;top:0;z-index:20;background:rgba(11,10,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:#0b0a09;border-bottom:1px solid var(--line)}
 .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:12px 22px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand img{width:46px;height:46px;border-radius:50%}
 .brand b{font-family:Georgia,serif;font-size:22px;letter-spacing:.5px}.brand small{display:block;color:var(--mut);font-size:11px;letter-spacing:2px;text-transform:uppercase}
@@ -27,7 +27,7 @@ h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;margin:0}
 h2{font-size:clamp(30px,4vw,48px);margin:10px 0 14px}
 .lead{color:var(--mut);font-size:18px;max-width:640px}
 .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;padding:0;overflow:hidden}
-.hero .bg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}.hero .bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.hero .bg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}.hero .bg img{width:100%;height:100%;object-fit:cover}.hero .bg::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}.hero .bg{position:absolute}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(to top,#0b0a09 8%,rgba(11,10,9,.35) 55%,rgba(11,10,9,.1))}
 .hero .txt{position:relative;max-width:1240px;margin:0 auto;padding:0 22px 80px;width:100%}
 .hero h1{font-size:clamp(44px,7vw,96px);line-height:1.02}.hero h1 i{color:var(--gold2)}
@@ -79,6 +79,14 @@ footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:
 .hs .lbl{position:absolute;top:14px;right:14px;z-index:3;font-size:10px;letter-spacing:2px;color:#fff;background:rgba(0,0,0,.5);border-radius:999px;padding:4px 10px}
 @media(min-width:921px){.hero .txt>*{max-width:min(640px,55vw)}}
 @media(max-width:920px){.hero{flex-direction:column;align-items:stretch}.hs{position:relative;right:auto;bottom:auto;width:auto;margin:0 18px 40px;aspect-ratio:16/11}.hero .txt{padding-bottom:28px}}
+
+.car{overflow:hidden!important;cursor:default}.car .trk{display:flex;gap:16px;width:max-content;animation:carm var(--dur,70s) linear infinite;will-change:transform}.car:hover .trk{animation-play-state:paused}
+@keyframes carm{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 8px))}}
+.hs .sl.on img{will-change:transform}
+.totop{position:fixed;right:28px;bottom:100px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:#15120e;color:var(--gold);font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,background .2s;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.totop.show{opacity:1;visibility:visible;transform:none}.totop:hover{background:var(--gold);color:#120c03}
+@media(max-width:600px){.totop{right:18px;bottom:88px;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.car .trk{animation:none}}
 </style>
 </head>
 <body>
@@ -163,11 +171,8 @@ function ticker(){const s=A.salon,ig=(s.instagram||'').replace(/\/$/,'').split('
 const it=[`<span><b>✦ ${esc(s.name||'Aura Studio')}</b> · Ladies &amp; Gents Salon</span>`,`<span>📍 ${esc(s.address)}</span>`,...(s.phones||[]).map(p=>`<span>📞 <a href="tel:${tel(p)}">${esc(p)}</a></span>`),s.whatsapp?`<span>💬 <a href="https://wa.me/${esc(s.whatsapp)}" target="_blank" rel="noopener">WhatsApp to book</a></span>`:'',ig?`<span>📸 <a href="${esc(s.instagram)}" target="_blank" rel="noopener">@${esc(ig)}</a></span>`:'',`<span>🏠 Home service available</span>`,`<span>🚶 Walk-ins welcome</span>`,s.hours?`<span>🕘 ${esc(s.hours)}</span>`:'',`<span><i>Look Good. Feel Aura.</i></span>`].filter(Boolean).join('<span><i>•</i></span>');
 $('#tk').innerHTML=it+'<span><i>•</i></span>'+it+'<span><i>•</i></span>'}
 function carousel(){const L=A.services.filter(x=>x.img);const h=L.map(x=>`<a class="ci" href="#services" data-sec="${esc(x.sec)}"><img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy" onerror="this.parentNode.remove()">${x.home?'<span class="tag">HOME SERVICE</span>':''}<div class="ov"><small>${esc(x.sec)} · ${esc(x.cat)}</small><b>${esc(x.name)}</b></div></a>`).join('');
-const c=$('#car');c.innerHTML=h+h;c.onclick=e=>{const a=e.target.closest('.ci');if(a)svc(a.dataset.sec)};
-if(c._r)return;c._r=1;let pause=0,last=0;const stop=()=>{pause=Date.now()+2500};['pointerdown','wheel','touchstart'].forEach(ev=>c.addEventListener(ev,stop,{passive:true}));c.onmouseenter=()=>pause=1e15;c.onmouseleave=()=>pause=0;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-let x=0;(function f(t){const dt=last?Math.min(t-last,50):16;last=t;const half=c.scrollWidth/2;if(Date.now()>pause&&half>c.clientWidth){x+=dt*0.045;if(x>=half)x-=half;c.scrollLeft=x}else x=c.scrollLeft;requestAnimationFrame(f)})()}
-
+const c=$('#car');c.innerHTML=`<div class="trk" style="--dur:${Math.max(30,L.length*5)}s">${h}${h}</div>`;c.onclick=e=>{const a=e.target.closest('.ci');if(a)svc(a.dataset.sec)};
+if('IntersectionObserver' in window&&!c._io){c._io=new IntersectionObserver(es=>es.forEach(en=>{const t=c.querySelector('.trk');if(t)t.style.animationPlayState=en.isIntersecting?'':'paused'}));c._io.observe(c)}}
 function heroSlider(){const L=(A.slider&&A.slider.length?A.slider:A.services.map(x=>({img:x.img,top:x.sec+' · '+x.cat,title:x.name,tag:x.home?'HOME SERVICE':''}))).filter(x=>x.img);const el=$('#hs');clearInterval(el._t);if(!L.length){el.style.display='none';return}el.style.display='';
 el.innerHTML=L.map((x,k)=>`<div class="sl${k?'':' on'}"><img src="${esc(x.img)}" alt="${esc(x.title||'')}"${k>1?' loading="lazy"':''}>${x.tag?`<span class="hb">${esc(x.tag)}</span>`:''}<div class="cap">${x.top?`<small>${esc(x.top)}</small>`:''}${x.title?`<b>${esc(x.title)}</b>`:''}</div></div>`).join('')+(A.sliderLabel?`<span class="lbl">${esc(A.sliderLabel)}</span>`:'')+(L.length>1?`<div class="nav"><div class="dots">${L.map((_,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</div></div>`:'');
 let cur=0;const sl=el.querySelectorAll('.sl'),dt=el.querySelectorAll('.dots i');if(L.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -201,5 +206,7 @@ function sendBooking(e){e.preventDefault();if(!styCheck())return false;const ph=
  window.open(wa(msg),'_blank','noopener');return false}
 load();
 </script>
+<button class="totop" id="totop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>(function(){const b=document.getElementById('totop');let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{b.classList.toggle('show',scrollY>600);tk=0})},{passive:true})})()</script>
 </body>
 </html>
