@@ -89,5 +89,5 @@ window.AURA_DEFAULT = {
     visit: "img/px/4969838.jpg",
     wedding: "img/px/29624010.jpg"
   },
-  settings: { homeService: true, homeNote: "Home service in Lahore. Visit charge depends on area: ask reception." }
+  settings: { homeService: true, open: "11:00", close: "23:00", travel: 45, homeNote: "Home service in Lahore. Visit charge depends on area: ask reception." }
 };

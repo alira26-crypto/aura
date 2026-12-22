@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223041629">
+<meta name="build" content="20261223042620">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -148,7 +148,7 @@ footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:
   <label>For</label><div class="seg"><label><input type="radio" name="sec" value="Gents" checked><span>Gents</span></label><label><input type="radio" name="sec" value="Ladies"><span>Ladies</span></label></div>
   <label for="fSvc">Service or deal</label><select id="fSvc"></select>
   <label for="fSty">Stylist (optional)</label><select id="fSty"></select>
-  <div class="grid g2" style="gap:12px"><div><label for="fDate">Preferred date</label><input id="fDate" type="date" required></div><div><label for="fTime">Preferred time</label><input id="fTime" type="time" required></div></div>
+  <div class="grid g2" style="gap:12px"><div><label for="fDate">Preferred date</label><input id="fDate" type="date" required></div><div><label for="fTime">Preferred time</label><input id="fTime" type="time" required step="900"></div></div>
   <div id="fStyNote" style="color:#f5b3a9;font-size:13px;margin-top:6px"></div>
   <label for="fName">Your name</label><input id="fName" required autocomplete="name">
   <label for="fPhone">Mobile number</label><input id="fPhone" required inputmode="tel" placeholder="03xx xxxxxxx" autocomplete="tel">
@@ -172,7 +172,8 @@ footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura. · Stock photos: Pexels (free license)</p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="data.js?v=20261223041629"></script>
+<script src="rules.js?v=20261223042620"></script>
+<script src="data.js?v=20261223042620"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -223,11 +224,17 @@ function stAway(s,d){return onLeave(s,d)?'on leave':dayOff(s,d)?'day off':''}
 function fmtD(d){return new Date(d+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
 function nextFree(s,d){let t=new Date(d+'T00:00');for(let i=1;i<=60;i++){t.setDate(t.getDate()+1);const v=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');if(!stAway(s,v))return v}return ''}
 function pickSty(id){$('#fSty').value=id;styCheck()}function pickDate(v){$('#fDate').value=v;opts()}
-function styCheck(){const id=$('#fSty').value,d=$('#fDate').value,box=$('#fStyNote');let bad=false;
- if(id&&d){const s=A.staff.find(x=>x.id===id),a=s&&stAway(s,d);if(a){bad=true;const others=stList().filter(x=>x.id!==id&&!stAway(x,d)),nf=nextFree(s,d);
-  box.innerHTML=`<div class="alert" role="alert"><b>⚠ ${esc(s.name)} is ${a==='on leave'?'on leave':'off'} on ${fmtD(d)}.</b><div>Please book with another stylist, or choose another day.</div>${others.length?`<div class="sug">Available that day: ${others.map(x=>`<button type="button" onclick="pickSty('${x.id}')">${esc(x.name)}</button>`).join('')}<button type="button" onclick="pickSty('')">Any available stylist</button></div>`:`<div class="sug"><button type="button" onclick="pickSty('')">Any available stylist</button></div>`}${nf?`<div class="sug">Next day ${esc(s.name)} is in: <button type="button" onclick="pickDate('${nf}')">${fmtD(nf)}</button></div>`:''}</div>`}}
- if(!bad)box.innerHTML='';return !bad}
-function formInit(){$('#fDate').min=TODAY;if(!$('#fDate').value)$('#fDate').value=TODAY;$$('input[name=sec],input[name=type]').forEach(r=>r.onchange=opts);$('#fSty').onchange=styCheck;$('#fDate').onchange=opts;opts()}
+function busyNow(){let L=[];try{const R=JSON.parse(localStorage.getItem('aura_reception_v1'));if(R&&R.bookings)L=AuraRules.fromBookings(R.bookings)}catch(e){}const ids=new Set(L.map(x=>x.id));(A.busy||[]).forEach(x=>{if(!x.id||!ids.has(x.id))L.push(x)});return L}
+function styCheck(){const id=$('#fSty').value,d=$('#fDate').value,time=$('#fTime').value,box=$('#fStyNote'),home=$('input[name=type]:checked').value==='Home service',sec=$('input[name=sec]:checked').value;
+ const H=AuraRules.hours(A);$('#fTime').min=H.open;$('#fTime').max=H.close;
+ let r={ok:true};const s=id&&A.staff.find(x=>x.id===id),a=s&&d&&stAway(s,d);
+ if(a)r={ok:false,msg:`${s.name} is ${a==='on leave'?'on leave':'off'} on ${fmtD(d)}.`,staff:stList().filter(x=>x.id!==id&&!stAway(x,d)),times:[]};
+ else if(d&&time)r=AuraRules.check(A,busyNow(),{sec,home,sid:id,d,time,dur:45});
+ if(r.ok){box.innerHTML='';return true}
+ const nf=a?nextFree(s,d):'';const st=(r.staff||[]).filter(x=>x.id!==id);
+ box.innerHTML=`<div class="alert" role="alert"><b>⚠ ${esc(r.msg)}</b><div>${id?'Please book with another stylist, or choose another time or day.':'Please choose another time or day.'}</div>${st.length?`<div class="sug">Free ${time&&!a?'at '+AuraRules.t12(time):'that day'}: ${st.map(x=>`<button type="button" onclick="pickSty('${x.id}')">${esc(x.name)}</button>`).join('')}${id?`<button type="button" onclick="pickSty('')">Any available stylist</button>`:''}</div>`:''}${(r.times||[]).length?`<div class="sug">Free times: ${r.times.map(t=>`<button type="button" onclick="pickTime('${t}')">${AuraRules.t12(t)}</button>`).join('')}</div>`:''}${nf?`<div class="sug">Next day ${esc(s.name)} is in: <button type="button" onclick="pickDate('${nf}')">${fmtD(nf)}</button></div>`:''}</div>`;return false}
+function pickTime(t){$('#fTime').value=t;styCheck()}
+function formInit(){$('#fDate').min=TODAY;if(!$('#fDate').value)$('#fDate').value=TODAY;$$('input[name=sec],input[name=type]').forEach(r=>r.onchange=opts);$('#fSty').onchange=styCheck;$('#fDate').onchange=opts;$('#fTime').onchange=styCheck;$('#fTime').step=900;opts()}
 function pre(id){const d=A.deals.find(x=>x.id===id);$(`input[name=sec][value=${d.sec}]`).checked=true;opts();$('#fSvc').value='d:'+id}
 function sendBooking(e){e.preventDefault();if(!styCheck()){$('#fStyNote').scrollIntoView({block:'center',behavior:'smooth'});return false}const ph=$('#fPhone').value.replace(/\D/g,'');if(ph.length<10){alert('Please enter a valid mobile number');return false}
  const sty=$('#fSty').value?A.staff.find(x=>x.id===$('#fSty').value).name:'Any available';const t=$('input[name=type]:checked').value;

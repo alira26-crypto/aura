@@ -1,0 +1,97 @@
+/* Aura Studio booking rules: shared by the website (index.html) and the reception dashboard (admin.html).
+   busy entries: {id, s: staffId|'' , d: 'YYYY-MM-DD', t: 'HH:MM', u: minutes, h: 1 if home visit} */
+(function (g) {
+  var ACTIVE = ['booked', 'confirmed', 'onway', 'arrived', 'inservice', 'done'];
+  function tm(t) { var p = String(t || '0:0').split(':'); return (+p[0]) * 60 + (+p[1] || 0); }
+  function t12(t) { var m = tm(t), h = Math.floor(m / 60), mm = m % 60, a = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + (mm < 10 ? '0' : '') + mm + ' ' + a; }
+  function hhmm(m) { var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm; }
+  function hours(site) { var s = (site && site.settings) || {}; return { open: s.open || '11:00', close: s.close || '23:00' }; }
+  function travel(site) { return +((site && site.settings && site.settings.travel) || 45); }
+  function dow(d) { return new Date(d + 'T00:00').getDay(); }
+  function away(s, d) {
+    if (!s) return '';
+    if ((s.leaves || []).some(function (l) { return l.status !== 'Pending' && d >= l.from && d <= l.to; })) return 'on leave';
+    if ((s.off || []).indexOf(dow(d)) >= 0) return 'day off';
+    return '';
+  }
+  function inStaffHours(s, time, dur) { return tm(time) >= tm(s.start || '00:00') && tm(time) + dur <= tm(s.end || '23:59'); }
+  function fromBookings(list) {
+    return (list || []).filter(function (b) { return ACTIVE.indexOf(b.status) >= 0; })
+      .map(function (b) { return { id: b.id, s: b.staff || '', d: b.date, t: b.time, u: +b.dur || 45, h: b.type === 'home' ? 1 : 0 }; });
+  }
+  function overlaps(x, d, time, dur, home, tr) {
+    if (x.d !== d) return false;
+    var a = tm(x.t), e = a + (x.u || 45);
+    if (x.h) { a -= tr; e += tr; }
+    var s = tm(time), f = s + dur;
+    if (home) { s -= tr; f += tr; }
+    return s < e && f > a;
+  }
+  function staffBusy(busy, sid, d, time, dur, home, tr, except) {
+    return busy.some(function (x) { return x.id !== except && x.s === sid && overlaps(x, d, time, dur, home, tr); });
+  }
+  function eligible(site, sec, home) {
+    return (site.staff || []).filter(function (x) { return (x.sec === sec || x.sec === 'Both') && (!home || x.home); });
+  }
+  function freeStaff(site, busy, o) {
+    var tr = travel(site);
+    return eligible(site, o.sec, o.home).filter(function (s) {
+      return !away(s, o.d) && inStaffHours(s, o.time, o.dur) && !staffBusy(busy, s.id, o.d, o.time, o.dur, o.home, tr, o.except);
+    });
+  }
+  function anyFree(site, busy, o) {
+    var tr = travel(site), free = freeStaff(site, busy, o);
+    var ids = eligible(site, o.sec, o.home).map(function (s) { return s.id; });
+    // bookings with no stylist yet also need one of the free stylists
+    var unassigned = busy.filter(function (x) { return x.id !== o.except && !x.s && overlaps(x, o.d, o.time, o.dur, o.home, tr); }).length;
+    return { free: free, ok: free.length > unassigned, ids: ids };
+  }
+  /* o: {sec, home, sid, d, time, dur, except}  ->  {ok, msg, staff:[free stylists], times:[suggested HH:MM]} */
+  // a named stylist can only be taken if the 'any stylist' bookings at that time still have someone left
+  function capacityOk(site, busy, o) {
+    var tr = travel(site);
+    var unassigned = busy.filter(function (x) { return x.id !== o.except && !x.s && overlaps(x, o.d, o.time, o.dur, o.home, tr); }).length;
+    if (!unassigned) return true;
+    var others = freeStaff(site, busy, o).filter(function (x) { return x.id !== o.sid; }).length;
+    return others >= unassigned;
+  }
+  function check(site, busy, o) {
+    o.dur = +o.dur || 45;
+    var H = hours(site), r = { ok: true, msg: '', staff: [], times: [] };
+    if (!o.d || !o.time) return r;
+    if (tm(o.time) < tm(H.open) || tm(o.time) + o.dur > tm(H.close)) {
+      r.ok = false; r.msg = 'The salon is open ' + t12(H.open) + ' – ' + t12(H.close) + '. Please choose a time in between (last booking ' + t12(hhmm(tm(H.close) - o.dur)) + ').';
+      r.times = suggest(site, busy, o); return r;
+    }
+    if (o.sid) {
+      var s = (site.staff || []).filter(function (x) { return x.id === o.sid; })[0];
+      if (!s) return r;
+      var a = away(s, o.d);
+      if (a) { r.ok = false; r.msg = s.name + ' is ' + (a === 'on leave' ? 'on leave' : 'off') + ' on this day.'; }
+      else if (!inStaffHours(s, o.time, o.dur)) { r.ok = false; r.msg = s.name + ' works ' + t12(s.start) + ' – ' + t12(s.end) + '. Please choose a time in those hours.'; }
+      else if (staffBusy(busy, s.id, o.d, o.time, o.dur, o.home, travel(site), o.except)) { r.ok = false; r.msg = s.name + ' is already booked at ' + t12(o.time) + ' on this day.'; }
+      if (r.ok && !capacityOk(site, busy, o)) { r.ok = false; r.msg = s.name + ' is already reserved at ' + t12(o.time) + ' for another booking on this day.'; }
+      if (!r.ok) { r.staff = freeStaff(site, busy, o).filter(function (x) { return x.id !== o.sid && capacityOk(site, busy, { sec: o.sec, home: o.home, sid: x.id, d: o.d, time: o.time, dur: o.dur, except: o.except }); }); r.times = a ? [] : suggest(site, busy, o); }
+      return r;
+    }
+    var af = anyFree(site, busy, o);
+    if (!af.ok) { r.ok = false; r.msg = 'All stylists are booked or away at ' + t12(o.time) + ' on this day.'; r.times = suggest(site, busy, o); }
+    return r;
+  }
+  function suggest(site, busy, o) {
+    var H = hours(site), out = [], start = Math.max(tm(H.open), 0), end = tm(H.close) - o.dur, want = tm(o.time);
+    var slots = [];
+    for (var m = start; m <= end; m += 15) slots.push(m);
+    slots.sort(function (a, b) { return Math.abs(a - want) - Math.abs(b - want); });
+    for (var i = 0; i < slots.length && out.length < 4; i++) {
+      var p = { sec: o.sec, home: o.home, sid: o.sid, d: o.d, time: hhmm(slots[i]), dur: o.dur, except: o.except }, ok;
+      if (o.sid) {
+        var s = (site.staff || []).filter(function (x) { return x.id === o.sid; })[0];
+        ok = s && !away(s, o.d) && inStaffHours(s, p.time, p.dur) && !staffBusy(busy, s.id, p.d, p.time, p.dur, p.home, travel(site), p.except) && capacityOk(site, busy, p);
+      } else ok = anyFree(site, busy, p).ok;
+      if (ok) out.push(p.time);
+    }
+    return out.sort();
+  }
+  g.AuraRules = { tm: tm, t12: t12, hours: hours, away: away, fromBookings: fromBookings, check: check, freeStaff: freeStaff, suggest: suggest };
+})(window);
