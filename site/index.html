@@ -69,6 +69,16 @@ footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:
 .car .ci small{color:var(--gold2);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.car .ci .tag{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);border:1px solid var(--gold);color:var(--gold2);font-size:10px;letter-spacing:1px;border-radius:999px;padding:3px 9px}
 @media(max-width:600px){.car .ci{width:200px;height:260px}.ticker{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.ticker .tk{animation:none}}
+
+.hs{position:absolute;z-index:2;right:max(22px,calc((100vw - 1240px)/2 + 22px));bottom:80px;width:min(380px,32vw);aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:1px solid rgba(245,166,35,.45);box-shadow:0 30px 80px rgba(0,0,0,.6);background:#140f0a}
+.hs .sl{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}.hs .sl.on{opacity:1}.hs .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 6s ease}.hs .sl.on img{transform:scale(1.14)}
+.hs .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 46px;background:linear-gradient(transparent,rgba(0,0,0,.9))}.hs .cap small{color:var(--gold2);font-size:11px;letter-spacing:2px;text-transform:uppercase}.hs .cap b{display:block;font-family:Georgia,serif;font-weight:400;font-size:24px;color:#fff;margin-top:4px}
+.hs .hb{position:absolute;top:14px;left:14px;background:var(--gold);color:#140d03;font-size:10px;font-weight:700;letter-spacing:1px;border-radius:999px;padding:4px 10px}
+.hs .nav{position:absolute;left:20px;right:20px;bottom:16px;display:flex;align-items:center;gap:6px;z-index:3}.hs .dots{display:flex;gap:6px;flex:1}.hs .dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.35);cursor:pointer;transition:all .3s}.hs .dots i.on{width:22px;background:var(--gold)}
+.hs .ar{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer}.hs .ar:hover{border-color:var(--gold);color:var(--gold)}
+.hs .lbl{position:absolute;top:14px;right:14px;z-index:3;font-size:10px;letter-spacing:2px;color:#fff;background:rgba(0,0,0,.5);border-radius:999px;padding:4px 10px}
+@media(min-width:921px){.hero .txt>*{max-width:min(640px,55vw)}}
+@media(max-width:920px){.hero{flex-direction:column;align-items:stretch}.hs{position:relative;right:auto;bottom:auto;width:auto;margin:0 18px 40px;aspect-ratio:16/11}.hero .txt{padding-bottom:28px}}
 </style>
 </head>
 <body>
@@ -84,7 +94,7 @@ footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:
 <section class="hero"><div class="bg" id="heroBg"></div><div class="shade"></div>
  <div class="txt"><div class="eyebrow">New Garden Town · Lahore</div><h1>Look Good.<br><i>Feel Aura.</i></h1><p class="lead">A ladies &amp; gents salon for sharp cuts, clean fades, glowing skin and wedding-day looks. Book by phone or WhatsApp, at the salon or at your home.</p>
  <div class="ctas"><a class="btn" href="#book">Book an appointment</a><a class="btn o" id="callTop" href="#">Call now</a><a class="btn o" href="#deals">See deals</a></div>
- <div class="badges"><span>Expert barbers</span><span>Ladies only section</span><span>Premium products</span><span>Hygiene guaranteed</span><span>Relaxing ambience</span></div></div></section>
+ <div class="badges"><span>Expert barbers</span><span>Ladies only section</span><span>Premium products</span><span>Hygiene guaranteed</span><span>Relaxing ambience</span></div></div><div class="hs" id="hs" aria-label="Services slider"></div></section>
 
 <section class="carsec" aria-label="Our services"><div class="hd"><div><div class="eyebrow">Ladies &amp; Gents</div><h2 style="margin:0">Our services</h2></div><a class="btn o" href="#services">All services</a></div><div class="car" id="car"></div></section>
 <section id="about"><div class="wrap split"><div><div class="eyebrow">Our salon</div><h2>Grooming redefined.<br>Confidence delivered.</h2><p class="lead">Aura Studio brings expert barbers and beauticians under one roof, with a separate ladies section, premium products and strict hygiene. Walk in, call ahead, or have us come to you.</p><div class="ctas"><a class="btn" href="#book">Book now</a><a class="btn o" href="#visit">Find us</a></div></div><img id="imAbout" src="img/salon.jpg" alt="Inside Aura Studio"></div></section>
@@ -157,6 +167,13 @@ const c=$('#car');c.innerHTML=h+h;c.onclick=e=>{const a=e.target.closest('.ci');
 if(c._r)return;c._r=1;let pause=0,last=0;const stop=()=>{pause=Date.now()+2500};['pointerdown','wheel','touchstart'].forEach(ev=>c.addEventListener(ev,stop,{passive:true}));c.onmouseenter=()=>pause=1e15;c.onmouseleave=()=>pause=0;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 let x=0;(function f(t){const dt=last?Math.min(t-last,50):16;last=t;const half=c.scrollWidth/2;if(Date.now()>pause&&half>c.clientWidth){x+=dt*0.045;if(x>=half)x-=half;c.scrollLeft=x}else x=c.scrollLeft;requestAnimationFrame(f)})()}
+
+function heroSlider(){const L=A.services.filter(x=>x.img);const el=$('#hs');if(!L.length){el.style.display='none';return}
+el.innerHTML=L.map((x,k)=>`<a class="sl${k?'':' on'}" href="#services" data-sec="${esc(x.sec)}"><img src="${esc(x.img)}" alt="${esc(x.name)}"${k>1?' loading="lazy"':''}>${x.home?'<span class="hb">HOME SERVICE</span>':''}<div class="cap"><small>${esc(x.sec)} · ${esc(x.cat)}</small><b>${esc(x.name)}</b></div></a>`).join('')+`<span class="lbl">OUR SERVICES</span><div class="nav"><div class="dots">${L.map((_,k)=>`<i data-k="${k}"${k?'':' class="on"'}></i>`).join('')}</div><button class="ar" data-d="-1" aria-label="Previous">‹</button><button class="ar" data-d="1" aria-label="Next">›</button></div>`;
+let cur=0,t;const sl=el.querySelectorAll('.sl'),dt=el.querySelectorAll('.dots i');const go=n=>{cur=(n+L.length)%L.length;sl.forEach((s,k)=>s.classList.toggle('on',k===cur));dt.forEach((d,k)=>d.classList.toggle('on',k===cur))};
+const play=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(cur+1),3800)};
+el.onclick=e=>{const a=e.target.closest('.ar'),d=e.target.closest('.dots i'),s=e.target.closest('.sl');if(a){e.preventDefault();go(cur+ +a.dataset.d);play()}else if(d){go(+d.dataset.k);play()}else if(s)svc(s.dataset.sec)};
+el.onmouseenter=()=>clearInterval(t);el.onmouseleave=play;let x0=null;el.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});el.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(cur+(dx<0?1:-1));play()}x0=null});play()}
 function render(){const s=A.salon;
  $('#callTop').href='tel:'+s.phones[0].replace(/\D/g,'');
  $('#callBtns').innerHTML=s.phones.map(p=>`<a class="btn o" href="tel:${p.replace(/\D/g,'')}">Call ${esc(p)}</a>`).join('')+`<a class="btn" href="${wa('Hi Aura Studio, I want to book an appointment.')}" target="_blank" rel="noopener">WhatsApp</a>`;
@@ -165,7 +182,7 @@ function render(){const s=A.salon;
  $('#addr').textContent=s.address;$('#fAddrTxt').textContent=s.address;$('#phones').innerHTML=s.phones.map(p=>`<a href="tel:${p.replace(/\D/g,'')}" style="text-decoration:none">${esc(p)}</a>`).join(' · ');$('#hours').textContent=s.hours;$('#mapBtn').href=s.map;$('#yr').textContent=new Date().getFullYear();
  const I=A.images||{};if(I.hero)$('#heroBg').innerHTML=I.hero.map(u=>`<img src="${esc(u)}" alt="" onerror="this.src='img/salon.jpg'">`).join('');[['#imAbout',I.about],['#imHome',I.home],['#imVisit',I.visit]].forEach(([k,u])=>{if(u)$(k).src=u});if(I.wedding)$('#wedding').style.background=`linear-gradient(rgba(14,12,10,.86),rgba(14,12,10,.94)),url(${I.wedding}) center/cover`;
  $('#homeNote').textContent=(A.settings&&A.settings.homeNote)||'';
- svc('Gents');deals('Gents');ticker();carousel();
+ svc('Gents');deals('Gents');ticker();carousel();heroSlider();
  $('#pkList').innerHTML=A.packages.map(p=>`<div class="card pk"><h3 style="font-size:26px">${esc(p.name)}</h3><div class="price">${p.price?rs(p.price):`<small style="font-size:18px;color:var(--gold2)">${esc(p.priceText||'Call for price')}</small>`}</div>${p.days.map(([d,it])=>`<div class="day"><b>${esc(d)}</b><ul style="margin:6px 0 0">${it.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}<div class="ctas"><a class="btn" href="${wa('Hi Aura Studio, I want to book the '+p.name+'. Wedding dates: ')}" target="_blank" rel="noopener">Book on WhatsApp</a></div></div>`).join('');
  $('#look').innerHTML=A.lookbook.map(l=>`<figure><img src="${esc(l.img)}" alt="${esc(l.t)}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${esc(l.t)}</figcaption></figure>`).join('');
  $('#teamList').innerHTML=A.staff.filter(x=>x.show).map(x=>{const l=onLeave(x,TODAY),o=dayOff(x,TODAY);return `<div class="card" style="text-align:center"><div class="av" style="margin:0 auto;${x.photo?`background-image:url(${x.photo})`:''}">${x.photo?'':esc(x.name[0])}</div><h3 style="margin-top:12px;font-size:20px">${esc(x.name)}</h3><div style="color:var(--mut);font-size:14px">${esc(x.role)} · ${esc(x.sec)}</div><span class="st ${l||o?'out':'in'}">${l?'Away until '+new Date(l.to+'T00:00').toDateString().slice(4,10):o?'Day off today':'In today'}</span></div>`}).join('');
