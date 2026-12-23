@@ -54,7 +54,7 @@ window.AURA_DEFAULT = {
     { id: "s3", name: "Beautician 1", role: "Senior beautician", sec: "Ladies", start: "11:00", end: "20:00", off: [1], phone: "", home: true, show: true, leaves: [] }
   ],
   hero: { eyebrow: "New Garden Town · Lahore", line1: "Look Good.", line2: "Feel Aura.", text: "A ladies & gents salon for sharp cuts, clean fades, glowing skin and wedding-day looks. Book by phone or WhatsApp, at the salon or at your home." },
-  reels: ["https://www.instagram.com/reel/DgP3dIEue6V/", "https://www.instagram.com/reel/DhIiRvFoQkU/", "https://www.instagram.com/reel/DgkvsQOhM2V/", "https://www.instagram.com/reel/DhDrKdEovr-/", "https://www.instagram.com/reel/DgvXqABBR40/", "https://www.instagram.com/reel/Dg5k-5jh1Q8/"],
+  reels: ["https://www.instagram.com/reel/DY1nU-yNw81/", "https://www.instagram.com/reel/DfIG3CItWrZ/", "https://www.instagram.com/reel/DbavIJAud-2/", "https://www.instagram.com/reel/DaGMumtBzDC/", "https://www.instagram.com/reel/DgP3dIEue6V/", "https://www.instagram.com/reel/DcwY5A9vLzX/"],
   showcaseTitle: "Signature Looks",
   showcase: [
     { type: "video", src: "video/aura-process.mp4", poster: "video/aura-process.jpg", title: "The Process", tag: "Promo" },

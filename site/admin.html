@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223061300">
+<meta name="build" content="20261223061639">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Reception</title><link rel="icon" href="img/logo.png"><meta name="robots" content="noindex">
 <style>
@@ -34,9 +34,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--mut);tex
 </style></head>
 <body>
 <div id="app"></div><div class="modal" id="modal" onclick="if(event.target.id==='modal')closeM()"><div class="card" id="mb"></div></div><div class="toast" id="toast"></div>
-<script src="config.js?v=20261223061300"></script>
-<script src="rules.js?v=20261223061300"></script>
-<script src="data.js?v=20261223061300"></script>
+<script src="config.js?v=20261223061639"></script>
+<script src="rules.js?v=20261223061639"></script>
+<script src="data.js?v=20261223061639"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -189,7 +189,7 @@ P.web=()=>{const s=SITE();return `<h2>Website content</h2><div class="mut" style
  <div class="card" style="margin-top:12px"><b>Signature Looks (best work: photos or videos)</b><div class="mut">Shown on the website as a highlight section. Upload a photo or a short video (up to 25 MB), or paste a YouTube / Google Drive link.</div><label>Section title</label><input value="${esc(s.showcaseTitle||'Signature Looks')}" onchange="SITE().showcaseTitle=this.value;save()" style="max-width:320px">
  <div class="grid g3" style="margin-top:10px">${(s.showcase||[]).map((x,i)=>`<div style="border:1px solid var(--line,#ddd);border-radius:10px;padding:8px"><div class="mut">${x.type==='video'?'🎬 Video':'🖼 Photo'} ${i+1}</div><div style="aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#111;margin:6px 0">${scPrev(x)}</div><label>Title</label><input value="${esc(x.title||'')}" onchange="SITE().showcase[${i}].title=this.value;save()"><label>Tag</label><input value="${esc(x.tag||'')}" placeholder="e.g. Bridal" onchange="SITE().showcase[${i}].tag=this.value;save()"><div style="margin-top:6px;display:flex;gap:10px">${i?`<a onclick="mvSc(${i},-1)">↑ up</a>`:''}${i<s.showcase.length-1?`<a onclick="mvSc(${i},1)">↓ down</a>`:''}<a onclick="if(confirm('Remove this item?')){SITE().showcase.splice(${i},1);save();go(cur)}">remove</a></div></div>`).join('')}</div>
  <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><label class="btn o s" style="cursor:pointer">+ Upload photo<input type="file" accept="image/*" style="display:none" onchange="scAdd(this.files[0],'image')"></label><label class="btn o s" style="cursor:pointer">+ Upload video<input type="file" accept="video/*" style="display:none" onchange="scAdd(this.files[0],'video')"></label><button class="btn o s" onclick="const u=prompt('Paste a YouTube, Google Drive or video link');if(u){SITE().showcase=SITE().showcase||[];SITE().showcase.push({type:/\.(jpe?g|png|webp)(\?|$)/i.test(u)?'image':'video',src:u.trim(),title:'',tag:''});save();go(cur)}">+ Add by link</button><span id="scUp" class="mut"></span></div></div>
- <div class="card" style="margin-top:12px"><b>Instagram reels on the website</b><div class="mut">Paste reel links, one per line, in the order to show (top first). Currently set to your most-viewed reels.</div><textarea rows="6" style="width:100%;margin-top:6px" onchange="SITE().reels=this.value.split(/\s+/).map(x=>x.trim()).filter(x=>/instagram\.com\//.test(x));save();toast('Reels saved')">${esc((s.reels||[]).join('\n'))}</textarea></div>
+ <div class="card" style="margin-top:12px"><b>Instagram reels on the website</b><div class="mut">Paste reel links, one per line, in the order to show (top first). Set to your 6 most-viewed reels (checked 23 Dec 2026).</div><textarea rows="6" style="width:100%;margin-top:6px" onchange="SITE().reels=this.value.split(/\s+/).map(x=>x.trim()).filter(x=>/instagram\.com\//.test(x));save();toast('Reels saved')">${esc((s.reels||[]).join('\n'))}</textarea></div>
  <div class="card" style="margin-top:12px"><b>Lookbook photos</b><div class="grid g4" style="margin-top:8px">${s.lookbook.map((l,i)=>`<div><img src="${esc(l.img)}" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px"><input value="${esc(l.t)}" onchange="SITE().lookbook[${i}].t=this.value;save()"><a onclick="SITE().lookbook.splice(${i},1);save();go(cur)">remove</a></div>`).join('')}</div><label>Add photo (upload, client consent taken) or paste a free-photo link</label><div class="row"><input type="file" accept="image/*" onchange="img(this.files[0],u=>{SITE().lookbook.unshift({img:u,t:'New look'});save();go(cur)},900)" style="flex:1"><input placeholder="https://… photo link" onchange="if(this.value){SITE().lookbook.unshift({img:this.value,t:'New look'});save();go(cur)}" style="flex:1"></div></div>
  <div class="card" style="margin-top:12px"><b>Page photos</b><div class="mut">Upload a photo, or paste a link to a free photo (e.g. Pexels). Use only photos you own or free-licence photos.</div>${pagePhotos()}</div>
  `};
