@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223071732">
+<meta name="build" content="20261223072637">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -180,6 +180,10 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
 .dsub{display:flex;justify-content:space-between;gap:8px;margin-top:4px;min-height:16px}#fDateDay{position:static!important;transform:none!important;color:var(--gold2);font-size:12px}.dsub .dmsg{margin:0}
 .cal[hidden]{display:none!important}.cal{animation:calin .18s ease}@keyframes calin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .okbox{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(46,139,87,.15);border:1px solid #2e8b57;color:#bfe8cd;font-size:14px}.okbox.warn{background:rgba(245,166,35,.12);border-color:var(--gold);color:var(--gold2)}
+.rvsum{margin-top:8px;color:var(--mut);font-size:14px}.rvsum b{color:var(--gold2);font-size:22px;margin-right:6px}.st{color:var(--gold);letter-spacing:2px}.st i{color:#4a3d29;font-style:normal}
+.rvl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin-top:22px;scrollbar-width:thin}.rvc{scroll-snap-align:start;background:#15120e;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}.rvc p{margin:0;color:var(--ink);line-height:1.55}.rvc .who{color:var(--mut);font-size:13px;margin-top:auto}.rvc .rep{border-left:2px solid var(--gold);padding-left:10px;color:var(--mut);font-size:13px}
+@media(min-width:900px){.rvl{grid-auto-columns:calc((100% - 28px)/3)}}.rvempty{color:var(--mut);margin-top:16px}
+.rvf{margin-top:20px;max-width:640px}.rvf[hidden]{display:none}.stars{display:flex;gap:6px;margin:6px 0}.stars button{width:38px;height:38px;border:0;background:transparent;font-size:28px;line-height:1;color:#4a3d29;cursor:pointer;padding:0}.stars.big button{width:46px;height:46px;font-size:36px}.stars button.on{color:var(--gold)}.stars[hidden]{display:none}
 </style>
 </head>
 <body><a class="skip" href="#book">Skip to booking</a><noscript><style>html.boot body>*{visibility:visible!important}#splash{display:none!important}</style></noscript><div id="splash"><img src="img/logo.png" alt=""><span>AURA STUDIO</span></div>
@@ -235,6 +239,15 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
   <div id="bookDone"></div><p style="color:var(--mut);font-size:12px;margin:10px 0 0">Your booking is confirmed only when reception replies.</p>
  </form></div></section>
 
+<section id="reviews"><div class="wrap"><div class="row" style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px"><div><div class="eyebrow">Client love</div><h2 style="margin:0">Client reviews</h2><div class="rvsum" id="rvSum"></div></div><button type="button" class="btn" id="rvOpen">Write a review</button></div>
+<div class="rvl" id="rvList"></div>
+<form class="card rvf" id="rvForm" hidden novalidate><h3 style="margin-top:0">Share your experience</h3>
+<label>Your rating</label><div class="stars big" id="rvStars" role="radiogroup" aria-label="Your rating"></div>
+<label for="rvText">Your review</label><textarea id="rvText" rows="3" maxlength="600" placeholder="How was your visit?"></textarea>
+<div class="grid g2" style="gap:12px"><div><label for="rvName">Your name</label><input id="rvName" maxlength="40" autocomplete="name"></div><div><label for="rvPhone">Mobile (optional, not shown)</label><input id="rvPhone" inputmode="tel" maxlength="20"></div></div>
+<label for="rvStaff">Rate your stylist (optional)</label><select id="rvStaff"></select><div class="stars" id="rvStaffStars" hidden aria-label="Stylist rating"></div>
+<button class="btn" type="submit" style="margin-top:16px;width:100%;justify-content:center">Submit review</button><div id="rvMsg"></div></form>
+</div></section>
 <section class="community" id="connect"><div class="wrap" style="text-align:center"><div class="eyebrow">Join the community</div><h2>Follow &amp; message us</h2><p class="lead" style="margin:0 auto">Tap a card, or scan its code with your phone camera.</p><div class="qrs" id="qrs"></div></div></section>
 
 <section id="visit"><div class="wrap split"><div><div class="eyebrow">Visit us</div><h2>Aura Studio</h2><p class="lead" id="addr"></p><p id="phones" style="font-size:20px;font-family:Georgia,serif"></p><p style="color:var(--mut)" id="hours"></p><div class="ctas"><a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn o" href="#book">Book now</a></div></div><img id="imVisit" src="img/final1.jpg" alt="Aura Studio salon"></div></section>
@@ -243,16 +256,16 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
 </main>
 
 <footer><div class="cols"><div><a class="brand" href="#top"><img src="img/logo.png" alt=""><span><b style="color:var(--ink)">Aura Studio</b><small>Ladies &amp; Gents Salon</small></span></a><p id="fAddrTxt" style="margin-top:14px"></p></div>
- <div><h4>Quick links</h4><a href="#book">Book now</a><a href="#services">Services &amp; prices</a><a href="#deals">Deals</a><a href="#wedding">Bridal &amp; Groom</a><a href="#lookbook">Lookbook</a><a href="#signature">Signature Looks</a><a href="#connect">Join the community</a></div>
+ <div><h4>Quick links</h4><a href="#book">Book now</a><a href="#services">Services &amp; prices</a><a href="#deals">Deals</a><a href="#wedding">Bridal &amp; Groom</a><a href="#lookbook">Lookbook</a><a href="#signature">Signature Looks</a><a href="#reviews">Reviews</a><a href="#connect">Join the community</a></div>
  <div><h4>Follow us</h4><a id="fInsta" href="#" target="_blank" rel="noopener">Instagram</a><a id="fFb" href="#" target="_blank" rel="noopener">Facebook</a><a id="fWa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
  <div><h4>Salon</h4><a href="#about">About</a><a href="#home">Home service</a><a href="#visit">Contact</a><a href="#careers">Careers</a></div></div>
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura.</p><p class="credit">Website crafted with care by <a href="https://www.instagram.com/aylinlight_/" target="_blank" rel="noopener">@aylinlight_</a></p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="config.js?v=20261223071732"></script>
+<script src="config.js?v=20261223072637"></script>
 <script src="qr.js?v=BLD"></script>
-<script src="rules.js?v=20261223071732"></script>
-<script src="data.js?v=20261223071732"></script>
+<script src="rules.js?v=20261223072637"></script>
+<script src="data.js?v=20261223072637"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -263,7 +276,7 @@ const priceTxt=x=>{const p=+x.price||0,h=+x.homePrice||0;if(!p&&!h)return 'price
 function drawer(o){$('#drawer').style.display=o?'block':'none'}
 let A=window.AURA_DEFAULT;
 // published data (data.json from the reception dashboard) overrides the defaults; the same device's draft (localStorage) too
-function applyPub(j){A=Object.assign({},AURA_DEFAULT,j.site);A.salon=Object.assign({},AURA_DEFAULT.salon,j.site.salon);A.settings=Object.assign({},AURA_DEFAULT.settings,j.site.settings);A.busy=j.busy||[]}
+function applyPub(j){A=Object.assign({},AURA_DEFAULT,j.site);A.salon=Object.assign({},AURA_DEFAULT.salon,j.site.salon);A.settings=Object.assign({},AURA_DEFAULT.settings,j.site.settings);A.busy=j.busy||[];A.reviews=j.reviews||[]}
 function localOverlay(){try{const d=JSON.parse(localStorage.getItem('aura_site_draft'));if(d&&d.salon&&location.hash==='#preview')A=d}catch(e){}try{const R=JSON.parse(localStorage.getItem('aura_reception_v1'));if(R&&R.site&&R.site.staff){A.staff=R.site.staff;A.settings=Object.assign({},A.settings,R.site.settings)}}catch(e){}}
 function reveal(){document.documentElement.classList.remove('boot')}
 function safeRender(){try{render()}catch(e){console.error('render',e)}reveal()}
@@ -274,7 +287,7 @@ async function load(){let cache=null;try{cache=JSON.parse(localStorage.getItem('
  if(shown){applyPub(cache);localOverlay();safeRender()}
  else setTimeout(()=>{if(document.documentElement.classList.contains('boot')){localOverlay();safeRender()}},4000);
  const live=await fetchPub();
- if(live){const sig=JSON.stringify(live.site)+JSON.stringify(live.busy);const same=shown&&JSON.stringify(cache.site)+JSON.stringify(cache.busy)===sig;
+ if(live){const sig=JSON.stringify(live.site)+JSON.stringify(live.busy)+JSON.stringify(live.reviews||[]);const same=shown&&JSON.stringify(cache.site)+JSON.stringify(cache.busy)+JSON.stringify(cache.reviews||[])===sig;
   try{localStorage.setItem('aura_pub',JSON.stringify(live))}catch(e){}
   if(!same){applyPub(live);localOverlay();safeRender()}}
  else if(!shown){try{const r=await fetch('data.json?'+Date.now());if(r.ok)A=await r.json()}catch(e){}localOverlay();safeRender()}
@@ -307,7 +320,7 @@ function reels(){const L=(A.reels||[]).map(u=>{const m=String(u).match(/instagra
  const put=()=>{$('#rlList').innerHTML=L.map(id=>`<div class="rli"><iframe src="https://www.instagram.com/reel/${id}/embed/" loading="lazy" scrolling="no" allowtransparency="true" title="Instagram reel"></iframe></div>`).join('')};
  if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){put();io.disconnect()}},{rootMargin:'400px'});io.observe($('#reels'))}else put()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);if(!t)return;const sec=t.closest('section')||t;setTimeout(()=>{sec.classList.remove('flash');void sec.offsetWidth;sec.classList.add('flash');setTimeout(()=>sec.classList.remove('flash'),1900)},450)});
-let TM={pg:0,n:1};const teamCard=x=>{const l=onLeave(x,TODAY),o=dayOff(x,TODAY);return `<div class="card" style="text-align:center"><div class="av" style="margin:0 auto;${x.photo?`background-image:url(${x.photo})`:''}">${x.photo?'':esc(x.name[0])}</div><h3 style="margin-top:12px;font-size:20px">${esc(x.name)}</h3><div style="color:var(--mut);font-size:14px">${esc(x.role)} · ${esc(x.sec)}</div><span class="st ${l||o?'out':'in'}">${l?'Away until '+pD(l.to).toDateString().slice(4,10):o?'Day off today':'In today'}</span></div>`};
+let TM={pg:0,n:1};const teamCard=x=>{const l=onLeave(x,TODAY),o=dayOff(x,TODAY);return `<div class="card" style="text-align:center"><div class="av" style="margin:0 auto;${x.photo?`background-image:url(${x.photo})`:''}">${x.photo?'':esc(x.name[0])}</div><h3 style="margin-top:12px;font-size:20px">${esc(x.name)}</h3><div style="color:var(--mut);font-size:14px">${esc(x.role)} · ${esc(x.sec)}</div><span class="st ${l||o?'out':'in'}">${l?(l.to===TODAY?'On leave today':'On leave · back '+(()=>{const d=pD(l.to);d.setDate(d.getDate()+1);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})})()):o?'Day off today':'In today'}</span>${(()=>{const a=staffAvg(x.id);return a?`<div style="margin-top:8px;font-size:13px">${starTxt(a[0])} <span style="color:var(--mut)">${a[0].toFixed(1)} (${a[1]})</span></div>`:''})()}</div>`};
 function teamRender(){const L=A.staff.filter(x=>x.show),pages=[];for(let p=0;p<L.length;p+=4)pages.push(L.slice(p,p+4));TM.n=pages.length||1;TM.pg=Math.min(TM.pg,TM.n-1);
  $('#teamList').innerHTML=`<div class="sv-track" style="transform:translateX(-${TM.pg*100}%)">${pages.map(p=>`<div class="tm-page">${p.map(teamCard).join('')}</div>`).join('')}</div>`;
  $('#teamMore').innerHTML=pages.length>1?`<button type="button" class="sv-ar" aria-label="Previous" onclick="tmGo(-1)">‹</button><div class="sv-dots">${pages.map((_,i)=>`<i class="${i===TM.pg?'on':''}" onclick="TM.pg=${i};tmMove()"></i>`).join('')}</div><button type="button" class="sv-ar" aria-label="Next" onclick="tmGo(1)">›</button>`:'';tmMove();
@@ -316,6 +329,21 @@ addEventListener('resize',()=>{if(typeof tmMove==='function')tmMove();if(typeof 
 function tmGo(d){TM.pg=Math.max(0,Math.min(TM.n-1,TM.pg+d));tmMove()}
 function fitH(box,pg){const p=box&&box.querySelectorAll('.sv-track>div')[pg];if(p)box.style.height=p.offsetHeight+'px'}
 function tmMove(){const t=$('#teamList .sv-track');if(t)t.style.transform=`translateX(-${TM.pg*100}%)`;fitH($('#teamList'),TM.pg);$$('#teamMore .sv-dots i').forEach((d,i)=>d.classList.toggle('on',i===TM.pg));const a=$$('#teamMore .sv-ar');if(a.length){a[0].disabled=!TM.pg;a[1].disabled=TM.pg>=TM.n-1}}
+const starTxt=n=>'<span class="st">'+'★'.repeat(Math.round(n))+'<i>'+'★'.repeat(5-Math.round(n))+'</i></span>';
+function staffAvg(id){const L=(A.reviews||[]).filter(r=>r.staff===id&&r.staffRating);return L.length?[L.reduce((a,r)=>a+r.staffRating,0)/L.length,L.length]:null}
+function starPicker(el,val,cb){el.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${n===val}" aria-label="${n} star${n>1?'s':''}" class="${n<=val?'on':''}" data-n="${n}">★</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)cb(+b.dataset.n)}}
+let RV={r:0,sr:0};
+function reviews(){const L=(A.reviews||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));const avg=L.length?L.reduce((a,r)=>a+r.rating,0)/L.length:0;
+ $('#rvSum').innerHTML=L.length?`<b>${avg.toFixed(1)}</b>${starTxt(avg)} · ${L.length} review${L.length>1?'s':''}`:'Be the first to review Aura Studio.';
+ $('#rvList').innerHTML=L.length?L.slice(0,20).map(r=>{const s=r.staff&&A.staff.find(x=>x.id===r.staff);return `<div class="rvc">${starTxt(r.rating)}${r.text?`<p>“${esc(r.text)}”</p>`:''}${s&&r.staffRating?`<div class="who" style="margin:0">Stylist ${esc(s.name)} ${starTxt(r.staffRating)}</div>`:''}${r.reply?`<div class="rep"><b>Aura Studio:</b> ${esc(r.reply)}</div>`:''}<div class="who">— ${esc(r.name)}${r.service?' · '+esc(r.service):''}</div></div>`}).join(''):'';
+ $('#rvStaff').innerHTML='<option value="">— Not now —</option>'+A.staff.filter(x=>x.show).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+ const draw=()=>{starPicker($('#rvStars'),RV.r,n=>{RV.r=n;draw()});starPicker($('#rvStaffStars'),RV.sr,n=>{RV.sr=n;draw()})};draw();
+ $('#rvStaff').onchange=()=>{$('#rvStaffStars').hidden=!$('#rvStaff').value;if(!$('#rvStaff').value){RV.sr=0;draw()}};
+ $('#rvOpen').onclick=()=>{const f=$('#rvForm');f.hidden=!f.hidden;if(!f.hidden)f.scrollIntoView({behavior:'smooth',block:'center'})};
+ $('#rvForm').onsubmit=async e=>{e.preventDefault();const m=$('#rvMsg');if(!RV.r){m.innerHTML='<div class="okbox warn">Please tap the stars to give a rating.</div>';return}if(!$('#rvName').value.trim()){m.innerHTML='<div class="okbox warn">Please enter your name.</div>';return}
+  if(!window.AURA_API){m.innerHTML='<div class="okbox warn">Reviews are not available right now.</div>';return}
+  m.innerHTML='<div class="okbox">Sending…</div>';try{const r=await fetch(AURA_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'review',name:$('#rvName').value,phone:$('#rvPhone').value,rating:RV.r,text:$('#rvText').value,staff:$('#rvStaff').value,staffRating:RV.sr})});const j=await r.json();
+   if(j.ok){const g=A.salon.googleReview;$('#rvForm').reset();RV={r:0,sr:0};draw();$('#rvStaffStars').hidden=true;m.innerHTML=`<div class="okbox">Thank you! Your review will appear after the salon approves it.${g?` <br><a class="btn" style="margin-top:10px" href="${esc(g)}" target="_blank" rel="noopener">Also share it on Google ★</a>`:''}</div>`}else m.innerHTML='<div class="okbox warn">Could not send right now. Please try again later.</div>'}catch(err){m.innerHTML='<div class="okbox warn">Could not send right now. Please try again later.</div>'}}}
 function render(){const s=A.salon;
  $('#callTop').href='tel:'+s.phones[0].replace(/\D/g,'');
  $('#callBtns').innerHTML=s.phones.map(p=>`<a class="btn o" href="tel:${p.replace(/\D/g,'')}">Call ${esc(p)}</a>`).join('')+`<a class="btn" href="${wa('Hi Aura Studio, I want to book an appointment.')}" target="_blank" rel="noopener">WhatsApp</a>`;
@@ -324,7 +352,7 @@ function render(){const s=A.salon;
  $('#addr').textContent=s.address;$('#fAddrTxt').textContent=s.address;$('#phones').innerHTML=s.phones.map(p=>`<a href="tel:${p.replace(/\D/g,'')}" style="text-decoration:none">${esc(p)}</a>`).join(' · ');$('#hours').textContent=s.hours;$('#mapBtn').href=s.map;$('#yr').textContent=new Date().getFullYear();
  const I=A.images||{};if(I.hero)$('#heroBg').innerHTML=I.hero.map((u,k)=>`<img src="${esc(u)}" alt="Aura Studio salon Lahore"${k?' loading="lazy"':' fetchpriority="high"'} onerror="this.src='img/salon.jpg'">`).join('');[['#imAbout',I.about],['#imHome',I.home],['#imVisit',I.visit]].forEach(([k,u])=>{if(u)$(k).src=u});if(I.wedding)$('#wedding').style.background=`linear-gradient(rgba(14,12,10,.86),rgba(14,12,10,.94)),url(${I.wedding}) center/cover`;
  $('#homeNote').textContent=(A.settings&&A.settings.homeNote)||'';
- svc('Gents');deals('Gents');ticker();carousel();heroSlider();heroText();connect();showcase();reels();vidObserve();
+ svc('Gents');deals('Gents');ticker();carousel();heroSlider();heroText();connect();showcase();reels();vidObserve();reviews();
  $('#pkList').innerHTML=A.packages.map(p=>`<div class="card pk"><h3 style="font-size:26px">${esc(p.name)}</h3><div class="price">${p.price?rs(p.price):`<small style="font-size:18px;color:var(--gold2)">${esc(p.priceText||'Call for price')}</small>`}</div>${p.days.map(([d,it])=>`<div class="day"><b>${esc(d)}</b><ul style="margin:6px 0 0">${it.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}<div class="ctas"><a class="btn" href="${wa('Hi Aura Studio, I want to book the '+p.name+'. Wedding dates: ')}" target="_blank" rel="noopener">Book on WhatsApp</a></div></div>`).join('');requestAnimationFrame(()=>eqCards('#pkList>.card'));
  $('#look').innerHTML=A.lookbook.map(l=>`<figure><img src="${esc(l.img)}" alt="${esc(l.t)}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${esc(l.t)}</figcaption></figure>`).join('');
  teamRender();
