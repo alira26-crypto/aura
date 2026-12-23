@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223064142">
+<meta name="build" content="20261223064812">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -159,6 +159,7 @@ section.flash{animation:flash 1.8s ease}@keyframes flash{0%{box-shadow:inset 0 0
 @media(max-width:640px){.svc .bk{opacity:1!important;transform:none!important;max-height:60px!important;padding:7px 8px!important;font-size:11px;margin-top:8px}.sv-page .svc .ov{padding:30px 9px 9px}}@media(min-width:641px){.sv-page .svc{aspect-ratio:1/1}}
 #teamList{overflow:hidden;display:block!important}.tm-page{flex:0 0 100%;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:2px}@media(max-width:640px){.tm-page{grid-template-columns:1fr 1fr;gap:10px}}
 #teamMore{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}#teamMore:empty{display:none}
+.sv-track{align-items:flex-start}.tm-page,.sv-page{align-content:start;align-items:stretch}#teamList,#svcList{transition:height .5s ease}
 </style>
 </head>
 <body>
@@ -228,10 +229,10 @@ section.flash{animation:flash 1.8s ease}@keyframes flash{0%{box-shadow:inset 0 0
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura.</p><p class="credit">Website crafted with care by <a href="https://www.instagram.com/aylinlight_/" target="_blank" rel="noopener">@aylinlight_</a></p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="config.js?v=20261223064142"></script>
+<script src="config.js?v=20261223064812"></script>
 <script src="qr.js?v=BLD"></script>
-<script src="rules.js?v=20261223064142"></script>
-<script src="data.js?v=20261223064142"></script>
+<script src="rules.js?v=20261223064812"></script>
+<script src="data.js?v=20261223064812"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -276,8 +277,10 @@ function teamRender(){const L=A.staff.filter(x=>x.show),pages=[];for(let p=0;p<L
  $('#teamList').innerHTML=`<div class="sv-track" style="transform:translateX(-${TM.pg*100}%)">${pages.map(p=>`<div class="tm-page">${p.map(teamCard).join('')}</div>`).join('')}</div>`;
  $('#teamMore').innerHTML=pages.length>1?`<button type="button" class="sv-ar" aria-label="Previous" onclick="tmGo(-1)">‹</button><div class="sv-dots">${pages.map((_,i)=>`<i class="${i===TM.pg?'on':''}" onclick="TM.pg=${i};tmMove()"></i>`).join('')}</div><button type="button" class="sv-ar" aria-label="Next" onclick="tmGo(1)">›</button>`:'';tmMove();
  const el=$('#teamList');if(!el._sw){el._sw=1;let x0=null;el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45)tmGo(d<0?1:-1);x0=null})}}
+addEventListener('resize',()=>{if(typeof tmMove==='function')tmMove();if(typeof svcMove==='function'&&document.querySelector('#svcList .sv-track'))svcMove()});
 function tmGo(d){TM.pg=Math.max(0,Math.min(TM.n-1,TM.pg+d));tmMove()}
-function tmMove(){const t=$('#teamList .sv-track');if(t)t.style.transform=`translateX(-${TM.pg*100}%)`;$$('#teamMore .sv-dots i').forEach((d,i)=>d.classList.toggle('on',i===TM.pg));const a=$$('#teamMore .sv-ar');if(a.length){a[0].disabled=!TM.pg;a[1].disabled=TM.pg>=TM.n-1}}
+function fitH(box,pg){const p=box&&box.querySelectorAll('.sv-track>div')[pg];if(p)box.style.height=p.offsetHeight+'px'}
+function tmMove(){const t=$('#teamList .sv-track');if(t)t.style.transform=`translateX(-${TM.pg*100}%)`;fitH($('#teamList'),TM.pg);$$('#teamMore .sv-dots i').forEach((d,i)=>d.classList.toggle('on',i===TM.pg));const a=$$('#teamMore .sv-ar');if(a.length){a[0].disabled=!TM.pg;a[1].disabled=TM.pg>=TM.n-1}}
 function render(){const s=A.salon;
  $('#callTop').href='tel:'+s.phones[0].replace(/\D/g,'');
  $('#callBtns').innerHTML=s.phones.map(p=>`<a class="btn o" href="tel:${p.replace(/\D/g,'')}">Call ${esc(p)}</a>`).join('')+`<a class="btn" href="${wa('Hi Aura Studio, I want to book an appointment.')}" target="_blank" rel="noopener">WhatsApp</a>`;
@@ -299,9 +302,9 @@ function svc(sec,cat){if(sec&&sec!==SVC.sec){SVC.cat='All';SVC.pg=0}if(sec)SVC.s
  const card=x=>`<div class="svc">${x.img?`<img class="th" src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy" onerror="this.outerHTML='<div class=ph>✦</div>'">`:`<div class="ph">✦</div>`}${x.home?'<span class="home">HOME SERVICE</span>':''}<div class="ov"><b>${esc(x.name)}</b><div class="pr">${esc(x.cat)} · ${priceTxt(x)}</div><button type="button" class="bk" onclick="bookSvc('${x.id}')">Book this service →</button></div></div>`;
  $('#svcList').innerHTML=`<div class="sv-track" style="transform:translateX(-${SVC.pg*100}%)">${pages.map(p=>`<div class="sv-page">${p.map(card).join('')}</div>`).join('')}</div>`;
  $('#svcMore').innerHTML=pages.length>1?`<button type="button" class="sv-ar" aria-label="Previous" onclick="svcGo(-1)" ${SVC.pg?'':'disabled'}>‹</button><div class="sv-dots">${pages.map((_,i)=>`<i class="${i===SVC.pg?'on':''}" onclick="SVC.pg=${i};svcMove()"></i>`).join('')}</div><button type="button" class="sv-ar" aria-label="Next" onclick="svcGo(1)" ${SVC.pg<pages.length-1?'':'disabled'}>›</button>`:'';
- const el=$('#svcList');if(!el._sw){el._sw=1;let x0=null;el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45)svcGo(d<0?1:-1);x0=null})}}
+ svcMove();const el=$('#svcList');if(!el._sw){el._sw=1;let x0=null;el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45)svcGo(d<0?1:-1);x0=null})}}
 function svcGo(d){SVC.pg=Math.max(0,Math.min((SVC.n||1)-1,SVC.pg+d));svcMove()}
-function svcMove(){const t=$('#svcList .sv-track');if(t)t.style.transform=`translateX(-${SVC.pg*100}%)`;$$('#svcMore .sv-dots i').forEach((d,i)=>d.classList.toggle('on',i===SVC.pg));const a=$$('#svcMore .sv-ar');if(a.length){a[0].disabled=!SVC.pg;a[1].disabled=SVC.pg>=SVC.n-1}}
+function svcMove(){const t=$('#svcList .sv-track');if(t)t.style.transform=`translateX(-${SVC.pg*100}%)`;fitH($('#svcList'),SVC.pg);$$('#svcMore .sv-dots i').forEach((d,i)=>d.classList.toggle('on',i===SVC.pg));const a=$$('#svcMore .sv-ar');if(a.length){a[0].disabled=!SVC.pg;a[1].disabled=SVC.pg>=SVC.n-1}}
 function bookSvc(id){const x=A.services.find(y=>y.id===id);if(!x)return;const r=$(`input[name=sec][value=${x.sec}]`);if(r)r.checked=true;if(!x.home){const t=$('input[name=type][value="At the salon"]');if(t)t.checked=true}
  const v='s:'+id;if(ROWS.length===1&&!ROWS[0].svc)ROWS[0]={svc:v,sty:'',time:''};else if(!ROWS.some(r=>r.svc===v))ROWS.push({svc:v,sty:'',time:''});ACT_ROW=ROWS.findIndex(r=>r.svc===v);opts();
  const b=$('#book');b.scrollIntoView({behavior:'smooth'});setTimeout(()=>{b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');const el=$('#rows .brow[data-i="'+ACT_ROW+'"]');if(el){el.classList.add('pick');setTimeout(()=>el.classList.remove('pick'),1800)}},600)}
