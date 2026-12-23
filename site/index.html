@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223074003">
+<meta name="build" content="20261223074343">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -184,6 +184,8 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
 .rvl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin-top:22px;scrollbar-width:thin}.rvc{scroll-snap-align:start;background:#15120e;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}.rvc p{margin:0;color:var(--ink);line-height:1.55}.rvc .who{color:var(--mut);font-size:13px;margin-top:auto}.rvc .rep{border-left:2px solid var(--gold);padding-left:10px;color:var(--mut);font-size:13px}
 @media(min-width:900px){.rvl{grid-auto-columns:calc((100% - 28px)/3)}}.rvempty{color:var(--mut);margin-top:16px}
 .rvf{margin-top:20px;max-width:640px}.rvf[hidden]{display:none}.stars{display:flex;gap:6px;margin:6px 0}.stars button{width:38px;height:38px;border:0;background:transparent;font-size:28px;line-height:1;color:#4a3d29;cursor:pointer;padding:0}.stars.big button{width:46px;height:46px;font-size:36px}.stars button.on{color:var(--gold)}.stars[hidden]{display:none}
+.rvl,.rl,.sc,#dealList,#pkList{scrollbar-width:none!important;-ms-overflow-style:none}.rvl::-webkit-scrollbar,.rl::-webkit-scrollbar,.sc::-webkit-scrollbar,#dealList::-webkit-scrollbar,#pkList::-webkit-scrollbar{display:none!important;height:0!important}
+.xnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}.xnav[hidden]{display:none}
 </style>
 </head>
 <body><a class="skip" href="#book">Skip to booking</a><noscript><style>html.boot body>*{visibility:visible!important}#splash{display:none!important}</style></noscript><div id="splash"><img src="img/logo.png" alt=""><span>AURA STUDIO</span></div>
@@ -262,10 +264,10 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura.</p><p class="credit">Website crafted with care by <a href="https://www.instagram.com/aylinlight_/" target="_blank" rel="noopener">@aylinlight_</a></p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="config.js?v=20261223074003"></script>
+<script src="config.js?v=20261223074343"></script>
 <script src="qr.js?v=BLD"></script>
-<script src="rules.js?v=20261223074003"></script>
-<script src="data.js?v=20261223074003"></script>
+<script src="rules.js?v=20261223074343"></script>
+<script src="data.js?v=20261223074343"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -452,5 +454,19 @@ load();
 </script>
 <button class="totop" id="totop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>(function(){const b=document.getElementById('totop');let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{b.classList.toggle('show',scrollY>600);tk=0})},{passive:true})})()</script>
+<script>
+/* Arrow + dots navigation for every horizontal slider (no scrollbar line) */
+(function(){function nav(el){if(!el||el._xn)return;el._xn=1;const n=document.createElement('div');n.className='xnav';n.hidden=true;el.insertAdjacentElement('afterend',n);
+ const W=()=>Math.max(1,el.clientWidth),P=()=>Math.max(1,Math.ceil((el.scrollWidth-4)/W())),C=()=>Math.min(P()-1,Math.round(el.scrollLeft/W()));
+ const to=i=>{try{el.scrollTo({left:i*W(),behavior:'smooth'})}catch(e){el.scrollLeft=i*W()}};let last='';
+ function draw(){const p=P(),c=C(),k=p+':'+c;if(p<2){n.hidden=true;last='';return}n.hidden=false;if(k===last)return;last=k;
+  n.innerHTML='<button type="button" class="sv-ar" aria-label="Previous"'+(c?'':' disabled')+'>‹</button><div class="sv-dots">'+Array.from({length:p},(_,i)=>'<i class="'+(i===c?'on':'')+'"></i>').join('')+'</div><button type="button" class="sv-ar" aria-label="Next"'+(c<p-1?'':' disabled')+'>›</button>';
+  const b=n.querySelectorAll('.sv-ar');b[0].onclick=()=>to(C()-1);b[1].onclick=()=>to(C()+1);n.querySelectorAll('.sv-dots i').forEach((d,i)=>d.onclick=()=>to(i))}
+ let r=0;const q=()=>{if(!r)r=requestAnimationFrame(()=>{r=0;draw()})};el.addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
+ try{new MutationObserver(()=>{last='';q()}).observe(el,{childList:true,subtree:true})}catch(e){}if(window.ResizeObserver)try{new ResizeObserver(q).observe(el)}catch(e){}
+ el.addEventListener('load',q,true);setTimeout(q,300);setTimeout(q,1500)}
+ function init(){['rvList','rlList','scList','dealList','pkList'].forEach(id=>nav(document.getElementById(id)))}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+</script>
 </body>
 </html>
