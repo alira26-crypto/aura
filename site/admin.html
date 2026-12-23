@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223074343">
+<meta name="build" content="20261223074606">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Reception</title><link rel="icon" href="img/logo.png"><meta name="robots" content="noindex">
 <style>
@@ -48,9 +48,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--mut);tex
 </style></head>
 <body>
 <div id="app"></div><div class="modal" id="modal" onclick="if(event.target.id==='modal')closeM()"><div class="card" id="mb"></div></div><div class="toast" id="toast"></div>
-<script src="config.js?v=20261223074343"></script>
-<script src="rules.js?v=20261223074343"></script>
-<script src="data.js?v=20261223074343"></script>
+<script src="config.js?v=20261223074606"></script>
+<script src="rules.js?v=20261223074606"></script>
+<script src="data.js?v=20261223074606"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -110,7 +110,7 @@ function login(){$('#app').innerHTML=`<div class="card login"><div style="text-a
 async function doLogin(){const u=D.users.find(x=>x.login===$('#ll').value.trim().toLowerCase());if(!u||u.hash!==await hash($('#lp').value))return toast('Wrong username or password');ME={id:u.id,name:u.name,role:u.role};sessionStorage.setItem('aura_me',JSON.stringify(ME));shell()}
 function logout(){ME=null;sessionStorage.removeItem('aura_me');login()}
 // ---------- shell ----------
-const MENU=[['today','Today'],['new','+ Phone / walk-in booking'],['book','Bookings'],['cal','Calendar'],['cli','Clients'],['pay','Payments'],['staff','Staff & leave'],['cat','Services, deals & packages'],['rev','Reviews'],['web','Website content'],['pub','Publish website'],['set','Settings & users']];
+const MENU=[['today','Today'],['new','+ Phone / walk-in booking'],['book','Bookings'],['cal','Calendar'],['cli','Clients'],['pay','Payments'],['staff','Staff & leave'],['cat','Services, deals & packages'],['rev','Reviews'],['web','Website content'],['pub','Backup'],['set','Settings & users']];
 const can=p=>ME.role==='owner'||!['staff','cat','rev','web','pub','set'].includes(p);
 let cur='today';
 function shell(){$('#app').innerHTML=`<div class="lay"><div class="side"><div class="b"><img src="img/logo.png" alt="">Aura reception</div>${MENU.filter(m=>can(m[0])).map(m=>`<button data-p="${m[0]}">${m[1]}</button>`).join('')}<div class="mut" style="margin-top:auto;padding:8px">${esc(ME.name)} (${ME.role}) · <a onclick="logout()">Sign out</a><br><a href="index.html" target="_blank">Open website</a></div></div><div class="main" id="pg"></div></div>`;$$('.side [data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));go(cur)}
@@ -225,7 +225,7 @@ function leaveF(id){modal(`<h3>Add leave · ${esc(ST(id).name)}</h3><div class="
 function saveLeave(id){const l={type:$('#lt').value,from:$('#lf').value,to:$('#lto').value,status:'Approved'};if(l.to<l.from)return toast('"To" is before "From"');ST(id).leaves.push(l);const c=D.bookings.filter(b=>b.staff===id&&ACT.includes(b.status)&&b.date>=l.from&&b.date<=l.to);save();closeM();go('staff');toast(c.length?c.length+' booking(s) clash: open them and change stylist':'Leave saved')}
 function delLeave(id,i){ST(id).leaves.splice(i,1);save();go('staff')}
 // ---------- website content ----------
-P.web=()=>{const s=SITE();return `<h2>Website content</h2><div class="mut" style="margin:-6px 0 10px">Hero, slider, lookbook and page photos. Services, deals and packages have their own menus.</div><div class="info">Edit what the website shows, then go to "Publish website". Changes can be previewed at <a href="index.html#preview" target="_blank">index.html#preview</a> on this device.</div>
+P.web=()=>{const s=SITE();return `<h2>Website content</h2><div class="mut" style="margin:-6px 0 10px">Hero, slider, lookbook and page photos. Services, deals and packages have their own menus.</div><div class="info">Changes save automatically and show on the live website on every device after a refresh. No publish step is needed.</div>
  <div class="card" style="margin-top:12px"><b>Hero text (top heading of the website)</b><div class="grid g2" style="margin-top:6px">${[['eyebrow','Small line above heading'],['line1','Heading line 1 (white)'],['line2','Heading line 2 (gold, italic)'],['text','Paragraph under heading']].map(([k,l])=>`<div><label>${l}</label><input value="${esc((s.hero||{})[k]||'')}" onchange="(SITE().hero=SITE().hero||{}).${k}=this.value;save()"></div>`).join('')}</div></div>
  <div class="card" style="margin-top:12px"><b>Hero slider (top of the website)</b><div class="mut">The slider runs by itself. Change each slide's photo, small text, title and badge here. Leave a field empty to hide it.</div><label>Label on the slider</label><input value="${esc(s.sliderLabel||'')}" placeholder="e.g. OUR SERVICES" onchange="SITE().sliderLabel=this.value;save()" style="max-width:320px">${sliderEd()}<button class="btn o s" onclick="SITE().slider.push({img:'',top:'',title:'New slide',tag:''});save();go(cur)">+ Add slide</button></div>
  <div class="card" style="margin-top:12px"><b>Signature Looks (best work: photos or videos)</b><div class="mut">Shown on the website as a highlight section. Upload a photo or a short video (up to 25 MB), or paste a YouTube / Google Drive link.</div><label>Section title</label><input value="${esc(s.showcaseTitle||'Signature Looks')}" onchange="SITE().showcaseTitle=this.value;save()" style="max-width:320px">
@@ -266,9 +266,9 @@ P.rev=()=>{const R=(D.reviews||[]),rvf=fget('rev','tab','pending'),q=fget('rev',
 function rvSet(id,k,v){const r=(D.reviews||[]).find(x=>x.id===id);if(!r)return;r[k]=v;save();go('rev');toast(k==='status'?'Review '+v:'Reply saved')}
 function pagePhotos(){const I=SITE().images=SITE().images||{hero:[]};const rows=[...(I.hero||[]).map((u,i)=>['Hero photo '+(i+1),'hero',i,u]),['About section','about',null,I.about],['Home service section','home',null,I.home],['Visit section','visit',null,I.visit],['Wedding background','wedding',null,I.wedding]];
  return `<div class="grid g3" style="margin-top:8px">${rows.map(([n,k,i,u])=>`<div><div class="mut">${n}</div>${u?`<img src="${esc(u)}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px">`:''}<input placeholder="Paste photo link" onchange="setPhoto('${k}',${i},this.value)"><input type="file" accept="image/*" onchange="img(this.files[0],u=>setPhoto('${k}',${i},u),1400)"></div>`).join('')}</div>`}
-function setPhoto(k,i,u){const I=SITE().images;if(i===null)I[k]=u;else I.hero[i]=u;save();go(cur);toast('Photo updated · publish to show on website')}
+function setPhoto(k,i,u){const I=SITE().images;if(i===null)I[k]=u;else I.hero[i]=u;save();go(cur);toast('Photo updated · live on the website after a refresh')}
 // ---------- publish ----------
-P.pub=()=>`<h2>Publish website</h2><div class="card"><p>The public website reads <b>data.json</b> from the site folder. To update it:</p><ol><li>Check your changes at <a href="index.html#preview" target="_blank">preview</a>.</li><li>Click <b>Download data.json</b>.</li><li>Upload it to GitHub in <b>aura/site/</b> (replace the old one), or send it to your developer.</li></ol><div class="row"><button class="btn" onclick="dl()">Download data.json</button><label class="btn o" style="margin:0;color:var(--gold);font-size:15px">Import data.json<input type="file" accept=".json" style="display:none" onchange="imp(this.files[0])"></label><button class="btn r" onclick="if(confirm('Reset website content to defaults?')){D.site=JSON.parse(JSON.stringify(AURA_DEFAULT));save();go('pub')}">Reset to defaults</button></div><p class="mut">Bookings, clients and payments are NOT in data.json and are never published.</p></div>`;
+P.pub=()=>`<h2>Backup</h2><div class="info">No publish step is needed: every change you make in this admin goes live on the website automatically (live sync). Visitors see it after a refresh.</div><div class="card"><p>Use this page only to keep a copy of the website content on your computer, or to restore it.</p><div class="row"><button class="btn" onclick="dl()">Download backup</button><label class="btn o" style="margin:0;color:var(--gold);font-size:15px">Restore from backup<input type="file" accept=".json" style="display:none" onchange="imp(this.files[0])"></label><button class="btn r" onclick="if(confirm('Reset website content to defaults?')){D.site=JSON.parse(JSON.stringify(AURA_DEFAULT));save();go('pub')}">Reset to defaults</button></div><p class="mut">The backup holds website content only (services, prices, deals, photos, text). Bookings, clients and payments are not in it. Keep the file on your computer; do not upload it to GitHub.</p></div>`;
 function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.assign({},SITE(),{busy:AuraRules.fromBookings(D.bookings).filter(x=>x.d>=iso(new Date()))}),null,1)],{type:'application/json'}));a.download='data.json';a.click()}
 function imp(f){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.salon)throw 0;D.site=j;save();go(cur);toast('Imported')}catch(e){toast('Not a valid data.json')}};r.readAsText(f)}
 // ---------- settings & users ----------
