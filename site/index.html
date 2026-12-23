@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223065343">
+<meta name="build" content="20261223065604">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -161,6 +161,10 @@ section.flash{animation:flash 1.8s ease}@keyframes flash{0%{box-shadow:inset 0 0
 #teamMore{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}#teamMore:empty{display:none}
 .sv-track{align-items:flex-start}.tm-page,.sv-page{align-content:start;align-items:stretch}#teamList,#svcList{transition:height .5s ease}
 html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #splash{display:flex;position:fixed;inset:0;z-index:999;background:#0b0a09;align-items:center;justify-content:center;flex-direction:column;gap:14px}#splash img{width:72px;height:72px;border-radius:50%;animation:pulse 1.2s ease-in-out infinite}#splash span{color:var(--gold2,#ffd28a);font:600 12px/1 sans-serif;letter-spacing:3px}@keyframes pulse{50%{transform:scale(.9);opacity:.6}}
+.dtw{position:relative}.dtw input{width:100%}#fDateDay{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gold2);font-size:12px;pointer-events:none}.dmsg{color:#f5b3a9;font-size:12px;min-height:0;margin-top:4px}.dmsg:empty{display:none}
+.cal{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#0f0c09;max-width:360px}.cal .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.cal .ch b{font-size:14px;color:var(--gold2)}.cal .ch button{width:32px;height:32px;border-radius:50%;border:1px solid #3a3024;background:transparent;color:var(--ink);font-size:18px;cursor:pointer}.cal .ch button:disabled{opacity:.25;cursor:default}
+.cal .cw,.cal .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal .cw span{color:var(--mut);font-size:11px;padding:2px 0}.cal .cg button{aspect-ratio:1;border:0;border-radius:10px;background:transparent;color:var(--ink);font-size:13px;cursor:pointer}.cal .cg button:hover:not(:disabled){background:#2a2218}.cal .cg button.td{box-shadow:inset 0 0 0 1px var(--gold)}.cal .cg button.on{background:var(--gold);color:#140d03;font-weight:700}.cal .cg button:disabled{opacity:.25;cursor:default}
+@media(max-width:640px){.cal{max-width:none}#fDateDay{font-size:11px}}
 </style>
 </head>
 <body><div id="splash"><img src="img/logo.png" alt=""><span>AURA STUDIO</span></div>
@@ -202,7 +206,7 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
  <form class="card" id="bookForm" novalidate onsubmit="return sendBooking(event)">
   <label>Where</label><div class="seg"><label><input type="radio" name="type" value="At the salon" checked><span>At the salon</span></label><label><input type="radio" name="type" value="Home service"><span>At my home</span></label></div>
   <label>For</label><div class="seg"><label><input type="radio" name="sec" value="Gents" checked><span>Gents</span></label><label><input type="radio" name="sec" value="Ladies"><span>Ladies</span></label></div>
-  <label for="fDate">Date</label><input id="fDate" type="date" required>
+  <label for="fDateTxt">Date</label><input id="fDate" type="hidden"><div class="dtw"><input id="fDateTxt" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off" aria-describedby="fDateMsg"><span id="fDateDay"></span></div><div id="fDateMsg" class="dmsg"></div><div class="cal" id="cal" aria-label="Choose a date"></div>
   <label>Your services</label><div class="mut" style="font-size:12px;margin-top:-2px">Add one or more services. Each can be with the same or a different stylist.</div>
   <div id="rows"></div>
   <button type="button" class="btn o" id="addRow" style="margin-top:10px;width:100%;justify-content:center">+ Add another service</button>
@@ -230,10 +234,10 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura.</p><p class="credit">Website crafted with care by <a href="https://www.instagram.com/aylinlight_/" target="_blank" rel="noopener">@aylinlight_</a></p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="config.js?v=20261223065343"></script>
+<script src="config.js?v=20261223065604"></script>
 <script src="qr.js?v=BLD"></script>
-<script src="rules.js?v=20261223065343"></script>
-<script src="data.js?v=20261223065343"></script>
+<script src="rules.js?v=20261223065604"></script>
+<script src="data.js?v=20261223065604"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -362,13 +366,23 @@ function rowCheck(i){const r=ROWS[i],d=$('#fDate').value;if(!r.svc||!r.time||!d)
 function checkAll(){let all=true;ROWS.forEach((r,i)=>{const c=rowCheck(i),box=$('#rn'+i);if(!box)return;
   if(!r.time&&r.lost&&r.svc){const sn=r.sty?A.staff.find(x=>x.id===r.sty).name:'any stylist';const fr=AuraRules.freeSlots(A,busyNow().concat(groupBusy(i)),{sec:SEC(),home:HOME(),d:$('#fDate').value,dur:DUR(r.svc)},t=>clientFree(i,t,DUR(r.svc))).filter(f=>f.staff.id!==r.sty&&f.ranges.some(g=>g[0]<=AuraRules.tm(r.lost)&&AuraRules.tm(r.lost)<=g[1])).map(f=>f.staff);
    box.innerHTML=`<div class="alert" role="alert"><b>⚠ ${AuraRules.t12(r.lost)} is not free for ${esc(sn)}${clientFree(i,r.lost,DUR(r.svc))?'':' (you have another service then)'}.</b><div>Please pick another time from the list${fr.length?', or choose a stylist who is free then':''}.</div>${fr.length?`<div class="sug">Free at ${AuraRules.t12(r.lost)}: ${fr.map(x=>`<button type="button" onclick="ROWS[${i}].sty='${x.id}';ROWS[${i}].time='${r.lost}';ROWS[${i}].lost='';drawRows()">${esc(x.name)}</button>`).join('')}</div>`:''}</div>`;all=false;return}if(c.ok){box.innerHTML=r.svc?`<div class="okn">${r.time?`✓ ${AuraRules.t12(r.time)} – ${AuraRules.t12(endT(r.time,r.svc))}${r.sty?' with '+esc(A.staff.find(x=>x.id===r.sty).name):''} · `:''}${linePrice(r.svc)?rs(linePrice(r.svc))+(HOME()?' (home service)':' (at salon)'):'Price on call'}</div>`:'';return}all=false;
-  box.innerHTML=`<div class="alert" role="alert"><b>⚠ ${esc(c.msg)}</b>${(c.staff||[]).length?`<div class="sug">Free at ${AuraRules.t12(r.time)}: ${c.staff.map(x=>`<button type="button" onclick="setRow(${i},'${x.id}',null)">${esc(x.name)}</button>`).join('')}</div>`:''}${c.nf?`<div class="sug">Next day ${esc(c.nfs.name)} is in: <button type="button" onclick="$('#fDate').value='${c.nf}';opts()">${fmtD(c.nf)}</button></div>`:''}</div>`});
+  box.innerHTML=`<div class="alert" role="alert"><b>⚠ ${esc(c.msg)}</b>${(c.staff||[]).length?`<div class="sug">Free at ${AuraRules.t12(r.time)}: ${c.staff.map(x=>`<button type="button" onclick="setRow(${i},'${x.id}',null)">${esc(x.name)}</button>`).join('')}</div>`:''}${c.nf?`<div class="sug">Next day ${esc(c.nfs.name)} is in: <button type="button" onclick="setDate('${c.nf}')">${fmtD(c.nf)}</button></div>`:''}</div>`});
  drawSlots();const tb=$('#btotal');if(tb){const L=ROWS.filter(r=>r.svc),t=L.reduce((a,r)=>a+linePrice(r.svc),0),unk=L.some(r=>!linePrice(r.svc));tb.innerHTML=L.length?`<span>Estimated total ${HOME()?'(home service)':'(at salon)'}</span><b>${t?rs(t):'—'}${unk&&t?' + items on call':''}${!t?' price on call':''}</b>`:''}return all}
 function setRow(i,sty,t){if(sty!==null)ROWS[i].sty=sty;if(t!==null)ROWS[i].time=t;ACT_ROW=i;drawRows()}
 function slotTimes(i,sid){const d=$('#fDate').value,r=ROWS[i],dur=DUR(r.svc),H=AuraRules.hours(A),busy=busyNow().concat(groupBusy(i)),out=[];
  for(let m=AuraRules.tm(H.open);m+dur<=AuraRules.tm(H.close);m+=15){const t=AuraRules.hhmm(m);if(clientFree(i,t,dur)&&AuraRules.check(A,busy,{sec:SEC(),home:HOME(),sid,d,time:t,dur}).ok)out.push(t)}return out}
 function drawSlots(){const b=$('#slots');if(b)b.innerHTML=''}
-function formInit(){$('#fDate').min=TODAY;if(!$('#fDate').value)$('#fDate').value=TODAY;$$('input[name=sec],input[name=type]').forEach(r=>r.onchange=opts);$('#fDate').onchange=opts;$('#addRow').onclick=addRow;opts()}
+const MAXD=(()=>{const d=new Date();d.setDate(d.getDate()+90);return iso(d)})();let CALM=null;
+const dmy=v=>v?v.slice(8,10)+'/'+v.slice(5,7)+'/'+v.slice(0,4):'';
+function setDate(v,fromTxt){$('#fDate').value=v;if(!fromTxt)$('#fDateTxt').value=dmy(v);$('#fDateMsg').textContent='';$('#fDateDay').textContent=v?new Date(v+'T00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'';CALM=v.slice(0,7);drawCal();opts()}
+function drawCal(){const sel=$('#fDate').value,[y,m]=(CALM||TODAY.slice(0,7)).split('-').map(Number),first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),pad=(first.getDay()+6)%7;
+ const cells=[];for(let i=0;i<pad;i++)cells.push('<i></i>');for(let d=1;d<=days;d++){const v=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'),dis=v<TODAY||v>MAXD;cells.push(`<button type="button" class="${v===sel?'on':''}${v===TODAY?' td':''}" ${dis?'disabled':''} onclick="setDate('${v}')">${d}</button>`)}
+ const prevOk=(y+'-'+String(m).padStart(2,'0'))>TODAY.slice(0,7),nextOk=(y+'-'+String(m).padStart(2,'0'))<MAXD.slice(0,7);
+ $('#cal').innerHTML=`<div class="ch"><button type="button" ${prevOk?'':'disabled'} onclick="calNav(-1)" aria-label="Previous month">‹</button><b>${first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</b><button type="button" ${nextOk?'':'disabled'} onclick="calNav(1)" aria-label="Next month">›</button></div><div class="cw">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cg">${cells.join('')}</div>`}
+function calNav(d){const[y,m]=(CALM||TODAY.slice(0,7)).split('-').map(Number);const t=new Date(y,m-1+d,1);CALM=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0');drawCal()}
+function dateTyped(final){const el=$('#fDateTxt');$('#fDateDay').textContent='';let v=el.value.replace(/[^0-9]/g,'').slice(0,8);if(!final){let o=v.slice(0,2);if(v.length>2)o+='/'+v.slice(2,4);if(v.length>4)o+='/'+v.slice(4);el.value=o}
+ if(v.length===8){const d=v.slice(0,2),m=v.slice(2,4),y=v.slice(4),iv=y+'-'+m+'-'+d,t=new Date(iv+'T00:00');if(isNaN(t)||t.getDate()!==+d||t.getMonth()+1!==+m){$('#fDateMsg').textContent='Please enter a real date (DD/MM/YYYY).';return}if(iv<TODAY){$('#fDateMsg').textContent='That date has passed. Please choose today or later.';return}if(iv>MAXD){$('#fDateMsg').textContent='Bookings are open up to 90 days ahead.';return}setDate(iv,true)}else if(final&&v.length)$('#fDateMsg').textContent='Use DD/MM/YYYY, e.g. '+dmy(TODAY)+'.'}
+function formInit(){if(!$('#fDate').value)$('#fDate').value=TODAY;$('#fDateTxt').oninput=()=>dateTyped(false);$('#fDateTxt').onblur=()=>{dateTyped(true);if($('#fDateMsg').textContent){const v=$('#fDate').value;$('#fDateTxt').value=dmy(v);$('#fDateDay').textContent=new Date(v+'T00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});setTimeout(()=>{$('#fDateMsg').textContent=''},3500)}};if(!$('#fDateTxt').value)setDate($('#fDate').value);$$('input[name=sec],input[name=type]').forEach(r=>r.onchange=opts);$('#addRow').onclick=addRow;opts()}
 function pre(id){const d=A.deals.find(x=>x.id===id);$(`input[name=sec][value=${d.sec}]`).checked=true;ROWS=[{svc:'d:'+id,sty:'',time:''}];ACT_ROW=0;opts()}
 function sendBooking(e){e.preventDefault();const mi=ROWS.findIndex(r=>!r.svc||!r.time);if(mi>=0){checkAll();const el=$('#rows .brow[data-i="'+mi+'"]');if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),600)}if(!$('#rn'+mi+' .alert'))$('#rn'+mi).innerHTML='<div class="alert" role="alert"><b>⚠ Please choose a '+(ROWS[mi].svc?'free time':'service')+' for service '+(mi+1)+'.</b></div>';return false}
  if(!checkAll()){const b=$('#rows .alert');if(b)b.scrollIntoView({block:'center',behavior:'smooth'});return false}
