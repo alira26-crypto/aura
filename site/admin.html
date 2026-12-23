@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223065841">
+<meta name="build" content="20261223070027">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Reception</title><link rel="icon" href="img/logo.png"><meta name="robots" content="noindex">
 <style>
@@ -34,9 +34,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--mut);tex
 </style></head>
 <body>
 <div id="app"></div><div class="modal" id="modal" onclick="if(event.target.id==='modal')closeM()"><div class="card" id="mb"></div></div><div class="toast" id="toast"></div>
-<script src="config.js?v=20261223065841"></script>
-<script src="rules.js?v=20261223065841"></script>
-<script src="data.js?v=20261223065841"></script>
+<script src="config.js?v=20261223070027"></script>
+<script src="rules.js?v=20261223070027"></script>
+<script src="data.js?v=20261223070027"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -115,7 +115,7 @@ P.new=()=>{const s=SITE();return `<h2>New booking</h2><div class="info">Use this
  <div><label>For</label><select id="nsec" onchange="nbChange()"><option>Gents</option><option>Ladies</option></select></div>
  <div style="grid-column:span 2"><label>Service / deal / package</label><select id="nw" onchange="nbPrice()"></select></div>
  <div><label>Price (Rs)</label><input id="npr" type="number"></div><div><label>Duration (min)</label><input id="ndu" type="number" value="45" onchange="nbSlots()"></div>
- <div><label>Date</label><input id="nd" type="date" value="${TODAY}" onchange="nbChange()"></div><div><label>Time</label><input id="ntm" type="time" step="900" value="${tT(Math.ceil((new Date().getHours()*60+new Date().getMinutes()+15)/15)*15%1440)}" onchange="nbChange()"></div>
+ <div><label>Date</label><input id="nd" type="date" value="${TODAY}" min="${TODAY}" onchange="nbChange()"></div><div><label>Time</label><input id="ntm" type="time" step="900" value="${tT(Math.ceil((new Date().getHours()*60+new Date().getMinutes()+15)/15)*15%1440)}" onchange="nbChange()"></div>
  <div style="grid-column:span 2"><label>Stylist</label><select id="nst" onchange="nbSlots()"></select></div>
  <div id="naddrW" style="grid-column:span 3;display:none"><label>Home address (area, house, landmark)</label><input id="naddr"></div>
  <div style="grid-column:span 3"><label>Note</label><input id="nnote"></div></div>
@@ -131,7 +131,7 @@ function nbPrice(){const v=$('#nw').value;if(!v)return;if($('#ndu'))$('#ndu').va
 function nbClient(){const ph=$('#np').value.replace(/\D/g,'');const b=[...D.bookings].reverse().find(x=>x.phone.replace(/\D/g,'')===ph);if(b&&!$('#nn').value){$('#nn').value=b.client;$('#nmsg').textContent='Returning client: '+D.bookings.filter(x=>x.phone.replace(/\D/g,'')===ph).length+' past bookings'}}
 function nbSave(sendIt,next){const t=$('#nt').value,sid=$('#nst').value,d=$('#nd').value,time=$('#ntm').value,dur=+$('#ndu').value||45;
  if(!$('#nn').value.trim())return toast('Enter client name');if(t!=='walkin'&&$('#np').value.replace(/\D/g,'').length<10)return toast('Enter a valid mobile number');if(t==='home'&&!$('#naddr').value.trim())return toast('Enter home address');
- {const r=ruleCheck({sec:$('#nsec').value,home:t==='home',sid,d,time,dur});if(!r.ok)return toast(r.msg+(r.times.length?' Free: '+r.times.map(t12).join(', '):'')+(r.staff.length&&sid?' · Free stylists: '+r.staff.map(x=>x.name).join(', '):''))}
+ {const r=ruleCheck({sec:$('#nsec').value,home:t==='home',sid,d,time,dur,allowPast:t==='walkin'&&d===TODAY});if(!r.ok)return toast(r.msg+(r.times.length?' Free: '+r.times.map(t12).join(', '):'')+(r.staff.length&&sid?' · Free stylists: '+r.staff.map(x=>x.name).join(', '):''))}
  const b={id:uid(),ref:'AUR-'+(++D.seq),type:t,client:$('#nn').value.trim(),phone:$('#np').value.trim(),sec:$('#nsec').value,what:$('#nw').selectedOptions[0].text,staff:sid,date:d,time,dur,total:+$('#npr').value||0,paid:0,addr:$('#naddr').value,note:$('#nnote').value,status:t==='walkin'?'arrived':'booked',log:[]};
  log(b,'Booking created ('+(t==='walkin'?'walk-in':t==='home'?'home service by phone':'phone/WhatsApp')+')');D.bookings.push(b);save();
  if(sendIt&&b.phone){b.status=b.status==='booked'?'confirmed':b.status;log(b,'Confirmed');save();sendWA(b.id,'confirmed')}toast('Saved '+b.ref);if(next){const k={nt:t,nsec:b.sec,nd:d,nn:b.client,np:b.phone,naddr:b.addr};go('new');Object.keys(k).forEach(x=>{if($('#'+x))$('#'+x).value=k[x]});$('#ntm').value=AuraRules.hhmm(tm(time)+dur);nbChange();toast('Saved '+b.ref+' · now add the next service')}else go('today')}
@@ -144,7 +144,7 @@ function openB(id){const b=BK(id);modal(`<div class="row sp"><div><span class="m
  <div class="card" style="padding:10px;margin-top:10px"><b>Payment</b> · Total ${rs(b.total)} · Paid ${rs(b.paid)} · <b>Balance ${rs(b.total-b.paid)}</b><div class="row" style="margin-top:6px"><input id="pt" type="number" placeholder="Total" value="${b.total}" style="width:110px"><input id="pa" type="number" value="${Math.max(0,b.total-b.paid)}" style="width:110px"><select id="pm" style="width:140px"><option>Cash</option><option>JazzCash</option><option>Easypaisa</option><option>Card</option><option>Bank transfer</option></select><button class="btn s" onclick="takePay('${id}')">Receive</button></div></div>
  <h3>History</h3>${b.log.map(l=>`<div class="mut" style="padding:3px 0;border-top:1px solid var(--line)">${l.t} · ${esc(l.by)}: ${esc(l.m)}</div>`).join('')}<div class="row" style="margin-top:10px"><button class="btn o" onclick="editB('${id}')">Edit time / stylist</button><button class="btn o" onclick="closeM()">Close</button></div>`)}
 function takePay(id){const b=BK(id);b.total=+$('#pt').value||b.total;const a=+$('#pa').value||0;if(a<=0)return toast('Enter amount');b.paid+=a;D.pays.push({id:uid(),bid:id,ref:b.ref,client:b.client,amt:a,m:$('#pm').value,by:ME.name,date:TODAY,t:now()});log(b,`Received ${rs(a)} (${$('#pm').value})`);save();openB(id);toast('Payment saved')}
-function editB(id){const b=BK(id);modal(`<h3>Edit ${b.ref}</h3><div class="grid g3"><div><label>Date</label><input id="ed" type="date" value="${b.date}"></div><div><label>Time</label><input id="et" type="time" value="${b.time}"></div><div><label>Stylist</label><select id="es"><option value="">Any</option>${SITE().staff.map(s=>`<option value="${s.id}" ${s.id===b.staff?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div></div><div class="row" style="margin-top:12px"><button class="btn" onclick="saveEdit('${id}')">Save</button><button class="btn o" onclick="openB('${id}')">Back</button></div>`)}
+function editB(id){const b=BK(id);modal(`<h3>Edit ${b.ref}</h3><div class="grid g3"><div><label>Date</label><input id="ed" type="date" value="${b.date}" min="${TODAY}"></div><div><label>Time</label><input id="et" type="time" value="${b.time}"></div><div><label>Stylist</label><select id="es"><option value="">Any</option>${SITE().staff.map(s=>`<option value="${s.id}" ${s.id===b.staff?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div></div><div class="row" style="margin-top:12px"><button class="btn" onclick="saveEdit('${id}')">Save</button><button class="btn o" onclick="openB('${id}')">Back</button></div>`)}
 function saveEdit(id){const b=BK(id),d=$('#ed').value,t=$('#et').value,s=$('#es').value;{const r=ruleCheck({sec:b.sec,home:b.type==='home',sid:s,d,time:t,dur:b.dur,except:id});if(!r.ok)return toast(r.msg+(r.times.length?' Free: '+r.times.map(t12).join(', '):''))}b.date=d;b.time=t;b.staff=s;log(b,`Moved to ${fD(d)} ${t12(t)}${s?' with '+ST(s).name:''}`);save();openB(id);toast('Updated. Send the client a new confirmation.')}
 // ---------- bookings list ----------
 let bf='active',bq='';

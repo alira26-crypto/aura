@@ -60,6 +60,10 @@
     o.dur = +o.dur || 45;
     var H = hours(site), r = { ok: true, msg: '', staff: [], times: [] };
     if (!o.d || !o.time) return r;
+    var now = new Date(), today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+    if (!o.allowPast && (o.d < today || (o.d === today && tm(o.time) < now.getHours() * 60 + now.getMinutes()))) {
+      r.ok = false; r.msg = o.d < today ? 'This date has already passed. Please choose today or a later date.' : 'This time has already passed today. Please choose a later time.'; return r;
+    }
     if (tm(o.time) < tm(H.open) || tm(o.time) + o.dur > tm(H.close)) {
       r.ok = false; r.msg = 'The salon is open ' + t12(H.open) + ' – ' + t12(H.close) + '. Please choose a time in between (last booking ' + t12(hhmm(tm(H.close) - o.dur)) + ').';
       r.times = suggest(site, busy, o); return r;
