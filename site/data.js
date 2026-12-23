@@ -57,6 +57,8 @@ window.AURA_DEFAULT = {
   reels: ["https://www.instagram.com/reel/DgP3dIEue6V/", "https://www.instagram.com/reel/DhIiRvFoQkU/", "https://www.instagram.com/reel/DgkvsQOhM2V/", "https://www.instagram.com/reel/DhDrKdEovr-/", "https://www.instagram.com/reel/DgvXqABBR40/", "https://www.instagram.com/reel/Dg5k-5jh1Q8/"],
   showcaseTitle: "Signature Looks",
   showcase: [
+    { type: "video", src: "video/aura-process.mp4", poster: "video/aura-process.jpg", title: "The Process", tag: "Promo" },
+    { type: "video", src: "video/aura-transformation.mp4", poster: "video/aura-transformation.jpg", title: "The Transformation", tag: "Promo" },
     { type: "image", src: "img/px/8784918.jpg", title: "Bridal elegance", tag: "Bridal" },
     { type: "image", src: "img/px/39559268.jpg", title: "Precision skin fade", tag: "Gents" },
     { type: "image", src: "img/px/32894759.jpg", title: "Sleek party updo", tag: "Ladies" }
