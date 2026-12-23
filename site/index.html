@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223063451">
+<meta name="build" content="20261223063834">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -148,6 +148,15 @@ section.flash{animation:flash 1.8s ease}@keyframes flash{0%{box-shadow:inset 0 0
 .credit{max-width:1240px;margin:6px auto 0;font-size:12px;color:var(--mut);opacity:.8}.credit a{color:var(--gold2);text-decoration:none}.credit a:hover{text-decoration:underline}
 .svccats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px 0 4px;padding:2px}.svccats::-webkit-scrollbar{display:none}.svccats button{flex:none;border:1px solid #3a3024;background:#15120e;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}.svccats button span{color:var(--mut);font-size:11px}.svccats button.on{background:var(--gold);border-color:var(--gold);color:#120c03;font-weight:700}.svccats button.on span{color:#3a2a0a}.svccats:empty{display:none}
 @media(min-width:1100px){.svcg{grid-template-columns:repeat(4,1fr)}}
+#svcList.svcg{display:block!important;overflow:hidden;border-radius:16px}.sv-track{display:flex;transition:transform .6s cubic-bezier(.22,.8,.2,1)}.sv-page{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:2px}
+@media(max-width:640px){.sv-page{grid-template-columns:1fr 1fr;gap:10px}}
+.svc .pr{color:#d9cbb0;font-size:13px;margin-top:4px}.svc .bk{margin-top:12px;width:100%;border:0;border-radius:999px;background:var(--gold);color:#140d03;font-weight:700;font-size:13px;padding:10px 12px;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;max-height:0;padding-top:0;padding-bottom:0;overflow:hidden}
+.svc:hover .bk,.svc:focus-within .bk{opacity:1;transform:none;max-height:60px;padding-top:10px;padding-bottom:10px}.svc .bk:hover{background:var(--gold2)}
+@media(hover:none){.svc .bk{opacity:1;transform:none;max-height:60px;padding:8px 10px;font-size:12px;margin-top:8px}}
+#svcMore{display:flex;align-items:center;justify-content:center;gap:16px}.sv-ar{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:#15120e;color:var(--gold2);font-size:22px;cursor:pointer;transition:background .2s}.sv-ar:hover:not(:disabled){background:var(--gold);color:#140d03}.sv-ar:disabled{opacity:.3;cursor:default}
+.sv-dots{display:flex;gap:8px}.sv-dots i{width:8px;height:8px;border-radius:9px;background:#4a3d29;cursor:pointer;transition:all .3s}.sv-dots i.on{width:26px;background:var(--gold)}
+.brow.pick{animation:pick 1.8s ease}@keyframes pick{0%,100%{box-shadow:none}25%{box-shadow:0 0 0 3px rgba(245,166,35,.9)}}
+@media(max-width:640px){.svc .bk{opacity:1!important;transform:none!important;max-height:60px!important;padding:7px 8px!important;font-size:11px;margin-top:8px}.sv-page .svc .ov{padding:30px 9px 9px}}@media(min-width:641px){.sv-page .svc{aspect-ratio:1/1}}
 </style>
 </head>
 <body>
@@ -217,10 +226,10 @@ section.flash{animation:flash 1.8s ease}@keyframes flash{0%{box-shadow:inset 0 0
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura.</p><p class="credit">Website crafted with care by <a href="https://www.instagram.com/aylinlight_/" target="_blank" rel="noopener">@aylinlight_</a></p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="config.js?v=20261223063451"></script>
+<script src="config.js?v=20261223063834"></script>
 <script src="qr.js?v=BLD"></script>
-<script src="rules.js?v=20261223063451"></script>
-<script src="data.js?v=20261223063451"></script>
+<script src="rules.js?v=20261223063834"></script>
+<script src="data.js?v=20261223063834"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -273,13 +282,20 @@ function render(){const s=A.salon;
  $('#look').innerHTML=A.lookbook.map(l=>`<figure><img src="${esc(l.img)}" alt="${esc(l.t)}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${esc(l.t)}</figcaption></figure>`).join('');
  $('#teamList').innerHTML=A.staff.filter(x=>x.show).map(x=>{const l=onLeave(x,TODAY),o=dayOff(x,TODAY);return `<div class="card" style="text-align:center"><div class="av" style="margin:0 auto;${x.photo?`background-image:url(${x.photo})`:''}">${x.photo?'':esc(x.name[0])}</div><h3 style="margin-top:12px;font-size:20px">${esc(x.name)}</h3><div style="color:var(--mut);font-size:14px">${esc(x.role)} · ${esc(x.sec)}</div><span class="st ${l||o?'out':'in'}">${l?'Away until '+new Date(l.to+'T00:00').toDateString().slice(4,10):o?'Day off today':'In today'}</span></div>`}).join('');
  formInit()}
-let SVC={sec:'Gents',cat:'All',all:false};
-function svc(sec,cat){if(sec&&sec!==SVC.sec){SVC.cat='All';SVC.all=false}if(sec)SVC.sec=sec;if(cat){SVC.cat=cat;SVC.all=false}$$('#svcTabs button').forEach(b=>b.classList.toggle('on',b.dataset.sec===SVC.sec));
+let SVC={sec:'Gents',cat:'All',pg:0};
+function svc(sec,cat){if(sec&&sec!==SVC.sec){SVC.cat='All';SVC.pg=0}if(sec)SVC.sec=sec;if(cat){SVC.cat=cat;SVC.pg=0}$$('#svcTabs button').forEach(b=>b.classList.toggle('on',b.dataset.sec===SVC.sec));
  const L0=A.services.filter(x=>x.sec===SVC.sec),cats=['All',...new Set(L0.map(x=>x.cat).filter(Boolean))];if(!cats.includes(SVC.cat))SVC.cat='All';const L=SVC.cat==='All'?L0:L0.filter(x=>x.cat===SVC.cat);
- const lim=innerWidth<=640?6:8,show=SVC.all?L:L.slice(0,lim);
  $('#svcCats').innerHTML=cats.length>2?cats.map(c=>`<button type="button" class="${c===SVC.cat?'on':''}" onclick="svc(null,'${esc(c).replace(/'/g,"\\'")}')">${esc(c)}${c==='All'?'':` <span>${L0.filter(x=>x.cat===c).length}</span>`}</button>`).join(''):'';
- $('#svcList').innerHTML=show.map(x=>`<div class="svc">${x.img?`<img class="th" src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy" onerror="this.outerHTML='<div class=ph>✦</div>'">`:`<div class="ph">✦</div>`}${x.home?'<span class="home">HOME SERVICE</span>':''}<div class="ov"><b>${esc(x.name)}</b><div style="color:#d9cbb0;font-size:13px;margin-top:4px">${esc(x.cat)} · ${priceTxt(x)}</div></div></div>`).join('');
- $('#svcMore').innerHTML=L.length>lim?`<button type="button" class="btn o" onclick="SVC.all=!SVC.all;svc();if(!SVC.all)document.querySelector('#services').scrollIntoView({behavior:'smooth'})">${SVC.all?'Show less':'Show all '+L.length+' services'}</button>`:''}
+ const pages=[];for(let p=0;p<L.length;p+=6)pages.push(L.slice(p,p+6));SVC.n=pages.length;SVC.pg=Math.min(SVC.pg,Math.max(0,pages.length-1));
+ const card=x=>`<div class="svc">${x.img?`<img class="th" src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy" onerror="this.outerHTML='<div class=ph>✦</div>'">`:`<div class="ph">✦</div>`}${x.home?'<span class="home">HOME SERVICE</span>':''}<div class="ov"><b>${esc(x.name)}</b><div class="pr">${esc(x.cat)} · ${priceTxt(x)}</div><button type="button" class="bk" onclick="bookSvc('${x.id}')">Book this service →</button></div></div>`;
+ $('#svcList').innerHTML=`<div class="sv-track" style="transform:translateX(-${SVC.pg*100}%)">${pages.map(p=>`<div class="sv-page">${p.map(card).join('')}</div>`).join('')}</div>`;
+ $('#svcMore').innerHTML=pages.length>1?`<button type="button" class="sv-ar" aria-label="Previous" onclick="svcGo(-1)" ${SVC.pg?'':'disabled'}>‹</button><div class="sv-dots">${pages.map((_,i)=>`<i class="${i===SVC.pg?'on':''}" onclick="SVC.pg=${i};svcMove()"></i>`).join('')}</div><button type="button" class="sv-ar" aria-label="Next" onclick="svcGo(1)" ${SVC.pg<pages.length-1?'':'disabled'}>›</button>`:'';
+ const el=$('#svcList');if(!el._sw){el._sw=1;let x0=null;el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45)svcGo(d<0?1:-1);x0=null})}}
+function svcGo(d){SVC.pg=Math.max(0,Math.min((SVC.n||1)-1,SVC.pg+d));svcMove()}
+function svcMove(){const t=$('#svcList .sv-track');if(t)t.style.transform=`translateX(-${SVC.pg*100}%)`;$$('#svcMore .sv-dots i').forEach((d,i)=>d.classList.toggle('on',i===SVC.pg));const a=$$('#svcMore .sv-ar');if(a.length){a[0].disabled=!SVC.pg;a[1].disabled=SVC.pg>=SVC.n-1}}
+function bookSvc(id){const x=A.services.find(y=>y.id===id);if(!x)return;const r=$(`input[name=sec][value=${x.sec}]`);if(r)r.checked=true;if(!x.home){const t=$('input[name=type][value="At the salon"]');if(t)t.checked=true}
+ const v='s:'+id;if(ROWS.length===1&&!ROWS[0].svc)ROWS[0]={svc:v,sty:'',time:''};else if(!ROWS.some(r=>r.svc===v))ROWS.push({svc:v,sty:'',time:''});ACT_ROW=ROWS.findIndex(r=>r.svc===v);opts();
+ const b=$('#book');b.scrollIntoView({behavior:'smooth'});setTimeout(()=>{b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');const el=$('#rows .brow[data-i="'+ACT_ROW+'"]');if(el){el.classList.add('pick');setTimeout(()=>el.classList.remove('pick'),1800)}},600)}
 function deals(sec){$$('#dealTabs button').forEach(b=>b.classList.toggle('on',b.dataset.sec===sec));$('#dealList').innerHTML=A.deals.filter(d=>d.sec===sec&&d.active).map(d=>`<div class="card deal"><div class="eyebrow">${sec==='Gents'?'For men':'For women'}</div><h3>${esc(d.name)}</h3><div class="price">${rs(d.price)}</div>${+d.homePrice?`<div style="color:var(--mut);font-size:13px;margin:-6px 0 8px">At home: ${rs(d.homePrice)}</div>`:''}<ul>${d.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><a class="btn" style="width:100%;justify-content:center" href="#book" onclick="pre('${d.id}')">Book this deal</a></div>`).join('')}
 $('#svcTabs').onclick=e=>{if(e.target.dataset.sec)svc(e.target.dataset.sec)};$('#dealTabs').onclick=e=>{if(e.target.dataset.sec)deals(e.target.dataset.sec)};
 let ROWS=[{svc:'',sty:'',time:''}],ACT_ROW=0;
