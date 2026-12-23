@@ -14,7 +14,8 @@
     if ((s.off || []).indexOf(dow(d)) >= 0) return 'day off';
     return '';
   }
-  function inStaffHours(s, time, dur) { return tm(time) >= tm(s.start || '00:00') && tm(time) + dur <= tm(s.end || '23:59'); }
+  function onBreak(s, time, dur) { var a = tm(time), b = a + dur; return (s.breaks || []).filter(function (x) { return a < tm(x.to) && b > tm(x.from); })[0]; }
+  function inStaffHours(s, time, dur) { return tm(time) >= tm(s.start || '00:00') && tm(time) + dur <= tm(s.end || '23:59') && !onBreak(s, time, dur); }
   function fromBookings(list) {
     return (list || []).filter(function (b) { return ACTIVE.indexOf(b.status) >= 0; })
       .map(function (b) { var u = +b.dur || 45; if (b.status === 'done' && b.endAt) u = Math.max(5, Math.min(u, tm(b.endAt) - tm(b.time))); return { id: b.id, s: b.staff || '', d: b.date, t: b.time, u: u, h: b.type === 'home' ? 1 : 0 }; });
@@ -68,6 +69,7 @@
       if (!s) return r;
       var a = away(s, o.d);
       if (a) { r.ok = false; r.msg = s.name + ' is ' + (a === 'on leave' ? 'on leave' : 'off') + ' on this day.'; }
+      else if (onBreak(s, o.time, o.dur)) { var bk = onBreak(s, o.time, o.dur); r.ok = false; r.msg = s.name + ' is on a break ' + t12(bk.from) + ' – ' + t12(bk.to) + '.'; }
       else if (!inStaffHours(s, o.time, o.dur)) { r.ok = false; r.msg = s.name + ' works ' + t12(s.start) + ' – ' + t12(s.end) + '. Please choose a time in those hours.'; }
       else if (staffBusy(busy, s.id, o.d, o.time, o.dur, o.home, travel(site), o.except)) { r.ok = false; r.msg = s.name + ' is already booked during ' + t12(o.time) + ' – ' + t12(hhmm(tm(o.time) + o.dur)) + ' on this day.'; }
       if (r.ok && !capacityOk(site, busy, o)) { r.ok = false; r.msg = s.name + ' is already reserved at ' + t12(o.time) + ' for another booking on this day.'; }
