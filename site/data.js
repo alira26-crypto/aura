@@ -9,6 +9,7 @@ window.AURA_DEFAULT = {
     phones: ["0334-9407650", "0300-4692279"],
     whatsapp: "923349407650",
     instagram: "https://www.instagram.com/officialaurastudio8055/",
+    facebook: "https://www.facebook.com/1089194174269863",
     instaHandle: "@officialaurastudio8055",
     hours: "Open daily · call to confirm timings",
     map: "https://www.google.com/maps/search/?api=1&query=Aura+Studio+Abubakar+Block+New+Garden+Town+Lahore"
@@ -53,6 +54,13 @@ window.AURA_DEFAULT = {
     { id: "s3", name: "Beautician 1", role: "Senior beautician", sec: "Ladies", start: "11:00", end: "20:00", off: [1], phone: "", home: true, show: true, leaves: [] }
   ],
   hero: { eyebrow: "New Garden Town · Lahore", line1: "Look Good.", line2: "Feel Aura.", text: "A ladies & gents salon for sharp cuts, clean fades, glowing skin and wedding-day looks. Book by phone or WhatsApp, at the salon or at your home." },
+  reels: ["https://www.instagram.com/reel/DgP3dIEue6V/", "https://www.instagram.com/reel/DhIiRvFoQkU/", "https://www.instagram.com/reel/DgkvsQOhM2V/", "https://www.instagram.com/reel/DhDrKdEovr-/", "https://www.instagram.com/reel/DgvXqABBR40/", "https://www.instagram.com/reel/Dg5k-5jh1Q8/"],
+  showcaseTitle: "Signature Looks",
+  showcase: [
+    { type: "image", src: "img/px/8784918.jpg", title: "Bridal elegance", tag: "Bridal" },
+    { type: "image", src: "img/px/39559268.jpg", title: "Precision skin fade", tag: "Gents" },
+    { type: "image", src: "img/px/32894759.jpg", title: "Sleek party updo", tag: "Ladies" }
+  ],
   sliderLabel: "OUR SERVICES",
   slider: [
     { img: "img/px/32329615.jpg", top: "Gents \u00b7 Hair", title: "Haircut & styling", tag: "HOME SERVICE" },
