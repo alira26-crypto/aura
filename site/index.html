@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223074606">
+<meta name="build" content="20261223081327">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -154,7 +154,7 @@ section.flash{animation:flash 1.8s ease}@keyframes flash{0%{box-shadow:inset 0 0
 .svc:hover .bk,.svc:focus-within .bk{opacity:1;transform:none;max-height:60px;padding-top:10px;padding-bottom:10px}.svc .bk:hover{background:var(--gold2)}
 @media(hover:none){.svc .bk{opacity:1;transform:none;max-height:60px;padding:8px 10px;font-size:12px;margin-top:8px}}
 #svcMore{display:flex;align-items:center;justify-content:center;gap:16px}.sv-ar{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:#15120e;color:var(--gold2);font-size:22px;cursor:pointer;transition:background .2s}.sv-ar:hover:not(:disabled){background:var(--gold);color:#140d03}.sv-ar:disabled{opacity:.3;cursor:default}
-.sv-dots{display:flex;gap:8px}.sv-dots i{width:8px;height:8px;border-radius:9px;background:#4a3d29;cursor:pointer;transition:all .3s}.sv-dots i.on{width:26px;background:var(--gold)}
+.sv-dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:70vw}.sv-dots i{width:8px;height:8px;border-radius:9px;background:#4a3d29;cursor:pointer;transition:all .3s}.sv-dots i.on{width:26px;background:var(--gold)}
 .brow.pick{animation:pick 1.8s ease}@keyframes pick{0%,100%{box-shadow:none}25%{box-shadow:0 0 0 3px rgba(245,166,35,.9)}}
 @media(max-width:640px){.svc .bk{opacity:1!important;transform:none!important;max-height:60px!important;padding:7px 8px!important;font-size:11px;margin-top:8px}.sv-page .svc .ov{padding:30px 9px 9px}}@media(min-width:641px){.sv-page .svc{aspect-ratio:1/1}}
 #teamList{overflow:hidden;display:block!important}.tm-page{flex:0 0 100%;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:2px}@media(max-width:640px){.tm-page{grid-template-columns:1fr 1fr;gap:10px}}
@@ -185,7 +185,7 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
 @media(min-width:900px){.rvl{grid-auto-columns:calc((100% - 28px)/3)}}.rvempty{color:var(--mut);margin-top:16px}
 .rvf{margin-top:20px;max-width:640px}.rvf[hidden]{display:none}.stars{display:flex;gap:6px;margin:6px 0}.stars button{width:38px;height:38px;border:0;background:transparent;font-size:28px;line-height:1;color:#4a3d29;cursor:pointer;padding:0}.stars.big button{width:46px;height:46px;font-size:36px}.stars button.on{color:var(--gold)}.stars[hidden]{display:none}
 .rvl,.rl,.sc,#dealList,#pkList{scrollbar-width:none!important;-ms-overflow-style:none}.rvl::-webkit-scrollbar,.rl::-webkit-scrollbar,.sc::-webkit-scrollbar,#dealList::-webkit-scrollbar,#pkList::-webkit-scrollbar{display:none!important;height:0!important}
-.xnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}.xnav[hidden]{display:none}
+.xnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}.xnav[hidden]{display:none}.sv-dots i.vis{background:#8a6a2c}
 </style>
 </head>
 <body><a class="skip" href="#book">Skip to booking</a><noscript><style>html.boot body>*{visibility:visible!important}#splash{display:none!important}</style></noscript><div id="splash"><img src="img/logo.png" alt=""><span>AURA STUDIO</span></div>
@@ -264,10 +264,10 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura.</p><p class="credit">Website crafted with care by <a href="https://www.instagram.com/aylinlight_/" target="_blank" rel="noopener">@aylinlight_</a></p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="config.js?v=20261223074606"></script>
+<script src="config.js?v=20261223081327"></script>
 <script src="qr.js?v=BLD"></script>
-<script src="rules.js?v=20261223074606"></script>
-<script src="data.js?v=20261223074606"></script>
+<script src="rules.js?v=20261223081327"></script>
+<script src="data.js?v=20261223081327"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -457,11 +457,12 @@ load();
 <script>
 /* Arrow + dots navigation for every horizontal slider (no scrollbar line) */
 (function(){function nav(el){if(!el||el._xn)return;el._xn=1;const n=document.createElement('div');n.className='xnav';n.hidden=true;el.insertAdjacentElement('afterend',n);
- const W=()=>Math.max(1,el.clientWidth),P=()=>Math.max(1,Math.ceil((el.scrollWidth-4)/W())),C=()=>Math.min(P()-1,Math.round(el.scrollLeft/W()));
- const to=i=>{try{el.scrollTo({left:i*W(),behavior:'smooth'})}catch(e){el.scrollLeft=i*W()}};let last='';
- function draw(){const p=P(),c=C(),k=p+':'+c;if(p<2){n.hidden=true;last='';return}n.hidden=false;if(k===last)return;last=k;
-  n.innerHTML='<button type="button" class="sv-ar" aria-label="Previous"'+(c?'':' disabled')+'>‹</button><div class="sv-dots">'+Array.from({length:p},(_,i)=>'<i class="'+(i===c?'on':'')+'"></i>').join('')+'</div><button type="button" class="sv-ar" aria-label="Next"'+(c<p-1?'':' disabled')+'>›</button>';
-  const b=n.querySelectorAll('.sv-ar');b[0].onclick=()=>to(C()-1);b[1].onclick=()=>to(C()+1);n.querySelectorAll('.sv-dots i').forEach((d,i)=>d.onclick=()=>to(i))}
+ const IT=()=>[...el.children].filter(c=>c.offsetWidth>0&&getComputedStyle(c).display!=='none'),POS=L=>L.map(c=>c.offsetLeft-L[0].offsetLeft),MAX=()=>el.scrollWidth-el.clientWidth;
+ const C=()=>{const L=IT();if(!L.length)return 0;const P=POS(L);let k=0;P.forEach((p,i)=>{if(Math.abs(p-el.scrollLeft)<Math.abs(P[k]-el.scrollLeft))k=i});return k};
+ const to=i=>{const L=IT();i=Math.max(0,Math.min(L.length-1,i));const x=Math.min(MAX(),POS(L)[i]||0);try{el.scrollTo({left:x,behavior:'smooth'})}catch(e){el.scrollLeft=x}};let last='';
+ function draw(){const L=IT(),p=L.length,c=C(),P=POS(L),V=P.map((x,i)=>x>=el.scrollLeft-4&&x+L[i].offsetWidth<=el.scrollLeft+el.clientWidth+4),end=el.scrollLeft>=MAX()-3,k=p+':'+c+':'+V.join('');if(p<2||MAX()<4){n.hidden=true;last='';return}n.hidden=false;if(k===last)return;last=k;
+  n.innerHTML='<button type="button" class="sv-ar" aria-label="Previous"'+(c?'':' disabled')+'>‹</button><div class="sv-dots">'+Array.from({length:p},(_,i)=>'<i class="'+(i===c?'on':V[i]?'vis':'')+'" aria-label="Slide '+(i+1)+'"></i>').join('')+'</div><button type="button" class="sv-ar" aria-label="Next"'+(c<p-1&&!end?'':' disabled')+'>›</button>';
+  const b=n.querySelectorAll('.sv-ar');b[0].onclick=()=>to(C()-1);b[1].onclick=()=>{const c=C(),L=IT();if(el.scrollLeft>=MAX()-3)return;let j=c+1;while(j<L.length-1&&POS(L)[j]<=el.scrollLeft+2)j++;to(j)};n.querySelectorAll('.sv-dots i').forEach((d,i)=>d.onclick=()=>to(i))}
  let r=0;const q=()=>{if(!r)r=requestAnimationFrame(()=>{r=0;draw()})};el.addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
  try{new MutationObserver(()=>{last='';q()}).observe(el,{childList:true,subtree:true})}catch(e){}if(window.ResizeObserver)try{new ResizeObserver(q).observe(el)}catch(e){}
  el.addEventListener('load',q,true);setTimeout(q,300);setTimeout(q,1500)}
