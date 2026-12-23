@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223065604">
+<meta name="build" content="20261223065638">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -165,6 +165,7 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
 .cal{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#0f0c09;max-width:360px}.cal .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.cal .ch b{font-size:14px;color:var(--gold2)}.cal .ch button{width:32px;height:32px;border-radius:50%;border:1px solid #3a3024;background:transparent;color:var(--ink);font-size:18px;cursor:pointer}.cal .ch button:disabled{opacity:.25;cursor:default}
 .cal .cw,.cal .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal .cw span{color:var(--mut);font-size:11px;padding:2px 0}.cal .cg button{aspect-ratio:1;border:0;border-radius:10px;background:transparent;color:var(--ink);font-size:13px;cursor:pointer}.cal .cg button:hover:not(:disabled){background:#2a2218}.cal .cg button.td{box-shadow:inset 0 0 0 1px var(--gold)}.cal .cg button.on{background:var(--gold);color:#140d03;font-weight:700}.cal .cg button:disabled{opacity:.25;cursor:default}
 @media(max-width:640px){.cal{max-width:none}#fDateDay{font-size:11px}}
+#dealList,#pkList{align-items:stretch}#dealList>.card.deal,#pkList>.card{height:auto!important;align-self:stretch;display:flex;flex-direction:column}#dealList>.card.deal ul{flex:1}#dealList>.card.deal .btn,#pkList>.card .btn{margin-top:auto}
 </style>
 </head>
 <body><div id="splash"><img src="img/logo.png" alt=""><span>AURA STUDIO</span></div>
@@ -234,10 +235,10 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura.</p><p class="credit">Website crafted with care by <a href="https://www.instagram.com/aylinlight_/" target="_blank" rel="noopener">@aylinlight_</a></p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="config.js?v=20261223065604"></script>
+<script src="config.js?v=20261223065638"></script>
 <script src="qr.js?v=BLD"></script>
-<script src="rules.js?v=20261223065604"></script>
-<script src="data.js?v=20261223065604"></script>
+<script src="rules.js?v=20261223065638"></script>
+<script src="data.js?v=20261223065638"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
