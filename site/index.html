@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="boot">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223064812">
+<meta name="build" content="20261223065343">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -160,9 +160,10 @@ section.flash{animation:flash 1.8s ease}@keyframes flash{0%{box-shadow:inset 0 0
 #teamList{overflow:hidden;display:block!important}.tm-page{flex:0 0 100%;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:2px}@media(max-width:640px){.tm-page{grid-template-columns:1fr 1fr;gap:10px}}
 #teamMore{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}#teamMore:empty{display:none}
 .sv-track{align-items:flex-start}.tm-page,.sv-page{align-content:start;align-items:stretch}#teamList,#svcList{transition:height .5s ease}
+html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #splash{display:flex;position:fixed;inset:0;z-index:999;background:#0b0a09;align-items:center;justify-content:center;flex-direction:column;gap:14px}#splash img{width:72px;height:72px;border-radius:50%;animation:pulse 1.2s ease-in-out infinite}#splash span{color:var(--gold2,#ffd28a);font:600 12px/1 sans-serif;letter-spacing:3px}@keyframes pulse{50%{transform:scale(.9);opacity:.6}}
 </style>
 </head>
-<body>
+<body><div id="splash"><img src="img/logo.png" alt=""><span>AURA STUDIO</span></div>
 <header><div class="bar">
  <a class="brand" href="#top"><img src="img/logo.png" alt="Aura Studio logo"><span><b>Aura Studio</b><small>Ladies &amp; Gents Salon</small></span></a>
  <nav class="main" aria-label="Main"><a href="#services">Services &amp; prices</a><a href="#deals">Deals</a><a href="#wedding">Bridal &amp; Groom</a><a href="#signature">Signature</a><a href="#lookbook">Lookbook</a><a href="#team">Team</a><a href="#visit">Visit</a><a class="btn" href="#book">Book now</a></nav>
@@ -229,10 +230,10 @@ section.flash{animation:flash 1.8s ease}@keyframes flash{0%{box-shadow:inset 0 0
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura.</p><p class="credit">Website crafted with care by <a href="https://www.instagram.com/aylinlight_/" target="_blank" rel="noopener">@aylinlight_</a></p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="config.js?v=20261223064812"></script>
+<script src="config.js?v=20261223065343"></script>
 <script src="qr.js?v=BLD"></script>
-<script src="rules.js?v=20261223064812"></script>
-<script src="data.js?v=20261223064812"></script>
+<script src="rules.js?v=20261223065343"></script>
+<script src="data.js?v=20261223065343"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -242,9 +243,20 @@ const priceTxt=x=>{const p=+x.price||0,h=+x.homePrice||0;if(!p&&!h)return 'price
 function drawer(o){$('#drawer').style.display=o?'block':'none'}
 let A=window.AURA_DEFAULT;
 // published data (data.json from the reception dashboard) overrides the defaults; the same device's draft (localStorage) too
-async function pullPublic(){if(!window.AURA_API)return false;try{const r=await fetch(AURA_API+'?op=public&t='+Date.now());const j=await r.json();if(j&&j.ok&&j.site){A=Object.assign({},AURA_DEFAULT,j.site);A.salon=Object.assign({},AURA_DEFAULT.salon,j.site.salon);A.settings=Object.assign({},AURA_DEFAULT.settings,j.site.settings);A.busy=j.busy||[];return true}}catch(e){}return false}
-async function load(){let live=await pullPublic();if(!live){try{const r=await fetch('data.json?'+Date.now());if(r.ok)A=await r.json()}catch(e){}}
- if(window.AURA_API&&!window._bt)window._bt=setInterval(async()=>{try{const r=await fetch(AURA_API+'?op=public&t='+Date.now());const j=await r.json();if(j&&j.ok){A.busy=j.busy||[];if(j.site&&j.site.staff)A.staff=j.site.staff;if(typeof drawRows==='function'&&document.activeElement.tagName!=='SELECT')drawRows()}}catch(e){}},60000);try{const d=JSON.parse(localStorage.getItem('aura_site_draft'));if(d&&d.salon&&location.hash==='#preview')A=d}catch(e){}try{const R=JSON.parse(localStorage.getItem('aura_reception_v1'));if(R&&R.site&&R.site.staff){A.staff=R.site.staff;A.settings=Object.assign({},A.settings,R.site.settings)}}catch(e){}render()}
+function applyPub(j){A=Object.assign({},AURA_DEFAULT,j.site);A.salon=Object.assign({},AURA_DEFAULT.salon,j.site.salon);A.settings=Object.assign({},AURA_DEFAULT.settings,j.site.settings);A.busy=j.busy||[]}
+function localOverlay(){try{const d=JSON.parse(localStorage.getItem('aura_site_draft'));if(d&&d.salon&&location.hash==='#preview')A=d}catch(e){}try{const R=JSON.parse(localStorage.getItem('aura_reception_v1'));if(R&&R.site&&R.site.staff){A.staff=R.site.staff;A.settings=Object.assign({},A.settings,R.site.settings)}}catch(e){}}
+function reveal(){document.documentElement.classList.remove('boot')}
+async function fetchPub(){if(!window.AURA_API)return null;try{const r=await fetch(AURA_API+'?op=public&t='+Date.now());const j=await r.json();if(j&&j.ok&&j.site)return j}catch(e){}return null}
+async function load(){let cache=null;try{cache=JSON.parse(localStorage.getItem('aura_pub'))}catch(e){}
+ const shown=!!(cache&&cache.site&&window.AURA_API);
+ if(shown){applyPub(cache);localOverlay();render();reveal()}
+ else setTimeout(()=>{if(document.documentElement.classList.contains('boot')){localOverlay();render();reveal()}},4000);
+ const live=await fetchPub();
+ if(live){const sig=JSON.stringify(live.site)+JSON.stringify(live.busy);const same=shown&&JSON.stringify(cache.site)+JSON.stringify(cache.busy)===sig;
+  try{localStorage.setItem('aura_pub',JSON.stringify(live))}catch(e){}
+  if(!same){applyPub(live);localOverlay();render();reveal()}}
+ else if(!shown){try{const r=await fetch('data.json?'+Date.now());if(r.ok)A=await r.json()}catch(e){}localOverlay();render();reveal()}
+ if(window.AURA_API&&!window._bt)window._bt=setInterval(async()=>{const j=await fetchPub();if(j){try{localStorage.setItem('aura_pub',JSON.stringify(j))}catch(e){}A.busy=j.busy||[];if(j.site&&j.site.staff)A.staff=j.site.staff;localOverlay();if(typeof drawRows==='function'&&document.activeElement.tagName!=='SELECT')drawRows()}},60000)}
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const TODAY=iso(new Date());
 const onLeave=(s,d)=>(s.leaves||[]).find(l=>l.status!=='Pending'&&d>=l.from&&d<=l.to);
