@@ -7,7 +7,7 @@
   function hhmm(m) { var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm; }
   function hours(site) { var s = (site && site.settings) || {}; return { open: s.open || '11:00', close: s.close || '23:00' }; }
   function travel(site) { return +((site && site.settings && site.settings.travel) || 45); }
-  function dow(d) { return new Date(d + 'T00:00').getDay(); }
+  function dow(d) { return new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)).getDay(); }
   function away(s, d) {
     if (!s) return '';
     if ((s.leaves || []).some(function (l) { return l.status !== 'Pending' && d >= l.from && d <= l.to; })) return 'on leave';

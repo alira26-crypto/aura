@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223070027">
+<meta name="build" content="20261223070157">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -172,6 +172,10 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
 #phones a{display:inline-block;padding:8px 2px}
 @media(max-width:768px){.svccats button{min-height:40px;padding:9px 15px}.svc .bk{min-height:38px}.sv-ar{width:46px;height:46px}}
 @media(max-width:360px){.qrs{gap:6px}.qrc{padding:10px 4px}.qrc .qi,.qrc .qi svg{width:62px;height:62px}.qrc .qi{padding:4px}.qrc .go{font-size:11px}.qrc b{font-size:12px}}
+
+@supports not (aspect-ratio:1/1){.svc,.sci{height:0;padding-top:125%}.sv-page .svc{padding-top:100%}.hs{height:calc(min(380px,32vw)*1.25)}.split img{height:360px}.cal .cg button{height:38px}@media(max-width:920px){.hs{height:62vw}}}
+@media(max-width:768px){input,select,textarea{font-size:16px!important}}
+.hs{-webkit-user-select:none}video{-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body><a class="skip" href="#book">Skip to booking</a><noscript><style>html.boot body>*{visibility:visible!important}#splash{display:none!important}</style></noscript><div id="splash"><img src="img/logo.png" alt=""><span>AURA STUDIO</span></div>
@@ -241,13 +245,14 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura.</p><p class="credit">Website crafted with care by <a href="https://www.instagram.com/aylinlight_/" target="_blank" rel="noopener">@aylinlight_</a></p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="config.js?v=20261223070027"></script>
+<script src="config.js?v=20261223070157"></script>
 <script src="qr.js?v=BLD"></script>
-<script src="rules.js?v=20261223070027"></script>
-<script src="data.js?v=20261223070027"></script>
+<script src="rules.js?v=20261223070157"></script>
+<script src="data.js?v=20261223070157"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pD=v=>{const s=String(v||'');return new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))};
 const rs=n=>'Rs '+Number(n).toLocaleString('en-PK');
 const svcPrice=(x,home)=>{if(!x)return 0;return home?(+x.homePrice||+x.price||0):(+x.price||0)};
 const priceTxt=x=>{const p=+x.price||0,h=+x.homePrice||0;if(!p&&!h)return 'price on call';return (p?rs(p):'')+(h&&h!==p?(p?' · ':'')+'Home '+rs(h):'')};
@@ -271,7 +276,7 @@ async function load(){let cache=null;try{cache=JSON.parse(localStorage.getItem('
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const TODAY=iso(new Date());
 const onLeave=(s,d)=>(s.leaves||[]).find(l=>l.status!=='Pending'&&d>=l.from&&d<=l.to);
-const dayOff=(s,d)=>(s.off||[]).includes(new Date(d+'T00:00').getDay());
+const dayOff=(s,d)=>(s.off||[]).includes(pD(d).getDay());
 const wa=(t)=>'https://wa.me/'+A.salon.whatsapp+(t?'?text='+encodeURIComponent(t):'');
 
 function ticker(){const s=A.salon,ig=(s.instagram||'').replace(/\/$/,'').split('/').pop(),tel=p=>p.replace(/[^0-9+]/g,'');
@@ -296,7 +301,7 @@ function reels(){const L=(A.reels||[]).map(u=>{const m=String(u).match(/instagra
  const put=()=>{$('#rlList').innerHTML=L.map(id=>`<div class="rli"><iframe src="https://www.instagram.com/reel/${id}/embed/" loading="lazy" scrolling="no" allowtransparency="true" title="Instagram reel"></iframe></div>`).join('')};
  if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){put();io.disconnect()}},{rootMargin:'400px'});io.observe($('#reels'))}else put()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);if(!t)return;const sec=t.closest('section')||t;setTimeout(()=>{sec.classList.remove('flash');void sec.offsetWidth;sec.classList.add('flash');setTimeout(()=>sec.classList.remove('flash'),1900)},450)});
-let TM={pg:0,n:1};const teamCard=x=>{const l=onLeave(x,TODAY),o=dayOff(x,TODAY);return `<div class="card" style="text-align:center"><div class="av" style="margin:0 auto;${x.photo?`background-image:url(${x.photo})`:''}">${x.photo?'':esc(x.name[0])}</div><h3 style="margin-top:12px;font-size:20px">${esc(x.name)}</h3><div style="color:var(--mut);font-size:14px">${esc(x.role)} · ${esc(x.sec)}</div><span class="st ${l||o?'out':'in'}">${l?'Away until '+new Date(l.to+'T00:00').toDateString().slice(4,10):o?'Day off today':'In today'}</span></div>`};
+let TM={pg:0,n:1};const teamCard=x=>{const l=onLeave(x,TODAY),o=dayOff(x,TODAY);return `<div class="card" style="text-align:center"><div class="av" style="margin:0 auto;${x.photo?`background-image:url(${x.photo})`:''}">${x.photo?'':esc(x.name[0])}</div><h3 style="margin-top:12px;font-size:20px">${esc(x.name)}</h3><div style="color:var(--mut);font-size:14px">${esc(x.role)} · ${esc(x.sec)}</div><span class="st ${l||o?'out':'in'}">${l?'Away until '+pD(l.to).toDateString().slice(4,10):o?'Day off today':'In today'}</span></div>`};
 function teamRender(){const L=A.staff.filter(x=>x.show),pages=[];for(let p=0;p<L.length;p+=4)pages.push(L.slice(p,p+4));TM.n=pages.length||1;TM.pg=Math.min(TM.pg,TM.n-1);
  $('#teamList').innerHTML=`<div class="sv-track" style="transform:translateX(-${TM.pg*100}%)">${pages.map(p=>`<div class="tm-page">${p.map(teamCard).join('')}</div>`).join('')}</div>`;
  $('#teamMore').innerHTML=pages.length>1?`<button type="button" class="sv-ar" aria-label="Previous" onclick="tmGo(-1)">‹</button><div class="sv-dots">${pages.map((_,i)=>`<i class="${i===TM.pg?'on':''}" onclick="TM.pg=${i};tmMove()"></i>`).join('')}</div><button type="button" class="sv-ar" aria-label="Next" onclick="tmGo(1)">›</button>`:'';tmMove();
@@ -340,8 +345,8 @@ let ROWS=[{svc:'',sty:'',time:''}],ACT_ROW=0;
 const SEC=()=>$('input[name=sec]:checked').value,HOME=()=>$('input[name=type]:checked').value==='Home service';
 function stList(){const sec=SEC(),home=HOME();return A.staff.filter(x=>x.show&&(x.sec===sec||x.sec==='Both')&&(!home||x.home))}
 function stAway(s,d){return onLeave(s,d)?'on leave':dayOff(s,d)?'day off':''}
-function fmtD(d){return new Date(d+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
-function nextFree(s,d){let t=new Date(d+'T00:00');for(let i=1;i<=60;i++){t.setDate(t.getDate()+1);const v=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');if(!stAway(s,v))return v}return ''}
+function fmtD(d){return pD(d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
+function nextFree(s,d){let t=pD(d);for(let i=1;i<=60;i++){t.setDate(t.getDate()+1);const v=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');if(!stAway(s,v))return v}return ''}
 function busyNow(){let L=[];try{const R=JSON.parse(localStorage.getItem('aura_reception_v1'));if(R&&R.bookings)L=AuraRules.fromBookings(R.bookings)}catch(e){}const ids=new Set(L.map(x=>x.id));(A.busy||[]).forEach(x=>{if(!x.id||!ids.has(x.id))L.push(x)});return L}
 function svcOpts(){const sec=SEC(),home=HOME();return '<option value="">Choose a service…</option><optgroup label="Deals">'+A.deals.filter(d=>d.sec===sec&&d.active).map(d=>`<option value="d:${d.id}">${esc(d.name)} · ${rs(d.price)}</option>`).join('')+'</optgroup><optgroup label="Services">'+A.services.filter(x=>x.sec===sec&&(!home||x.home)).map(x=>`<option value="s:${x.id}">${esc(x.name)}</option>`).join('')+'</optgroup><optgroup label="Packages">'+A.packages.map(p=>`<option value="p:${p.id}">${esc(p.name)}</option>`).join('')+'</optgroup>'}
 function itemOf(v){if(!v)return null;const[k,id]=v.split(':');const L=k==='d'?A.deals:k==='p'?A.packages:A.services;return L.find(y=>y.id===id)||null}
@@ -384,15 +389,15 @@ function slotTimes(i,sid){const d=$('#fDate').value,r=ROWS[i],dur=DUR(r.svc),H=A
 function drawSlots(){const b=$('#slots');if(b)b.innerHTML=''}
 const MAXD=(()=>{const d=new Date();d.setDate(d.getDate()+90);return iso(d)})();let CALM=null;
 const dmy=v=>v?v.slice(8,10)+'/'+v.slice(5,7)+'/'+v.slice(0,4):'';
-function setDate(v,fromTxt){$('#fDate').value=v;if(!fromTxt)$('#fDateTxt').value=dmy(v);$('#fDateMsg').textContent='';$('#fDateDay').textContent=v?new Date(v+'T00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'';CALM=v.slice(0,7);drawCal();opts()}
+function setDate(v,fromTxt){$('#fDate').value=v;if(!fromTxt)$('#fDateTxt').value=dmy(v);$('#fDateMsg').textContent='';$('#fDateDay').textContent=v?pD(v).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'';CALM=v.slice(0,7);drawCal();opts()}
 function drawCal(){const sel=$('#fDate').value,[y,m]=(CALM||TODAY.slice(0,7)).split('-').map(Number),first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),pad=(first.getDay()+6)%7;
  const cells=[];for(let i=0;i<pad;i++)cells.push('<i></i>');for(let d=1;d<=days;d++){const v=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'),dis=v<TODAY||v>MAXD;cells.push(`<button type="button" class="${v===sel?'on':''}${v===TODAY?' td':''}" ${dis?'disabled':''} onclick="setDate('${v}')">${d}</button>`)}
  const prevOk=(y+'-'+String(m).padStart(2,'0'))>TODAY.slice(0,7),nextOk=(y+'-'+String(m).padStart(2,'0'))<MAXD.slice(0,7);
  $('#cal').innerHTML=`<div class="ch"><button type="button" ${prevOk?'':'disabled'} onclick="calNav(-1)" aria-label="Previous month">‹</button><b>${first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</b><button type="button" ${nextOk?'':'disabled'} onclick="calNav(1)" aria-label="Next month">›</button></div><div class="cw">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cg">${cells.join('')}</div>`}
 function calNav(d){const[y,m]=(CALM||TODAY.slice(0,7)).split('-').map(Number);const t=new Date(y,m-1+d,1);CALM=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0');drawCal()}
 function dateTyped(final){const el=$('#fDateTxt');$('#fDateDay').textContent='';let v=el.value.replace(/[^0-9]/g,'').slice(0,8);if(!final){let o=v.slice(0,2);if(v.length>2)o+='/'+v.slice(2,4);if(v.length>4)o+='/'+v.slice(4);el.value=o}
- if(v.length===8){const d=v.slice(0,2),m=v.slice(2,4),y=v.slice(4),iv=y+'-'+m+'-'+d,t=new Date(iv+'T00:00');if(isNaN(t)||t.getDate()!==+d||t.getMonth()+1!==+m){$('#fDateMsg').textContent='Please enter a real date (DD/MM/YYYY).';return}if(iv<TODAY){$('#fDateMsg').textContent='That date has passed. Please choose today or later.';return}if(iv>MAXD){$('#fDateMsg').textContent='Bookings are open up to 90 days ahead.';return}setDate(iv,true)}else if(final&&v.length)$('#fDateMsg').textContent='Use DD/MM/YYYY, e.g. '+dmy(TODAY)+'.'}
-function formInit(){if(!$('#fDate').value)$('#fDate').value=TODAY;$('#fDateTxt').oninput=()=>dateTyped(false);$('#fDateTxt').onblur=()=>{dateTyped(true);if($('#fDateMsg').textContent){const v=$('#fDate').value;$('#fDateTxt').value=dmy(v);$('#fDateDay').textContent=new Date(v+'T00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});setTimeout(()=>{$('#fDateMsg').textContent=''},3500)}};if(!$('#fDateTxt').value)setDate($('#fDate').value);$$('input[name=sec],input[name=type]').forEach(r=>r.onchange=opts);$('#addRow').onclick=addRow;opts()}
+ if(v.length===8){const d=v.slice(0,2),m=v.slice(2,4),y=v.slice(4),iv=y+'-'+m+'-'+d,t=pD(iv);if(isNaN(t)||t.getDate()!==+d||t.getMonth()+1!==+m){$('#fDateMsg').textContent='Please enter a real date (DD/MM/YYYY).';return}if(iv<TODAY){$('#fDateMsg').textContent='That date has passed. Please choose today or later.';return}if(iv>MAXD){$('#fDateMsg').textContent='Bookings are open up to 90 days ahead.';return}setDate(iv,true)}else if(final&&v.length)$('#fDateMsg').textContent='Use DD/MM/YYYY, e.g. '+dmy(TODAY)+'.'}
+function formInit(){if(!$('#fDate').value)$('#fDate').value=TODAY;$('#fDateTxt').oninput=()=>dateTyped(false);$('#fDateTxt').onblur=()=>{dateTyped(true);if($('#fDateMsg').textContent){const v=$('#fDate').value;$('#fDateTxt').value=dmy(v);$('#fDateDay').textContent=pD(v).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});setTimeout(()=>{$('#fDateMsg').textContent=''},3500)}};if(!$('#fDateTxt').value)setDate($('#fDate').value);$$('input[name=sec],input[name=type]').forEach(r=>r.onchange=opts);$('#addRow').onclick=addRow;opts()}
 function pre(id){const d=A.deals.find(x=>x.id===id);$(`input[name=sec][value=${d.sec}]`).checked=true;ROWS=[{svc:'d:'+id,sty:'',time:''}];ACT_ROW=0;opts()}
 function sendBooking(e){e.preventDefault();const mi=ROWS.findIndex(r=>!r.svc||!r.time);if(mi>=0){checkAll();const el=$('#rows .brow[data-i="'+mi+'"]');if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),600)}if(!$('#rn'+mi+' .alert'))$('#rn'+mi).innerHTML='<div class="alert" role="alert"><b>⚠ Please choose a '+(ROWS[mi].svc?'free time':'service')+' for service '+(mi+1)+'.</b></div>';return false}
  if(!checkAll()){const b=$('#rows .alert');if(b)b.scrollIntoView({block:'center',behavior:'smooth'});return false}
