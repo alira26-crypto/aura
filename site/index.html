@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223043500">
+<meta name="build" content="20261223050148">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -112,6 +112,14 @@ footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:
 .sug{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sug button,.slots button{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:4px 11px;font-size:12px;cursor:pointer}.sug button:hover,.slots button:hover{background:var(--gold);color:#120c03}
 .slots{margin-top:14px;border:1px dashed #4a3d29;border-radius:14px;padding:12px;font-size:13px}.slots>b{color:var(--gold2)}.slots .sl1{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);margin-top:8px}.slots .nm{width:95px;flex:none;font-weight:600}.slots .ch{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.slots .rg{color:var(--mut);font-size:11px;margin-right:2px}
 .mut{color:var(--mut);font-size:12px}
+.tp{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:14px;background:#0f0c09}.tp-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}.tp-h b{color:var(--gold2);font-size:14px}.tp-h span{color:var(--mut);font-size:12px}
+.tp-pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px -2px 4px;padding:2px}.tp-pills::-webkit-scrollbar,.tp-row::-webkit-scrollbar{display:none}
+.tp .pill{flex:none;border:1px solid #3a3024;background:#17130e;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;white-space:nowrap}.tp .pill.on{background:var(--gold);border-color:var(--gold);color:#120c03;font-weight:700}.tp .pill:disabled{opacity:.4;cursor:not-allowed}
+.tp-g{display:flex;align-items:center;gap:10px;margin-top:10px}.tp-l{width:70px;flex:none;color:var(--mut);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.tp-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;mask-image:linear-gradient(90deg,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.tp .tm{flex:none;border:1px solid #4a3d29;background:transparent;color:var(--gold2);border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer}.tp .tm:hover{border-color:var(--gold)}.tp .tm.on{background:var(--gold);color:#120c03;border-color:var(--gold);font-weight:700}
+.tp-none{margin-top:12px;color:var(--mut);font-size:13px}@media(max-width:520px){.tp-g{flex-direction:column;align-items:stretch;gap:4px}.tp-l{width:auto}}
+.split>*,#bookForm,.tp,.tp-g,.tp-row,.tp-pills{min-width:0}.tp-g .tp-row{flex:1}
 </style>
 </head>
 <body>
@@ -178,8 +186,8 @@ footer{padding:50px 22px;color:var(--mut);font-size:14px}footer .cols{max-width:
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura. · Stock photos: Pexels (free license)</p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="rules.js?v=20261223043500"></script>
-<script src="data.js?v=20261223043500"></script>
+<script src="rules.js?v=20261223050148"></script>
+<script src="data.js?v=20261223050148"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -252,13 +260,18 @@ function rowCheck(i){const r=ROWS[i],d=$('#fDate').value;if(!r.svc||!r.time||!d)
  if(!clientFree(i,r.time,dur)){const o=ROWS.find((x,j)=>j!==i&&x.time&&x.svc&&AuraRules.tm(r.time)<AuraRules.tm(x.time)+DUR(x.svc)&&AuraRules.tm(r.time)+dur>AuraRules.tm(x.time));return {ok:false,msg:`You already have ${svcName(o.svc)} at ${AuraRules.t12(o.time)} – ${AuraRules.t12(endT(o.time,o.svc))}. One client can't be in two chairs at once: pick a time before or after it.`}}
  return AuraRules.check(A,busyNow().concat(groupBusy(i)),{sec:SEC(),home:HOME(),sid:r.sty,d,time:r.time,dur})}
 function checkAll(){let all=true;ROWS.forEach((r,i)=>{const c=rowCheck(i),box=$('#rn'+i);if(!box)return;if(c.ok){box.innerHTML=r.svc&&r.time?`<div class="okn">✓ ${AuraRules.t12(r.time)} – ${AuraRules.t12(endT(r.time,r.svc))}${r.sty?' with '+esc(A.staff.find(x=>x.id===r.sty).name):''}</div>`:'';return}all=false;
-  box.innerHTML=`<div class="alert" role="alert"><b>⚠ ${esc(c.msg)}</b>${(c.times||[]).length?`<div class="sug">Free times: ${c.times.map(t=>`<button type="button" onclick="setRow(${i},null,'${t}')">${AuraRules.t12(t)}</button>`).join('')}</div>`:''}${(c.staff||[]).length?`<div class="sug">Free at ${AuraRules.t12(r.time)}: ${c.staff.map(x=>`<button type="button" onclick="setRow(${i},'${x.id}',null)">${esc(x.name)}</button>`).join('')}</div>`:''}${c.nf?`<div class="sug">Next day ${esc(c.nfs.name)} is in: <button type="button" onclick="$('#fDate').value='${c.nf}';opts()">${fmtD(c.nf)}</button></div>`:''}<div class="mut" style="margin-top:6px">Or pick from the free slots below.</div></div>`});
+  box.innerHTML=`<div class="alert" role="alert"><b>⚠ ${esc(c.msg)}</b>${(c.staff||[]).length?`<div class="sug">Free at ${AuraRules.t12(r.time)}: ${c.staff.map(x=>`<button type="button" onclick="setRow(${i},'${x.id}',null)">${esc(x.name)}</button>`).join('')}</div>`:''}${c.nf?`<div class="sug">Next day ${esc(c.nfs.name)} is in: <button type="button" onclick="$('#fDate').value='${c.nf}';opts()">${fmtD(c.nf)}</button></div>`:''}<div class="mut" style="margin-top:6px">Pick a free time below.</div></div>`});
  drawSlots();return all}
 function setRow(i,sty,t){if(sty!==null)ROWS[i].sty=sty;if(t!==null)ROWS[i].time=t;ACT_ROW=i;drawRows()}
-function drawSlots(){const d=$('#fDate').value,r=ROWS[ACT_ROW],box=$('#slots');if(!box)return;if(!d||!r||!r.svc){box.innerHTML=`<div class="slots"><b>Free slots</b><div class="mut">Choose a service to see when each stylist is free on ${d?fmtD(d):'your date'}.</div></div>`;return}
- const dur=DUR(r.svc),F=AuraRules.freeSlots(A,busyNow().concat(groupBusy(ACT_ROW)),{sec:SEC(),home:HOME(),d,dur},t=>clientFree(ACT_ROW,t,dur));const T=AuraRules.t12,H=AuraRules.hhmm;
- const off=stList().filter(x=>stAway(x,d));
- box.innerHTML=`<div class="slots"><b>Free slots · ${esc(svcName(r.svc))} (${dur} min) · ${fmtD(d)}</b><div class="mut">Tap a time to use it for service ${ACT_ROW+1}.</div>${F.map(f=>`<div class="sl1"><div class="nm">${esc(f.staff.name)}</div><div class="ch">${f.ranges.length?f.ranges.map(g=>{const pts=[];for(let m=g[0];m<=g[1]&&pts.length<6;m+=g[1]-g[0]>=150?60:30)pts.push(m);if(pts[pts.length-1]!==g[1]&&pts.length<6)pts.push(g[1]);return `<span class="rg">${T(H(g[0]))} – ${T(H(g[1]))}</span>`+pts.map(m=>`<button type="button" onclick="setRow(${ACT_ROW},'${f.staff.id}','${H(m)}')">${T(H(m))}</button>`).join('')}).join(''):'<span class="mut">Fully booked</span>'}</div></div>`).join('')}${off.map(x=>`<div class="sl1"><div class="nm">${esc(x.name)}</div><div class="ch"><span class="mut">${stAway(x,d)==='on leave'?'On leave':'Day off'}</span></div></div>`).join('')}</div>`}
+function slotTimes(i,sid){const d=$('#fDate').value,r=ROWS[i],dur=DUR(r.svc),H=AuraRules.hours(A),busy=busyNow().concat(groupBusy(i)),out=[];
+ for(let m=AuraRules.tm(H.open);m+dur<=AuraRules.tm(H.close);m+=15){const t=AuraRules.hhmm(m);if(clientFree(i,t,dur)&&AuraRules.check(A,busy,{sec:SEC(),home:HOME(),sid,d,time:t,dur}).ok)out.push(t)}return out}
+function drawSlots(){const d=$('#fDate').value,i=ACT_ROW,r=ROWS[i],box=$('#slots');if(!box)return;
+ if(!d||!r||!r.svc){box.innerHTML=`<div class="tp"><div class="tp-h"><b>Pick a time</b><span>Choose a service first</span></div></div>`;return}
+ const T=AuraRules.t12,dur=DUR(r.svc),st=stList(),times=slotTimes(i,r.sty);
+ const pills=[{id:'',name:'Any stylist'}].concat(st).map(x=>{const a=x.id&&stAway(x,d);return `<button type="button" class="pill${(r.sty||'')===x.id?' on':''}"${a?' disabled title="'+a+'"':''} onclick="setRow(${i},'${x.id}',null)">${esc(x.name)}${a?' · '+(a==='on leave'?'leave':'off'):''}</button>`}).join('');
+ const grp=[['Morning',0,720],['Afternoon',720,1020],['Evening',1020,1440]].map(([n,lo,hi])=>{const L=times.filter(t=>{const m=AuraRules.tm(t);return m>=lo&&m<hi});return L.length?`<div class="tp-g"><span class="tp-l">${n}</span><div class="tp-row">${L.map(t=>`<button type="button" class="tm${r.time===t?' on':''}" onclick="setRow(${i},null,'${t}')">${T(t).replace(' ','\u00a0')}</button>`).join('')}</div></div>`:''}).join('');
+ box.innerHTML=`<div class="tp"><div class="tp-h"><b>Pick a time · Service ${i+1}</b><span>${esc(svcName(r.svc))} · ${dur} min · ${fmtD(d)}</span></div><div class="tp-pills">${pills}</div>${grp||`<div class="tp-none">No free time for ${r.sty?esc(A.staff.find(x=>x.id===r.sty).name):'any stylist'} on this day. Try another stylist or date.</div>`}</div>`;
+ const on=box.querySelector('.tm.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
 function formInit(){$('#fDate').min=TODAY;if(!$('#fDate').value)$('#fDate').value=TODAY;$$('input[name=sec],input[name=type]').forEach(r=>r.onchange=opts);$('#fDate').onchange=opts;$('#addRow').onclick=addRow;opts()}
 function pre(id){const d=A.deals.find(x=>x.id===id);$(`input[name=sec][value=${d.sec}]`).checked=true;ROWS=[{svc:'d:'+id,sty:'',time:''}];ACT_ROW=0;opts()}
 function sendBooking(e){e.preventDefault();if(ROWS.some(r=>!r.svc||!r.time)){alert('Please choose a service and a start time for each line.');return false}
