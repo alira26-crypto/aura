@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223065638">
+<meta name="build" content="20261223065841">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="img/logo.png">
 <link rel="preload" as="image" href="img/px/39559315.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BeautySalon", "name": "Aura Studio", "description": "Ladies & gents salon in New Garden Town, Lahore: haircuts, fades, beard, facials, waxing, makeup, groom and bridal packages, and home service.", "url": "https://alira26-crypto.github.io/aura/site/", "image": "https://alira26-crypto.github.io/aura/site/img/px/19664872.jpg", "logo": "https://alira26-crypto.github.io/aura/site/img/logo.png", "telephone": "+92-334-9407650", "priceRange": "PKR 1,500 - 22,000", "address": {"@type": "PostalAddress", "streetAddress": "108 Abubakar Block, Raja Market, New Garden Town", "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK"}, "areaServed": "Lahore", "sameAs": ["https://www.instagram.com/officialaurastudio8055/"], "contactPoint": [{"@type": "ContactPoint", "telephone": "+92-334-9407650", "contactType": "reservations", "availableLanguage": ["en", "ur"]}, {"@type": "ContactPoint", "telephone": "+92-300-4692279", "contactType": "customer service"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BeautySalon", "name": "Aura Studio", "description": "Ladies & gents salon in New Garden Town, Lahore: haircuts, fades, beard, facials, waxing, makeup, groom and bridal packages, and home service.", "url": "https://alira26-crypto.github.io/aura/site/", "image": "https://alira26-crypto.github.io/aura/site/img/px/19664872.jpg", "logo": "https://alira26-crypto.github.io/aura/site/img/logo.png", "telephone": "+92-334-9407650", "priceRange": "PKR 1,500 - 22,000", "address": {"@type": "PostalAddress", "streetAddress": "108 Abubakar Block, Raja Market, New Garden Town", "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK"}, "areaServed": "Lahore", "sameAs": ["https://www.instagram.com/officialaurastudio8055/", "https://www.facebook.com/1089194174269863"], "hasMap": "https://maps.google.com/?q=108+Abubakar+Block+New+Garden+Town+Lahore", "currenciesAccepted": "PKR", "paymentAccepted": "Cash", "contactPoint": [{"@type": "ContactPoint", "telephone": "+92-334-9407650", "contactType": "reservations", "availableLanguage": ["en", "ur"]}, {"@type": "ContactPoint", "telephone": "+92-300-4692279", "contactType": "customer service"}]}</script>
 
 <style>
 :root{--bg:#0b0a09;--ink:#f6f1e7;--mut:#b9ae9a;--gold:#f5a623;--gold2:#ffd28a;--card:#15120e;--line:#2d261c;--cream:#ffecc8}
@@ -166,9 +166,15 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
 .cal .cw,.cal .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal .cw span{color:var(--mut);font-size:11px;padding:2px 0}.cal .cg button{aspect-ratio:1;border:0;border-radius:10px;background:transparent;color:var(--ink);font-size:13px;cursor:pointer}.cal .cg button:hover:not(:disabled){background:#2a2218}.cal .cg button.td{box-shadow:inset 0 0 0 1px var(--gold)}.cal .cg button.on{background:var(--gold);color:#140d03;font-weight:700}.cal .cg button:disabled{opacity:.25;cursor:default}
 @media(max-width:640px){.cal{max-width:none}#fDateDay{font-size:11px}}
 #dealList,#pkList{align-items:stretch}#dealList>.card.deal,#pkList>.card{height:auto!important;align-self:stretch;display:flex;flex-direction:column}#dealList>.card.deal ul{flex:1}#dealList>.card.deal .btn,#pkList>.card .btn{margin-top:auto}
+
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+.skip{position:absolute;left:-999px;top:8px;z-index:1000;background:var(--gold);color:#140d03;padding:10px 14px;border-radius:8px;font-weight:700}.skip:focus{left:8px}
+#phones a{display:inline-block;padding:8px 2px}
+@media(max-width:768px){.svccats button{min-height:40px;padding:9px 15px}.svc .bk{min-height:38px}.sv-ar{width:46px;height:46px}}
+@media(max-width:360px){.qrs{gap:6px}.qrc{padding:10px 4px}.qrc .qi,.qrc .qi svg{width:62px;height:62px}.qrc .qi{padding:4px}.qrc .go{font-size:11px}.qrc b{font-size:12px}}
 </style>
 </head>
-<body><div id="splash"><img src="img/logo.png" alt=""><span>AURA STUDIO</span></div>
+<body><a class="skip" href="#book">Skip to booking</a><noscript><style>html.boot body>*{visibility:visible!important}#splash{display:none!important}</style></noscript><div id="splash"><img src="img/logo.png" alt=""><span>AURA STUDIO</span></div>
 <header><div class="bar">
  <a class="brand" href="#top"><img src="img/logo.png" alt="Aura Studio logo"><span><b>Aura Studio</b><small>Ladies &amp; Gents Salon</small></span></a>
  <nav class="main" aria-label="Main"><a href="#services">Services &amp; prices</a><a href="#deals">Deals</a><a href="#wedding">Bridal &amp; Groom</a><a href="#signature">Signature</a><a href="#lookbook">Lookbook</a><a href="#team">Team</a><a href="#visit">Visit</a><a class="btn" href="#book">Book now</a></nav>
@@ -235,10 +241,10 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura.</p><p class="credit">Website crafted with care by <a href="https://www.instagram.com/aylinlight_/" target="_blank" rel="noopener">@aylinlight_</a></p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="config.js?v=20261223065638"></script>
+<script src="config.js?v=20261223065841"></script>
 <script src="qr.js?v=BLD"></script>
-<script src="rules.js?v=20261223065638"></script>
-<script src="data.js?v=20261223065638"></script>
+<script src="rules.js?v=20261223065841"></script>
+<script src="data.js?v=20261223065841"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -282,9 +288,10 @@ el._t=setInterval(()=>{cur=(cur+1)%L.length;sl.forEach((s,k)=>s.classList.toggle
 function connect(){const s=A.salon,wa=s.whatsapp?'https://wa.me/'+s.whatsapp:'',ig=s.instagram||'',fb=s.facebook||'';const L=[['Instagram',ig,'@'+(ig.replace(/\/$/,'').split('/').pop()||''),'background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4)','IG'],['WhatsApp',wa,s.phones&&s.phones[0]||'','background:#25d366','WA'],['Facebook',fb,'Aura Studio','background:#1877f2','f']].filter(x=>x[1]);
  $('#qrs').innerHTML=L.map(([n,u,h,bg,ic])=>`<a class="qrc" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Open ${n}"><span class="ico" style="${bg}">${ic}</span><div class="qi">${window.auraQR?auraQR(u,150):''}</div><b>${n}</b><small>${esc(h)}</small><div class="go">Open ${n} →</div></a>`).join('');$('#qrs').style.gridTemplateColumns=`repeat(${L.length},1fr)`}
 function mediaHTML(x){const src=x.src||'';const dm=src.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]+)/)||(x.drive?[0,x.drive]:null);const yt=src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/);
- if(x.type==='video'){if(dm)return `<iframe src="https://drive.google.com/file/d/${dm[1]}/preview" allow="autoplay" loading="lazy" title="${esc(x.title||'video')}"></iframe>`;if(yt)return `<iframe src="https://www.youtube.com/embed/${yt[1]}?mute=1&playsinline=1&rel=0" loading="lazy" allow="autoplay;encrypted-media" title="${esc(x.title||'video')}"></iframe>`;return `<video src="${esc(src)}"${x.poster?` poster="${esc(x.poster)}"`:''} muted loop playsinline autoplay controls preload="metadata"></video>`}
+ if(x.type==='video'){if(dm)return `<iframe src="https://drive.google.com/file/d/${dm[1]}/preview" allow="autoplay" loading="lazy" title="${esc(x.title||'video')}"></iframe>`;if(yt)return `<iframe src="https://www.youtube.com/embed/${yt[1]}?mute=1&playsinline=1&rel=0" loading="lazy" allow="autoplay;encrypted-media" title="${esc(x.title||'video')}"></iframe>`;return `<video src="${esc(src)}"${x.poster?` poster="${esc(x.poster)}"`:''} muted loop playsinline controls preload="none" data-auto="1"></video>`}
  if(dm)return `<img src="https://drive.google.com/thumbnail?id=${dm[1]}&sz=w1200" alt="${esc(x.title||'')}" loading="lazy">`;return `<img src="${esc(src)}" alt="${esc(x.title||'')}" loading="lazy">`}
 function showcase(){const L=(A.showcase||[]).filter(x=>x.src||x.drive);$('#signature').style.display=L.length?'':'none';$('#scTitle').textContent=A.showcaseTitle||'Signature Looks';$('#scList').innerHTML=L.map(x=>`<div class="sci">${mediaHTML(x)}${x.tag?`<span class="tg">${esc(x.tag)}</span>`:''}${x.title?`<div class="cap"><b>${esc(x.title)}</b></div>`:''}</div>`).join('')}
+function vidObserve(){const V=document.querySelectorAll('video[data-auto]');if(!('IntersectionObserver' in window)){V.forEach(v=>{v.preload='metadata';v.play().catch(()=>{})});return}const io=window._vio||(window._vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.35}));V.forEach(v=>io.observe(v))}
 function reels(){const L=(A.reels||[]).map(u=>{const m=String(u).match(/instagram\.com\/(?:[\w.]+\/)?(?:reel|p)\/([\w-]+)/);return m&&m[1]}).filter(Boolean);$('#reels').style.display=L.length?'':'none';$('#igMore').href=A.salon.instagram||'#';
  const put=()=>{$('#rlList').innerHTML=L.map(id=>`<div class="rli"><iframe src="https://www.instagram.com/reel/${id}/embed/" loading="lazy" scrolling="no" allowtransparency="true" title="Instagram reel"></iframe></div>`).join('')};
  if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){put();io.disconnect()}},{rootMargin:'400px'});io.observe($('#reels'))}else put()}
@@ -306,7 +313,7 @@ function render(){const s=A.salon;
  $('#addr').textContent=s.address;$('#fAddrTxt').textContent=s.address;$('#phones').innerHTML=s.phones.map(p=>`<a href="tel:${p.replace(/\D/g,'')}" style="text-decoration:none">${esc(p)}</a>`).join(' · ');$('#hours').textContent=s.hours;$('#mapBtn').href=s.map;$('#yr').textContent=new Date().getFullYear();
  const I=A.images||{};if(I.hero)$('#heroBg').innerHTML=I.hero.map((u,k)=>`<img src="${esc(u)}" alt="Aura Studio salon Lahore"${k?' loading="lazy"':' fetchpriority="high"'} onerror="this.src='img/salon.jpg'">`).join('');[['#imAbout',I.about],['#imHome',I.home],['#imVisit',I.visit]].forEach(([k,u])=>{if(u)$(k).src=u});if(I.wedding)$('#wedding').style.background=`linear-gradient(rgba(14,12,10,.86),rgba(14,12,10,.94)),url(${I.wedding}) center/cover`;
  $('#homeNote').textContent=(A.settings&&A.settings.homeNote)||'';
- svc('Gents');deals('Gents');ticker();carousel();heroSlider();heroText();connect();showcase();reels();
+ svc('Gents');deals('Gents');ticker();carousel();heroSlider();heroText();connect();showcase();reels();vidObserve();
  $('#pkList').innerHTML=A.packages.map(p=>`<div class="card pk"><h3 style="font-size:26px">${esc(p.name)}</h3><div class="price">${p.price?rs(p.price):`<small style="font-size:18px;color:var(--gold2)">${esc(p.priceText||'Call for price')}</small>`}</div>${p.days.map(([d,it])=>`<div class="day"><b>${esc(d)}</b><ul style="margin:6px 0 0">${it.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}<div class="ctas"><a class="btn" href="${wa('Hi Aura Studio, I want to book the '+p.name+'. Wedding dates: ')}" target="_blank" rel="noopener">Book on WhatsApp</a></div></div>`).join('');
  $('#look').innerHTML=A.lookbook.map(l=>`<figure><img src="${esc(l.img)}" alt="${esc(l.t)}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>${esc(l.t)}</figcaption></figure>`).join('');
  teamRender();
