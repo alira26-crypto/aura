@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223070624">
+<meta name="build" content="20261223071732">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -179,6 +179,7 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
 .dtw input{padding-right:52px}.calbtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:10px;border:1px solid #3a3024;background:#17130e;color:var(--gold2);display:flex;align-items:center;justify-content:center;cursor:pointer}.calbtn:hover,.calbtn.on{background:var(--gold);color:#140d03;border-color:var(--gold)}
 .dsub{display:flex;justify-content:space-between;gap:8px;margin-top:4px;min-height:16px}#fDateDay{position:static!important;transform:none!important;color:var(--gold2);font-size:12px}.dsub .dmsg{margin:0}
 .cal[hidden]{display:none!important}.cal{animation:calin .18s ease}@keyframes calin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.okbox{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(46,139,87,.15);border:1px solid #2e8b57;color:#bfe8cd;font-size:14px}.okbox.warn{background:rgba(245,166,35,.12);border-color:var(--gold);color:var(--gold2)}
 </style>
 </head>
 <body><a class="skip" href="#book">Skip to booking</a><noscript><style>html.boot body>*{visibility:visible!important}#splash{display:none!important}</style></noscript><div id="splash"><img src="img/logo.png" alt=""><span>AURA STUDIO</span></div>
@@ -231,7 +232,7 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
   <div id="addrBox" style="display:none"><label for="fAddr">Home address (area, house, landmark)</label><textarea id="fAddr" rows="2"></textarea></div>
   <label for="fNote">Anything else</label><input id="fNote" placeholder="e.g. keep length on top">
   <button class="btn" style="margin-top:18px;width:100%;justify-content:center" type="submit">Send on WhatsApp</button>
-  <p style="color:var(--mut);font-size:12px;margin:10px 0 0">Your booking is confirmed only when reception replies.</p>
+  <div id="bookDone"></div><p style="color:var(--mut);font-size:12px;margin:10px 0 0">Your booking is confirmed only when reception replies.</p>
  </form></div></section>
 
 <section class="community" id="connect"><div class="wrap" style="text-align:center"><div class="eyebrow">Join the community</div><h2>Follow &amp; message us</h2><p class="lead" style="margin:0 auto">Tap a card, or scan its code with your phone camera.</p><div class="qrs" id="qrs"></div></div></section>
@@ -248,10 +249,10 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura.</p><p class="credit">Website crafted with care by <a href="https://www.instagram.com/aylinlight_/" target="_blank" rel="noopener">@aylinlight_</a></p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="config.js?v=20261223070624"></script>
+<script src="config.js?v=20261223071732"></script>
 <script src="qr.js?v=BLD"></script>
-<script src="rules.js?v=20261223070624"></script>
-<script src="data.js?v=20261223070624"></script>
+<script src="rules.js?v=20261223071732"></script>
+<script src="data.js?v=20261223071732"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -411,7 +412,11 @@ function sendBooking(e){e.preventDefault();const mi=ROWS.findIndex(r=>!r.svc||!r
  const t=$('input[name=type]:checked').value,list=[...ROWS].sort((a,b)=>AuraRules.tm(a.time)-AuraRules.tm(b.time));
  const lines=list.map((r,i)=>`${i+1}. ${svcName(r.svc)} · ${r.sty?A.staff.find(x=>x.id===r.sty).name:'Any stylist'} · ${AuraRules.t12(r.time)}–${AuraRules.t12(endT(r.time,r.svc))} · ${linePrice(r.svc)?rs(linePrice(r.svc)):'price on call'}`).join('\n')+(list.some(r=>linePrice(r.svc))?`\n• Estimated total: ${rs(list.reduce((a,r)=>a+linePrice(r.svc),0))}`:'');
  const msg=`Hi Aura Studio, I would like to book:\n• ${t} (${SEC()})\n• Date: ${fmtD($('#fDate').value)} (${$('#fDate').value})\n${lines}\n• Name: ${$('#fName').value}\n• Mobile: ${$('#fPhone').value}${t==='Home service'?'\n• Address: '+$('#fAddr').value:''}${$('#fNote').value?'\n• Note: '+$('#fNote').value:''}`;
- window.open(wa(msg),'_blank','noopener');return false}
+ window.open(wa(msg),'_blank','noopener');sendToReception(list,t);return false}
+async function sendToReception(list,t){if(!window.AURA_API)return;const box=$('#bookDone');const items=list.map(r=>({what:svcName(r.svc),staff:r.sty||'',date:$('#fDate').value,time:r.time,dur:DUR(r.svc),price:linePrice(r.svc)}));
+ try{const res=await fetch(AURA_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'request',type:t==='Home service'?'home':'salon',sec:SEC(),name:$('#fName').value,phone:$('#fPhone').value,addr:$('#fAddr').value,note:$('#fNote').value,items})});const j=await res.json();
+  if(j.ok){box.innerHTML=`<div class="okbox">✓ Request received${j.refs&&j.refs.length?' · Ref '+j.refs.join(', '):''}. Reception will confirm on WhatsApp shortly.</div>`;const p=await fetchPub();if(p){A.busy=p.busy||[];try{localStorage.setItem('aura_pub',JSON.stringify(p))}catch(e){}}}
+  else box.innerHTML=`<div class="okbox warn">${j.error==='slot taken'?'That time was just booked by someone else. Reception will suggest another time on WhatsApp.':'Your WhatsApp message was sent. Reception will confirm with you.'}</div>`}catch(e){box.innerHTML='<div class="okbox">Your WhatsApp message was sent. Reception will confirm with you.</div>'}}
 load();
 </script>
 <button class="totop" id="totop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
