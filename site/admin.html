@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261223070235">
+<meta name="build" content="20261223070358">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Reception</title><link rel="icon" href="img/logo.png"><meta name="robots" content="noindex">
 <style>
@@ -24,7 +24,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--mut);tex
 .tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
 .t-booked{background:#4a3a14;color:#f7dc8f}.t-confirmed{background:#3a2e1a;color:var(--gold2)}.t-onway{background:#2a2350;color:#c7bdfa}.t-arrived{background:#16324a;color:#9fd2f5}.t-inservice{background:#11403f;color:#8ee6df}.t-done{background:#173a26;color:var(--grn)}.t-cancelled,.t-noshow{background:#4a1f1b;color:var(--red)}
 .fl{border:1px solid var(--line);border-radius:10px;padding:9px;margin-top:8px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:30px 12px}.modal .card{max-width:760px;width:100%}
+.modal{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:30px 12px}.modal .card{max-width:760px;width:100%}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:#120c03;padding:11px 18px;border-radius:10px;font-weight:700;display:none;z-index:60}
 .mg{display:grid;grid-template-columns:repeat(7,minmax(100px,1fr));gap:5px;min-width:760px}.mh{font-size:11px;color:var(--mut);text-align:center}.mc{border:1px solid var(--line);border-radius:9px;padding:5px;min-height:88px;cursor:pointer;font-size:12px}.mc.td{border-color:var(--gold)}
 .ev{border-radius:7px;padding:3px 6px;margin:3px 0;font-size:12px;cursor:pointer}
@@ -35,9 +35,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--mut);tex
 </style></head>
 <body>
 <div id="app"></div><div class="modal" id="modal" onclick="if(event.target.id==='modal')closeM()"><div class="card" id="mb"></div></div><div class="toast" id="toast"></div>
-<script src="config.js?v=20261223070235"></script>
-<script src="rules.js?v=20261223070235"></script>
-<script src="data.js?v=20261223070235"></script>
+<script src="config.js?v=20261223070358"></script>
+<script src="rules.js?v=20261223070358"></script>
+<script src="data.js?v=20261223070358"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
