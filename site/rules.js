@@ -116,5 +116,25 @@
     });
     return out;
   }
-  g.AuraRules = { durOf: durOf, freeSlots: freeSlots, hhmm: hhmm, tm: tm, t12: t12, hours: hours, away: away, fromBookings: fromBookings, check: check, freeStaff: freeStaff, suggest: suggest };
+
+  // ---- Sections (Gents / Ladies / any added in admin) and service categories ----
+  var DEF_SECS = [{ id: 'Gents', name: 'Gents', on: true }, { id: 'Ladies', name: 'Ladies', on: true }];
+  function sections(site, all) {
+    var L = (site && site.sections && site.sections.length ? site.sections : DEF_SECS).map(function (x) { return { id: x.id, name: x.name || x.id, on: x.on !== false }; });
+    var have = {}; L.forEach(function (x) { have[x.id] = 1; });
+    // anything already using a section that is not in the list still shows (nothing gets cut off)
+    [].concat(site && site.services || [], site && site.deals || [], site && site.categories || []).forEach(function (x) {
+      if (x && x.sec && x.sec !== 'Both' && !have[x.sec]) { have[x.sec] = 1; L.push({ id: x.sec, name: x.sec, on: true }); }
+    });
+    return all ? L : L.filter(function (x) { return x.on; });
+  }
+  function secName(site, id) { if (id === 'Both') return 'All sections'; var x = sections(site, true).filter(function (s) { return s.id === id; })[0]; return x ? x.name : (id || ''); }
+  function categories(site, sec) {
+    var L = (site && site.categories || []).map(function (c) { return { name: c.name, sec: c.sec }; }), have = {};
+    L.forEach(function (c) { have[c.sec + '|' + c.name] = 1; });
+    (site && site.services || []).forEach(function (x) { var k = x.sec + '|' + (x.cat || ''); if (x.cat && !have[k]) { have[k] = 1; L.push({ name: x.cat, sec: x.sec }); } });
+    return sec ? L.filter(function (c) { return c.sec === sec; }) : L;
+  }
+  function servesSec(st, sec) { return st.sec === sec || st.sec === 'Both' || (Array.isArray(st.secs) && st.secs.indexOf(sec) >= 0); }
+  g.AuraRules = { sections: sections, secName: secName, categories: categories, servesSec: servesSec, durOf: durOf, freeSlots: freeSlots, hhmm: hhmm, tm: tm, t12: t12, hours: hours, away: away, fromBookings: fromBookings, check: check, freeStaff: freeStaff, suggest: suggest };
 })(window);

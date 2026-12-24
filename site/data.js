@@ -14,6 +14,21 @@ window.AURA_DEFAULT = {
     hours: "Open daily · call to confirm timings",
     map: "https://www.google.com/maps/search/?api=1&query=Aura+Studio+Abubakar+Block+New+Garden+Town+Lahore"
   },
+  sections: [
+    { id: "Gents", name: "Gents", on: true },
+    { id: "Ladies", name: "Ladies", on: true }
+  ],
+  categories: [
+    { name: "Hair", sec: "Gents" },
+    { name: "Beard", sec: "Gents" },
+    { name: "Skin", sec: "Gents" },
+    { name: "Hands & feet", sec: "Gents" },
+    { name: "Face", sec: "Ladies" },
+    { name: "Skin", sec: "Ladies" },
+    { name: "Body", sec: "Ladies" },
+    { name: "Hands & feet", sec: "Ladies" },
+    { name: "Makeup", sec: "Ladies" }
+  ],
   services: [
     { id: "m-cut", dur: 30, price: 0, homePrice: 0, sec: "Gents", cat: "Hair", name: "Haircut & styling", img: "img/px/32329615.jpg", home: true },
     { id: "m-fade", dur: 45, price: 0, homePrice: 0, sec: "Gents", cat: "Hair", name: "Skin fade / taper", img: "img/px/39559268.jpg", home: true },
