@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261224181619">
+<meta name="build" content="20261224183510">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -195,6 +195,23 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
 .swipe-hint{display:none!important}
 .rli{background:#15120e!important}
 @media(max-width:600px){footer .cols>div:first-child{grid-column:1/-1}}
+
+/* top 3 reels */
+.rl{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;overflow:visible}
+.rl .rli{flex:none;min-height:0;position:relative;border-radius:16px;border:1px solid var(--line);aspect-ratio:9/16;display:flex;flex-direction:column}
+.rl .rli iframe{flex:1;height:auto;min-height:0}
+.rl .rli.rv video{width:100%;height:100%;object-fit:cover;display:block;background:#000;flex:1;min-height:0}
+.rplay{position:absolute;inset:0;top:0;left:0;right:0;bottom:44px;border:0;background:linear-gradient(transparent 55%,#0008);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.rplay span{width:66px;height:66px;border-radius:50%;background:#f5a623e6;box-shadow:0 6px 24px #0007;display:flex;align-items:center;justify-content:center}
+.rplay span::before{content:"";border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #120c03;margin-left:5px}
+.rli.on .rplay,.rli.on .rviews,.rli.on .rrank{display:none}
+.rviews{position:absolute;left:12px;bottom:56px;background:#000a;color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;pointer-events:none}
+.rrank{position:absolute;top:12px;left:12px;background:#f5a623;color:#120c03;font-weight:800;font-size:13px;padding:3px 9px;border-radius:999px;pointer-events:none}
+.rlink{display:block;text-align:center;padding:12px;font-weight:700;font-size:14px;color:var(--gold)!important;background:#15120e;border-top:1px solid var(--line);text-decoration:none;flex:0 0 auto}
+.rlink:hover{background:#1f1912}
+@supports not (aspect-ratio:1/1){.rl .rli{height:560px}}
+@media(max-width:900px){.rl{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px}.rl .rli{flex:0 0 78%;scroll-snap-align:start}}
+@media(max-width:480px){.rl .rli{flex-basis:84%}}
 </style>
 </head>
 <body><a class="skip" href="#book">Skip to booking</a><noscript><style>html.boot body>*{visibility:visible!important}#splash{display:none!important}</style></noscript><div id="splash"><img src="img/logo.png" alt=""><span>AURA STUDIO</span></div>
@@ -273,10 +290,10 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura.</p><p class="credit">Website crafted with care by <a href="https://www.instagram.com/aylinlight_/" target="_blank" rel="noopener">@aylinlight_</a></p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="config.js?v=20261224181619"></script>
+<script src="config.js?v=20261224183510"></script>
 <script src="qr.js?v=BLD"></script>
-<script src="rules.js?v=20261224181619"></script>
-<script src="data.js?v=20261224181619"></script>
+<script src="rules.js?v=20261224183510"></script>
+<script src="data.js?v=20261224183510"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -287,7 +304,7 @@ const priceTxt=x=>{const p=+x.price||0,h=+x.homePrice||0;if(!p&&!h)return 'price
 function drawer(o){$('#drawer').style.display=o?'block':'none'}
 let A=window.AURA_DEFAULT;
 // published data (data.json from the reception dashboard) overrides the defaults; the same device's draft (localStorage) too
-function applyPub(j){A=Object.assign({},AURA_DEFAULT,j.site);A.salon=Object.assign({},AURA_DEFAULT.salon,j.site.salon);A.settings=Object.assign({},AURA_DEFAULT.settings,j.site.settings);A.busy=j.busy||[];A.reviews=j.reviews||[]}
+function applyPub(j){A=Object.assign({},AURA_DEFAULT,j.site);A.salon=Object.assign({},AURA_DEFAULT.salon,j.site.salon);A.settings=Object.assign({},AURA_DEFAULT.settings,j.site.settings);A.busy=j.busy||[];A.reviews=j.reviews||[];A.ig=j.ig||null}
 function localOverlay(){try{const d=JSON.parse(localStorage.getItem('aura_site_draft'));if(d&&d.salon&&location.hash==='#preview')A=d}catch(e){}try{const R=JSON.parse(localStorage.getItem('aura_reception_v1'));if(R&&R.site&&R.site.staff){A.staff=R.site.staff;A.settings=Object.assign({},A.settings,R.site.settings)}}catch(e){}}
 function reveal(){document.documentElement.classList.remove('boot')}
 function safeRender(){try{render()}catch(e){console.error('render',e)}reveal()}
@@ -298,7 +315,7 @@ async function load(){let cache=null;try{cache=JSON.parse(localStorage.getItem('
  if(shown){applyPub(cache);localOverlay();safeRender()}
  else setTimeout(()=>{if(document.documentElement.classList.contains('boot')){localOverlay();safeRender()}},4000);
  const live=await fetchPub();
- if(live){const sig=JSON.stringify(live.site)+JSON.stringify(live.busy)+JSON.stringify(live.reviews||[]);const same=shown&&JSON.stringify(cache.site)+JSON.stringify(cache.busy)+JSON.stringify(cache.reviews||[])===sig;
+ if(live){const sig=JSON.stringify(live.site)+JSON.stringify(live.busy)+JSON.stringify(live.reviews||[])+JSON.stringify(live.ig||null);const same=shown&&JSON.stringify(cache.site)+JSON.stringify(cache.busy)+JSON.stringify(cache.reviews||[])+JSON.stringify(cache.ig||null)===sig;
   try{localStorage.setItem('aura_pub',JSON.stringify(live))}catch(e){}
   if(!same){applyPub(live);localOverlay();safeRender()}}
  else if(!shown){localOverlay();safeRender()}
@@ -327,9 +344,18 @@ function mediaHTML(x){const src=x.src||'';const dm=src.match(/drive\.google\.com
  if(dm)return `<img src="https://drive.google.com/thumbnail?id=${dm[1]}&sz=w1200" alt="${esc(x.title||'')}" loading="lazy">`;return `<img src="${esc(src)}" alt="${esc(x.title||'')}" loading="lazy">`}
 function showcase(){const L=(A.showcase||[]).filter(x=>x.src||x.drive);$('#signature').style.display=L.length?'':'none';$('#scTitle').textContent=A.showcaseTitle||'Signature Looks';$('#scList').innerHTML=L.map(x=>`<div class="sci">${mediaHTML(x)}${x.tag?`<span class="tg">${esc(x.tag)}</span>`:''}${x.title?`<div class="cap"><b>${esc(x.title)}</b></div>`:''}</div>`).join('')}
 function vidObserve(){const V=document.querySelectorAll('video[data-auto]');if(!('IntersectionObserver' in window)){V.forEach(v=>{v.preload='metadata';v.play().catch(()=>{})});return}const io=window._vio||(window._vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.35}));V.forEach(v=>io.observe(v))}
-function reels(){const L=(A.reels||[]).map(u=>{const m=String(u).match(/instagram\.com\/(?:[\w.]+\/)?(?:reel|p)\/([\w-]+)/);return m&&m[1]}).filter(Boolean);$('#reels').style.display=L.length?'':'none';$('#igMore').href=A.salon.instagram||'#';
- const put=()=>{$('#rlList').innerHTML=L.map(id=>`<div class="rli"><iframe src="https://www.instagram.com/reel/${id}/embed/" loading="lazy" scrolling="no" allowtransparency="true" title="Instagram reel"></iframe></div>`).join('')};
- if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){put();io.disconnect()}},{rootMargin:'400px'});io.observe($('#reels'))}else put()}
+function kfmt(n){n=+n||0;return n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,'')+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1).replace(/\.0$/,'')+'K':String(n)}
+function reels(){const ig=(A.ig&&A.ig.top||[]).filter(x=>x&&x.url).slice(0,3);
+ const L=ig.length?ig:(A.reels||[]).map(u=>{const m=String(u).match(/instagram\.com\/(?:[\w.]+\/)?(?:reel|p)\/([\w-]+)/);return m&&{code:m[1],url:'https://www.instagram.com/reel/'+m[1]+'/'}}).filter(Boolean).slice(0,3);
+ $('#reels').style.display=L.length?'':'none';$('#igMore').href=A.salon.instagram||'#';
+ const emb=x=>{const c=x.code||((String(x.url).match(/\/(?:reel|p)\/([\w-]+)/)||[])[1]);return c?`<iframe src="https://www.instagram.com/reel/${c}/embed/" loading="lazy" scrolling="no" allowtransparency="true" title="Instagram reel"></iframe>`:''};
+ const card=(x,i)=>`<div class="rli${x.video?' rv':''}" data-i="${i}">${x.video?`<video src="${esc(x.video)}"${x.poster?` poster="${esc(x.poster)}"`:''} playsinline preload="none" loop></video><button class="rplay" type="button" aria-label="Play video"><span></span></button>${x.views?`<span class="rviews">▶ ${kfmt(x.views)} views</span>`:''}<span class="rrank">#${i+1}</span>`:emb(x)}<a class="rlink" href="${esc(x.url)}" target="_blank" rel="noopener">Watch on Instagram ↗</a></div>`;
+ window._rlL=L;const put=()=>{const L=window._rlL||[];const el=$('#rlList');el.innerHTML=L.map(card).join('');el.querySelectorAll('.rli.rv').forEach(c=>{const v=c.querySelector('video'),b=c.querySelector('.rplay');
+   const go=()=>{el.querySelectorAll('video').forEach(o=>{if(o!==v){o.pause();o.closest('.rli').classList.remove('on')}});v.muted=false;v.controls=true;c.classList.add('on');const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{})})};
+   b.onclick=go;v.addEventListener('error',()=>{const x=L[+c.dataset.i];const f=emb(x);if(f){c.classList.remove('rv','on');c.innerHTML=f+`<a class="rlink" href="${esc(x.url)}" target="_blank" rel="noopener">Watch on Instagram ↗</a>`}},{once:true});
+   v.addEventListener('pause',()=>{if(v.currentTime<.2)c.classList.remove('on')})})};
+ const sig=JSON.stringify(L);if(window._rlSig===sig&&$('#rlList').children.length)return;window._rlSig=sig;
+ if('IntersectionObserver' in window&&!window._rlSeen){if(!window._rlIO){window._rlIO=new IntersectionObserver(e=>{if(e[0].isIntersecting){window._rlSeen=1;window._rlIO.disconnect();window._rlPut()}},{rootMargin:'400px'});window._rlIO.observe($('#reels'))}window._rlPut=put}else put()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);if(!t)return;const sec=t.closest('section')||t;setTimeout(()=>{sec.classList.remove('flash');void sec.offsetWidth;sec.classList.add('flash');setTimeout(()=>sec.classList.remove('flash'),1900)},450)});
 let TM={pg:0,n:1};const teamCard=x=>{const l=onLeave(x,TODAY),o=dayOff(x,TODAY);return `<div class="card" style="text-align:center"><div class="av" style="margin:0 auto;${x.photo?`background-image:url(${x.photo})`:''}">${x.photo?'':esc(x.name[0])}</div><h3 style="margin-top:12px;font-size:20px">${esc(x.name)}</h3><div style="color:var(--mut);font-size:14px">${esc(x.role)} · ${esc(x.sec)}</div><span class="st ${l||o?'out':'in'}">${l?(l.to===TODAY?'On leave today':'On leave · back '+(()=>{const d=pD(l.to);d.setDate(d.getDate()+1);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})})()):o?'Day off today':'In today'}</span>${(()=>{const a=staffAvg(x.id);return a?`<div style="margin-top:8px;font-size:13px">${starTxt(a[0])} <span style="color:var(--mut)">${a[0].toFixed(1)} (${a[1]})</span></div>`:''})()}</div>`};
 function teamRender(){const L=A.staff.filter(x=>x.show),pages=[];for(let p=0;p<L.length;p+=4)pages.push(L.slice(p,p+4));TM.n=pages.length||1;TM.pg=Math.min(TM.pg,TM.n-1);
