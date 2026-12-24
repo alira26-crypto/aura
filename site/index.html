@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261224231316">
+<meta name="build" content="20261224232246">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -299,10 +299,10 @@ section[id]{scroll-margin-top:118px}@media(max-width:700px){section[id]{scroll-m
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura.</p><p class="credit">Website crafted with care by <a href="https://www.instagram.com/aylinlight_/" target="_blank" rel="noopener">@aylinlight_</a></p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="config.js?v=20261224231316"></script>
+<script src="config.js?v=20261224232246"></script>
 <script src="qr.js?v=BLD"></script>
-<script src="rules.js?v=20261224231316"></script>
-<script src="data.js?v=20261224231316"></script>
+<script src="rules.js?v=20261224232246"></script>
+<script src="data.js?v=20261224232246"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -355,9 +355,15 @@ function mediaHTML(x){const src=x.src||'';const dm=src.match(/drive\.google\.com
 function showcase(){const L=(A.showcase||[]).filter(x=>x.src||x.drive);$('#signature').style.display=L.length?'':'none';$('#scTitle').textContent=A.showcaseTitle||'Signature Looks';$('#scList').innerHTML=L.map(x=>`<div class="sci">${mediaHTML(x)}${x.tag?`<span class="tg">${esc(x.tag)}</span>`:''}${x.title?`<div class="cap"><b>${esc(x.title)}</b></div>`:''}</div>`).join('')}
 /* One video at a time: previews auto-play muted only one at a time; any video the visitor starts stops all others (Instagram players too) */
 const VID={user:null,ratio:new Map()};
+const RCOV={};function reelCode(u){return (String(u).match(/\/(?:reel|p)\/([\w-]+)/)||[])[1]||''}
+function reelCover(u){const c=reelCode(u);if(!c)return null;if(RCOV[c]===undefined){RCOV[c]=null;const i=new Image();i.onload=()=>{RCOV[c]=i.src};i.src='img/reels/'+c+'.jpg'}return RCOV[c]}
 function swapIframe(f,u){if(!f.parentNode||f._swapping)return;f._swapping=1;if(document.activeElement===f){try{f.blur();window.focus()}catch(x){}}
  const p=f.parentNode;if(getComputedStyle(p).position==='static')p.style.position='relative';
- const n=f.cloneNode(false);n.removeAttribute('data-act');n.setAttribute('data-src',u);n.style.cssText+=';position:absolute;left:'+f.offsetLeft+'px;top:'+f.offsetTop+'px;width:'+f.offsetWidth+'px;height:'+f.offsetHeight+'px;opacity:0;transition:opacity .25s;pointer-events:none';
+ const n=f.cloneNode(false);n.removeAttribute('data-act');n.setAttribute('data-src',u);const cov=reelCover(u);
+ if(cov){ // stop at once: remove the playing player now, show its still picture, load a fresh paused player under it
+  const im=document.createElement('img');im.src=cov;im.alt='';im.setAttribute('aria-hidden','true');im.style.cssText='position:absolute;left:'+f.offsetLeft+'px;top:'+f.offsetTop+'px;width:'+f.offsetWidth+'px;height:'+f.offsetHeight+'px;object-fit:cover;z-index:2;transition:opacity .25s;pointer-events:none;background:#15120e';
+  p.insertBefore(im,f);n.src=u;f.replaceWith(n);let done=0;const fin=()=>{if(done)return;done=1;im.style.opacity='0';setTimeout(()=>im.remove(),280)};n.addEventListener('load',()=>setTimeout(fin,450),{once:true});setTimeout(fin,4000);return}
+ n.style.cssText+=';position:absolute;left:'+f.offsetLeft+'px;top:'+f.offsetTop+'px;width:'+f.offsetWidth+'px;height:'+f.offsetHeight+'px;opacity:0;transition:opacity .25s;pointer-events:none';
  let done=0;const fin=()=>{if(done)return;done=1;n.style.opacity='1';setTimeout(()=>{if(f.parentNode)f.remove();n.style.position='';n.style.left='';n.style.top='';n.style.width='';n.style.height='';n.style.pointerEvents='';n.style.transition='';n.style.opacity=''},260)};
  n.addEventListener('load',()=>setTimeout(fin,350),{once:true});setTimeout(fin,2500);n.src=u;f.insertAdjacentElement('afterend',n)}
 const VSEL='section iframe:not([src*="google.com/maps"]):not([src*="maps.google"]):not([data-src*="maps"])';function stopIframes(except){document.querySelectorAll(VSEL).forEach(f=>{if(f.hasAttribute('data-act')&&f!==except){f.removeAttribute('data-act');const u=f.getAttribute('data-src')||f.src;f.setAttribute('data-src',u);swapIframe(f,u)}})}
@@ -367,7 +373,7 @@ if(!window._vidOne){window._vidOne=1;
  document.addEventListener('play',e=>{const v=e.target;if(!v||v.tagName!=='VIDEO')return;if(!v.muted||!v.hasAttribute('data-auto')){VID.user=v;stopVideos(v);stopIframes(null);try{window._lastF=null}catch(e){}}else if(VID.user&&!VID.user.paused&&VID.user!==v){v.pause()}else stopVideos(v)},true);
  document.addEventListener('volumechange',e=>{const v=e.target;if(v&&v.tagName==='VIDEO'&&!v.muted&&!v.paused){VID.user=v;stopVideos(v);stopIframes(null)}},true);
  document.addEventListener('pause',e=>{if(e.target===VID.user){e.target._up=1;VID.user=null;setTimeout(pickPreview,300)}},true);
- window._lastF=null;const _chk=()=>{const f=document.activeElement;if(f&&f.tagName==='IFRAME'&&f.matches(VSEL)){if(f!==window._lastF){window._lastF=f;f.setAttribute('data-act','1');stopVideos(null);stopIframes(f);VID.user=null}}else if(document.hasFocus())window._lastF=null};addEventListener('blur',()=>setTimeout(_chk,0));setInterval(_chk,400);
+ window._lastF=null;const _chk=()=>{const f=document.activeElement;if(f&&f.tagName==='IFRAME'&&f.matches(VSEL)){if(f!==window._lastF){window._lastF=f;f.setAttribute('data-act','1');stopVideos(null);stopIframes(f);VID.user=null}}else if(document.hasFocus())window._lastF=null};addEventListener('blur',()=>setTimeout(_chk,0));setInterval(_chk,120);
 }
 function offscreenStop(){if(window._offIO||!('IntersectionObserver' in window))return;window._offIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio<0.3){const sec=e.target;sec.querySelectorAll('iframe[data-act]').forEach(f=>{f.removeAttribute('data-act');const u=f.getAttribute('data-src')||f.src;f.setAttribute('data-src',u);swapIframe(f,u)});sec.querySelectorAll('video').forEach(v=>{if(!v.paused&&!(v.muted&&v.hasAttribute('data-auto')))v.pause()});try{window._lastF=null}catch(x){}}}),{threshold:[0,0.3,0.6]});document.querySelectorAll('section').forEach(sc=>{if(sc.querySelector('#rlList,#scList,video,iframe'))window._offIO.observe(sc)})}
 function vidObserve(){offscreenStop();const V=document.querySelectorAll('video[data-auto]');if(!('IntersectionObserver' in window)){const v=V[0];if(v){v.preload='metadata';v.play().catch(()=>{})}return}const io=window._vio||(window._vio=new IntersectionObserver(es=>{es.forEach(e=>{VID.ratio.set(e.target,e.isIntersecting?e.intersectionRatio:0);if(!e.isIntersecting&&!e.target.paused&&e.target!==VID.user)e.target.pause()});pickPreview()},{threshold:[0,.35,.6,.85,1]}));V.forEach(v=>io.observe(v))}
@@ -377,7 +383,7 @@ function reels(){const ig=(A.ig&&A.ig.top||[]).filter(x=>x&&x.url).slice(0,3);
  $('#reels').style.display=L.length?'':'none';$('#igMore').href=A.salon.instagram||'#';
  const emb=x=>{const c=x.code||((String(x.url).match(/\/(?:reel|p)\/([\w-]+)/)||[])[1]);return c?`<iframe src="https://www.instagram.com/reel/${c}/embed/" loading="lazy" scrolling="no" allowtransparency="true" title="Instagram reel"></iframe>`:''};
  const card=(x,i)=>`<div class="rli${x.video?' rv':''}" data-i="${i}">${x.video?`<video src="${esc(x.video)}"${x.poster?` poster="${esc(x.poster)}"`:''} playsinline preload="none" loop></video><button class="rplay" type="button" aria-label="Play video"><span></span></button>${x.views?`<span class="rviews">▶ ${kfmt(x.views)} views</span>`:''}<span class="rrank">#${i+1}</span>`:emb(x)}<a class="rlink" href="${esc(x.url)}" target="_blank" rel="noopener">Watch on Instagram ↗</a></div>`;
- window._rlL=L;const put=()=>{const L=window._rlL||[];const el=$('#rlList');el.innerHTML=L.map(card).join('');el.querySelectorAll('.rli.rv').forEach(c=>{const v=c.querySelector('video'),b=c.querySelector('.rplay');
+ window._rlL=L;const put=()=>{const L=window._rlL||[];const el=$('#rlList');el.innerHTML=L.map(card).join('');L.forEach(x=>{try{reelCover(x.url||('/reel/'+x.code+'/'))}catch(e){}});el.querySelectorAll('.rli.rv').forEach(c=>{const v=c.querySelector('video'),b=c.querySelector('.rplay');
    const go=()=>{el.querySelectorAll('video').forEach(o=>{if(o!==v){o.pause();o.closest('.rli').classList.remove('on')}});v.muted=false;v.controls=true;c.classList.add('on');const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{})})};
    b.onclick=go;v.addEventListener('error',()=>{const x=L[+c.dataset.i];const f=emb(x);if(f){c.classList.remove('rv','on');c.innerHTML=f+`<a class="rlink" href="${esc(x.url)}" target="_blank" rel="noopener">Watch on Instagram ↗</a>`}},{once:true});
    v.addEventListener('pause',()=>{if(v.currentTime<.2)c.classList.remove('on')})})};
