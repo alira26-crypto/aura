@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261224190825">
+<meta name="build" content="20261224191453">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -214,6 +214,13 @@ html.boot body>*:not(#splash){visibility:hidden}#splash{display:none}html.boot #
 @media(max-width:480px){.rl .rli{flex-basis:84%}}
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 section[id]{scroll-margin-top:118px}@media(max-width:700px){section[id]{scroll-margin-top:112px}}
+
+/* max 3 cards per row: extra cards slide (Signature, Deals, Lookbook) */
+#scList,#dealList,#look{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;grid-template-columns:none!important;grid-auto-flow:unset!important;gap:18px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none!important;margin-left:0;margin-right:0;padding:4px 2px 10px}
+#scList::-webkit-scrollbar,#look::-webkit-scrollbar{display:none!important}
+#scList>*,#dealList>*,#look>*{flex:0 0 calc((100% - 36px)/3)!important;max-width:calc((100% - 36px)/3);min-width:0;scroll-snap-align:start}
+@media(max-width:900px){#scList>*,#dealList>*,#look>*{flex-basis:calc((100% - 18px)/2)!important;max-width:calc((100% - 18px)/2)}}
+@media(max-width:640px){#scList,#dealList,#look{gap:12px!important;margin-left:-16px!important;margin-right:-16px!important;padding:4px 16px 10px!important;scroll-padding-left:16px}#scList>*,#dealList>*{flex-basis:84%!important;max-width:84%}#look>*{flex-basis:calc((100% - 12px)/2)!important;max-width:calc((100% - 12px)/2)}}
 </style>
 </head>
 <body><a class="skip" href="#book">Skip to booking</a><noscript><style>html.boot body>*{visibility:visible!important}#splash{display:none!important}</style></noscript><div id="splash"><img src="img/logo.png" alt=""><span>AURA STUDIO</span></div>
@@ -292,10 +299,10 @@ section[id]{scroll-margin-top:118px}@media(max-width:700px){section[id]{scroll-m
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura.</p><p class="credit">Website crafted with care by <a href="https://www.instagram.com/aylinlight_/" target="_blank" rel="noopener">@aylinlight_</a></p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="config.js?v=20261224190825"></script>
+<script src="config.js?v=20261224191453"></script>
 <script src="qr.js?v=BLD"></script>
-<script src="rules.js?v=20261224190825"></script>
-<script src="data.js?v=20261224190825"></script>
+<script src="rules.js?v=20261224191453"></script>
+<script src="data.js?v=20261224191453"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -512,7 +519,7 @@ load();
  let r=0;const q=()=>{if(!r)r=requestAnimationFrame(()=>{r=0;draw()})};el.addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
  try{new MutationObserver(()=>{last='';q()}).observe(el,{childList:true,subtree:true})}catch(e){}if(window.ResizeObserver)try{new ResizeObserver(q).observe(el)}catch(e){}
  el.addEventListener('load',q,true);setTimeout(q,300);setTimeout(q,1500)}
- function init(){['rvList','rlList','scList','dealList','pkList'].forEach(id=>nav(document.getElementById(id)))}
+ function init(){['rvList','rlList','scList','dealList','pkList','look'].forEach(id=>nav(document.getElementById(id)))}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 </script>
 </body>
