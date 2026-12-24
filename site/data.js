@@ -14,6 +14,18 @@ window.AURA_DEFAULT = {
     hours: "Open daily · call to confirm timings",
     map: "https://www.google.com/maps/search/?api=1&query=Aura+Studio+Abubakar+Block+New+Garden+Town+Lahore"
   },
+  ticker: [
+    { icon: "✦", text: "Aura Studio · Ladies & Gents Salon", link: "", bold: true, on: true },
+    { icon: "📍", text: "108 Abubakar Block, Raja Market, New Garden Town, Lahore", link: "https://www.google.com/maps/search/?api=1&query=Aura+Studio+Abubakar+Block+New+Garden+Town+Lahore", on: true },
+    { icon: "📞", text: "0334-9407650", link: "tel:03349407650", on: true },
+    { icon: "📞", text: "0300-4692279", link: "tel:03004692279", on: true },
+    { icon: "💬", text: "WhatsApp to book", link: "https://wa.me/923349407650", on: true },
+    { icon: "📸", text: "@officialaurastudio8055", link: "https://www.instagram.com/officialaurastudio8055/", on: true },
+    { icon: "🏠", text: "Home service available", link: "", on: true },
+    { icon: "🚶", text: "Walk-ins welcome", link: "", on: true },
+    { icon: "🕘", text: "Open daily · call to confirm timings", link: "", on: true },
+    { icon: "", text: "Look Good. Feel Aura.", link: "", on: true }
+  ],
   sections: [
     { id: "Gents", name: "Gents", on: true },
     { id: "Ladies", name: "Ladies", on: true }
