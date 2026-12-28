@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228233609">
+<meta name="build" content="20261228233935">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -228,8 +228,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228233609"></script>
-<script src="config.js?v=20261228233609"></script>
+<script src="data.js?v=20261228233935"></script>
+<script src="config.js?v=20261228233935"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -350,7 +350,7 @@ function lookData(h,b){const P=st.P;const{W,H,px,U,V,hair,oval,beardZ,cheek,skL,
  const o=new ImageData(new Uint8ClampedArray(px.data),W,H),d=o.data;let any=false;for(let i=0;i<n;i++)if(a[i]>.004){any=true;break}
  if(any){const fl=fillField(a);
   for(let i=0;i<n;i++){let x=a[i]*(1-protect[i]);if(x<=.004)continue;const p=i*4,nz=.96+.08*(((i*2654435761)>>>0)%1000)/1000,f=k[i]*nz;
-   const lf=(fl[p]+fl[p+1]+fl[p+2])*f,lo=d[p]+d[p+1]+d[p+2];x*=Math.pow(clamp((lf-lo)/(.12*lf+1),0,1),.45);if(x<=.004)continue;
+   const lf=(fl[p]+fl[p+1]+fl[p+2])*f,lo=d[p]+d[p+1]+d[p+2];x*=Math.pow(clamp((lf*.9-lo)/(.14*lf+1),0,1),.6);if(x<=.004)continue;
    d[p]=d[p]+(fl[p]*f-d[p])*x;d[p+1]=d[p+1]+(fl[p+1]*f-d[p+1])*x;d[p+2]=d[p+2]+(fl[p+2]*f-d[p+2])*x}}
  return o}
 function applyLook(h,b){if(!st.P)return;const o=lookData(h,b);out.width=o.width;out.height=o.height;out.getContext('2d').putImageData(o,0,0);paint()}
@@ -434,7 +434,11 @@ function pushPull(d,W,H,known){const c=document.createElement('canvas');c.width=
  for(let k=lv.length-2;k>=0;k--){const t=lv[k].getContext('2d');t.globalCompositeOperation='destination-over';t.imageSmoothingEnabled=true;t.drawImage(lv[k+1],0,0,lv[k].width,lv[k].height)}return x.getImageData(0,0,W,H).data}
 async function tryOn(hid,bid){const P=st.P,W=P.W,H=P.H,n=W*H,L=st.L,F=st.F;let x0=1e9,x1=0,y0=1e9,y1=0;L.forEach(p=>{x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)});const fw=x1-x0,fh=y1-y0;
  const out0=(bid&&bid!=='keep')?lookData('keep','shave'):new ImageData(new Uint8ClampedArray(P.px.data),W,H),d=out0.data,us=userStats();
- if(bid&&bid!=='keep'&&bid!=='clean'){const R=await refData(bid);const box=[Math.max(0,x0-fw*.2|0),Math.max(0,y0+fh*.3|0),Math.min(W,x1+fw*.2|0),Math.min(H,y1+fh*.45|0)];composite(d,W,warpRef(R,'beard',box),R.bs,us)}
+ if(bid&&bid!=='keep'&&bid!=='clean'){const R=await refData(bid);const box=[Math.max(0,x0-fw*.2|0),Math.max(0,y0+fh*.3|0),Math.min(W,x1+fw*.2|0),Math.min(H,y1+fh*.45|0)];const lay=warpRef(R,'beard',box),v10=F.of(L[10]).v,Lf=F.of(L[152]).v-v10,vS=F.of(L[234]).v,vC=F.of(L[152]).v;
+  // sideburns fade out towards the ear like a real fade, and nothing below the neck line
+  for(let y=0;y<lay.h;y++)for(let x=0;x<lay.w;x++){const o=y*lay.w+x;if(!lay.a[o])continue;const i=(lay.y0+y)*W+lay.x0+x,v=P.V[i],u=Math.abs(P.U[i]);let f=1;
+   if(u>.22)f*=Math.pow(clamp((v-vS)/(.16*Lf),0,1),.8);f*=1-clamp((v-vC-.18*Lf)/(.1*Lf),0,1);lay.a[o]*=f}
+  composite(d,W,lay,R.bs,us)}
  if(hid){const R=await refData(hid);const box=[Math.max(0,x0-fw*.9|0),Math.max(0,y0-fh*1.0|0),Math.min(W,x1+fw*.9|0),Math.min(H,y1+fh*(st.g==='F'?1.6:.4)|0)],lay=warpRef(R,'hair',box);
   if(P.hair){// remove the client's own hair where the new style has none, filling from the real background / skin around it
    const A=new Float32Array(n);for(let y=0;y<lay.h;y++)for(let x=0;x<lay.w;x++){const X=lay.x0+x,Y=lay.y0+y;A[Y*W+X]=lay.a[y*lay.w+x]}
