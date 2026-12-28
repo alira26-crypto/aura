@@ -234,12 +234,12 @@ const SH={
  diamond:{n:'Diamond',d:'Cheekbones are the widest part, with a narrower forehead and chin. Texture on top and fullness at the chin balance you.'}};
 const SHK=Object.keys(SH);
 // population reference (MediaPipe ratios); calibrated on test portraits
-const REF={r:{m:1.20,s:0.07},f:{m:0.80,s:0.04},j:{m:0.81,s:0.04},a:{m:144,s:6},c:{m:0.50,s:0.05}};
+const REF={r:{m:1.205,s:0.04},f:{m:0.868,s:0.017},j:{m:0.795,s:0.028},a:{m:137,s:4},c:{m:0.69,s:0.03}};
 const PROTO={oval:[0.3,0,-0.3,0.2,-0.3],round:[-1.3,0.1,0.4,1.0,0.4],square:[-0.7,0.4,1.3,-1.2,0.8],oblong:[1.7,0,0,0,0],heart:[0.2,1.1,-1.1,0.3,-1.0],diamond:[0.2,-1.2,-0.9,0,-0.8]};
 function measure(L){const d=(a,b)=>dist(L[a],L[b]);const ang=(a,b,c)=>{const u={x:L[a].x-L[b].x,y:L[a].y-L[b].y},v={x:L[c].x-L[b].x,y:L[c].y-L[b].y};return Math.acos(clamp((u.x*v.x+u.y*v.y)/Math.hypot(u.x,u.y)/Math.hypot(v.x,v.y),-1,1))*180/Math.PI};
- const len=d(10,152),wc=d(234,454),wf=d(54,284),wj=d(172,397),wch=d(148,377);
+ const len=d(10,152),wc=d(234,454),wf=d(54,284),wj=d(172,397),wch=d(136,365);
  const dl=d(1,234),dr=d(1,454);
- return{r:len/wc,f:wf/wc,j:wj/wc,a:(ang(234,172,152)+ang(454,397,152))/2,c:wch/wj,yaw:(dl-dr)/(dl+dr),len,wc,wf,wj}}
+ return{r:len/wc,f:wf/wc,j:wj/wc,a:(ang(234,172,152)+ang(454,397,152))/2,c:wch/wc,yaw:(dl-dr)/(dl+dr),len,wc,wf,wj}}
 function classify(m){const z=[(m.r-REF.r.m)/REF.r.s,(m.f-REF.f.m)/REF.f.s,(m.j-REF.j.m)/REF.j.s,(m.a-REF.a.m)/REF.a.s,(m.c-REF.c.m)/REF.c.s];const W=[1.4,0.8,1,0.7,0.6];
  const sc={};let tot=0;for(const k of SHK){let e=0;PROTO[k].forEach((p,i)=>e+=W[i]*(z[i]-p)**2);sc[k]=Math.exp(-e/2.2);tot+=sc[k]}
  for(const k of SHK)sc[k]/=tot;const best=SHK.slice().sort((a,b)=>sc[b]-sc[a]);return{best:best[0],sc,z}}
@@ -277,7 +277,7 @@ const st={g:'M',img:null,L:null,F:null,m:null,cls:null,shape:null,hair:null,bear
 const base=document.createElement('canvas'),out=document.createElement('canvas'),view=$('#view');
 
 /* ---------- hair renderer ---------- */
-function hairPoly(F,L,S){const fo=i=>F.of(L[i]);const v10=fo(10).v,v152=fo(152).v,Lf=v152-v10;const vT=v10-.20*Lf,vc=v10+.18*Lf,bv=vc-vT,a=.54;
+function hairPoly(F,L,S){const fo=i=>F.of(L[i]);const v10=fo(10).v,v152=fo(152).v,Lf=v152-v10;const vT=v10-.25*Lf,vc=v10+.2*Lf,bv=vc-vT,a=.6;
  const R=rng(st.seed+7),P=[];const T=S.T;
  const hl=S.hl||0,up=(p,w)=>({x:p.x-F.ey.x*w*F.s,y:p.y-F.ey.y*w*F.s});
  const vBrow=(fo(105).v+fo(334).v)/2;
@@ -285,9 +285,9 @@ function hairPoly(F,L,S){const fo=i=>F.of(L[i]);const v10=fo(10).v,v152=fo(152).
  const HL=[356,389,251,284,332,297,338,10,109,67,103,54,21,162,127];
  let inner=[];
  if(S.fringe){const keepR=[356,389,251],keepL=[21,162,127];inner.push(...keepR.map(i=>L[i]));
-  const n=14;for(let k=0;k<=n;k++){const u=lerp(.40,-.40,k/n),au=Math.abs(u)/.4;let dep=S.fringe;
+  const n=24;for(let k=0;k<=n;k++){const u=lerp(.40,-.40,k/n),au=Math.abs(u)/.4;let dep=S.fringe;
    if(S.ft==='curtain')dep*=(.12+.88*Math.pow(au,1.1));else if(S.ft==='side')dep*=(.2+.8*(u+.4)/.8);
-   const vH=v10+.13*au*au,vF=vBrow-.05;let v=lerp(vH,vF,dep)+(R()-.5)*.025;if(S.ft==='straight')v+=u*.05;inner.push(F.to(u,v))}
+   const vH=v10+.13*au*au,vF=vBrow-.05;let v=lerp(vH,vF,dep)+(k%2?.03:-.012)*dep+(R()-.5)*.02;if(S.ft==='straight')v+=u*.05;inner.push(F.to(u,v))}
   inner.push(...keepL.map(i=>L[i]))}
  else inner=HL.map(i=>{const u=Math.abs(fo(i).u);return up(L[i],hl*clamp(1-u/.5,0,1))});
  const arc=(p0,p1)=>{const r=[];for(let ph=p0;p0<p1?ph<=p1+.01:ph>=p1-.01;ph+=p0<p1?4:-4){const q=ph*Math.PI/180,t=T(ph);r.push(F.to(Math.sin(q)*(a+t),vc-Math.cos(q)*(bv+t)))}return r};
@@ -334,21 +334,21 @@ function drawHair(ctx,F,L,S,col){const W=ctx.canvas.width,H=ctx.canvas.height,g=
  const sh=softMask(W,H,c=>{c.fillStyle='rgba(0,0,0,.55)';c.translate(F.ey.x*s*.025,F.ey.y*s*.025);c.fill(path)},10);
  ctx.save();ctx.globalAlpha=.55;ctx.globalCompositeOperation='multiply';ctx.drawImage(sh,0,0);ctx.restore();
  const C=document.createElement('canvas');C.width=W;C.height=H;const x=C.getContext('2d');
- x.save();x.clip(path);x.fillStyle=rgba(col,.78,1);x.fill(path);
+ x.save();x.clip(path);x.fillStyle=rgba(col,.68,1);x.fill(path);
  // strands
  const pts=g.P.map(p=>F.of(p));let u0=9,u1=-9,v0=9,v1=-9;pts.forEach(p=>{u0=Math.min(u0,p.u);u1=Math.max(u1,p.u);v0=Math.min(v0,p.v);v1=Math.max(v1,p.v)});
- const area=(u1-u0)*(v1-v0),N=Math.round(clamp(area*5200,1500,9000)),lw=Math.max(.7,s/300),step=.007;
+ const area=(u1-u0)*(v1-v0),N=Math.round(clamp(area*9000,2500,15000)),lw=Math.max(.6,s/430),step=.006;
  const pass=(n,fLo,fHi,aLo,aHi,lenK,wk,hiOnly)=>{for(let k=0;k<n;k++){let u=lerp(u0,u1,R()),v=lerp(v0,v1,R());const p=F.to(u,v);if(!x.isPointInPath(path,p.x,p.y))continue;
    if(hiOnly){const t=(v-g.vT)/(g.vc-g.vT+.3);if(R()>clamp(1.1-t,0,1)*(1-Math.abs(u)*1.2))continue}
    const len=S.len*lenK*(.55+R()*.9),ns=Math.max(3,Math.round(len/step));x.beginPath();let cu=u,cv=v;let q=F.to(cu,cv);x.moveTo(q.x,q.y);
    for(let i=0;i<ns;i++){const d=flowDir(S,cu,cv,g);cu+=d[0]*step+(R()-.5)*.002;cv+=d[1]*step;q=F.to(cu,cv);x.lineTo(q.x,q.y)}
    x.strokeStyle=rgba(col,lerp(fLo,fHi,R()),lerp(aLo,aHi,R()));x.lineWidth=lw*wk*(.6+R()*.8);x.stroke()}};
  x.lineCap='round';x.lineJoin='round';
- if(S.flow==='crew'){pass(N*1.2,.6,1.25,.5,.9,1,1)}else{pass(N,.55,1.2,.55,.95,1,1.1);pass(N*.5,.9,1.45,.35,.7,1,.9)}
- pass(N*.35,1.5,2.0,.18,.38,.9,.8,true);
+ if(S.flow==='crew'){pass(N*1.3,.55,1.3,.35,.8,1,1)}else{pass(N,.5,1.15,.35,.8,1,1.1);pass(N*.6,.85,1.4,.22,.55,1,.9)}
+ pass(N*.4,1.5,2.1,.12,.3,.9,.8,true);
  // depth shading
- x.globalCompositeOperation='multiply';x.lineWidth=s*.06;x.strokeStyle='rgba(0,0,0,.35)';x.stroke(path);
- const top=F.to(-.05,g.vT+.08),rg=x.createRadialGradient(top.x,top.y,s*.05,top.x,top.y,s*.9);rg.addColorStop(0,'rgba(255,255,255,1)');rg.addColorStop(1,'rgba(120,120,120,1)');x.fillStyle=rg;x.fill(path);
+ x.globalCompositeOperation='multiply';
+ const top=F.to(-.05,g.vT+.1),rg=x.createRadialGradient(top.x,top.y,s*.05,top.x,top.y,s*.95);rg.addColorStop(0,'rgba(255,255,255,1)');rg.addColorStop(1,'rgba(150,150,150,1)');x.fillStyle=rg;x.fill(path);
  x.restore();
  // fade at sides (skin fade)
  if(S.fade&&!S.long){const p0=F.to(0,g.vc-.06),p1=F.to(0,g.vc+.22);const fg=x.createLinearGradient(p0.x,p0.y,p1.x,p1.y);fg.addColorStop(0,'rgba(0,0,0,1)');fg.addColorStop(1,`rgba(0,0,0,${clamp(1-.6*S.fade,.15,1)})`);x.globalCompositeOperation='destination-in';x.fillStyle=fg;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over'}
@@ -365,11 +365,12 @@ function beardPoly(F,L,B){const fo=i=>F.of(L[i]),s=F.s,Cf=F.to(0,.08);
  const mR=L[291],mL=L[61],out=k=>F.dir(k,0);
  const mt=[lp(L[327],L[291],.35),lp(L[326],L[267],.3),lp(L[2],L[0],.3),lp(L[97],L[37],.3),lp(L[98],L[61],.35)];
  const add=(p,du,dv)=>({x:p.x+(F.ex.x*du+F.ey.x*dv)*s,y:p.y+(F.ex.y*du+F.ey.y*dv)*s});
- if(B.rg==='full'){const J=[234,93,132,58,172,136,150,149,176,148,152,377,400,378,379,365,397,288,361,323,454];
-  const P=J.map(i=>push(i,B.t,B.ext,B.pt));const sbR=lp(L[454],L[356],.45),sbL=lp(L[234],L[127],.45);const hi=B.hi||0;
-  const mcR=add(mR,.07,-.02-hi),mcL=add(mL,-.07,-.02-hi);
-  const cheek=(a,b)=>{const r=[];for(let k=1;k<5;k++){const t=k/5,p=lp(a,b,t);r.push(add(p,0,-(.035+hi)*Math.sin(Math.PI*t)))}return r};
-  P.push(sbR,...cheek(sbR,mcR),mcR,add(mR,.015,-.005),...mt,add(mL,-.015,-.005),mcL,...cheek(mcL,sbL),sbL);
+ if(B.rg==='full'){const J=[234,93,132,58,172,136,150,149,176,148,152,377,400,378,379,365,397,288,361,323,454];const hi=B.hi||0;
+  const inw=(p,k)=>{const dx=Cf.x-p.x,dy=Cf.y-p.y,n=Math.hypot(dx,dy);return{x:p.x+dx/n*k*s,y:p.y+dy/n*k*s}};
+  const tR=lp(L[454],L[356],.35),tL=lp(L[234],L[127],.35),cR=inw(L[323],.07),cL=inw(L[93],.07);
+  const mcR=add(mR,.06,-.03-hi),mcL=add(mL,-.06,-.03-hi);
+  const cheek=(p,q)=>{const r=[];for(let k=1;k<4;k++){const t=k/4;r.push(add(lp(p,q,t),0,(.012-hi)*Math.sin(Math.PI*t)))}return r};
+  const P=[tL,...J.map(i=>push(i,B.t,B.ext,B.pt)),tR,inw(tR,.05),add(cR,0,-hi),...cheek(add(cR,0,-hi),mcR),mcR,add(mR,.012,-.005),...mt,add(mL,-.012,-.005),mcL,...cheek(mcL,add(cL,0,-hi)),add(cL,0,-hi),inw(tL,.05)];
   return[P]}
  const chin=[149,176,148,152,377,400,378].map(i=>push(i,B.t,B.ext,0));
  if(B.rg==='circle'){return[[add(mR,.035,.0),...mt.map((p,i)=>i===2?p:p),add(mL,-.035,0),add(mL,-.05,.08),...chin,add(mR,.05,.08)].map(p=>p)]}
@@ -383,15 +384,16 @@ function drawBeard(ctx,F,L,B,col){if(!B||B.id==='none')return;const W=ctx.canvas
  const C=document.createElement('canvas');C.width=W;C.height=H;const x=C.getContext('2d');x.save();x.clip(path);
  let u0=9,u1=-9,v0=9,v1=-9;polys.flat().forEach(p=>{const f=F.of(p);u0=Math.min(u0,f.u);u1=Math.max(u1,f.u);v0=Math.min(v0,f.v);v1=Math.max(v1,f.v)});
  const area=(u1-u0)*(v1-v0),lw=Math.max(.6,s/360);x.lineCap='round';
- if(B.stub){const N=Math.round(area*26000);for(let k=0;k<N;k++){const u=lerp(u0,u1,R()),v=lerp(v0,v1,R()),p=F.to(u,v);x.fillStyle=rgba(col,.6+R()*.5,.25+R()*.4);x.fillRect(p.x,p.y,lw*(.8+R()),lw*(.8+R()))}}
- else{x.fillStyle=rgba(col,.8,B.dens);x.fill(path);const N=Math.round(area*9000);
+ if(B.stub){const N=Math.round(area*30000);for(let k=0;k<N;k++){const u=lerp(u0,u1,R()),v=lerp(v0,v1,R()),p=F.to(u,v);x.fillStyle=rgba(col,.6+R()*.5,.18+R()*.35);x.fillRect(p.x,p.y,lw*(.6+R()*.8),lw*(.6+R()*.8))}}
+ else{x.fillStyle=rgba(col,.85,.55*B.dens);x.fill(path);const N=Math.round(area*16000);const lw2=Math.max(.5,s/520);
   for(let k=0;k<N;k++){const u=lerp(u0,u1,R()),v=lerp(v0,v1,R()),p=F.to(u,v);if(!x.isPointInPath(path,p.x,p.y))continue;const mus=v<F.of(L[0]).v+.02&&Math.abs(u)<.3;
-   const d=mus?F.dir(Math.sign(u)*1,.6):F.dir(u*.7,1),n=Math.hypot(d.x,d.y),ln=B.len*s*(.5+R()*.8);
-   x.beginPath();x.moveTo(p.x,p.y);x.quadraticCurveTo(p.x+d.x/n*ln*.5+(R()-.5)*ln*.3,p.y+d.y/n*ln*.5,p.x+d.x/n*ln,p.y+d.y/n*ln);x.strokeStyle=rgba(col,.5+R()*.9,.35+R()*.5);x.lineWidth=lw*(.6+R()*.8);x.stroke()}}
+   const d=mus?F.dir(Math.sign(u)*1,.7):F.dir(u*.7,1),n=Math.hypot(d.x,d.y),ln=B.len*s*(.4+R()*.9);
+   x.beginPath();x.moveTo(p.x,p.y);x.quadraticCurveTo(p.x+d.x/n*ln*.5+(R()-.5)*ln*.4,p.y+d.y/n*ln*.5,p.x+d.x/n*ln,p.y+d.y/n*ln);x.strokeStyle=rgba(col,.45+R()*1,.3+R()*.5);x.lineWidth=lw2*(.6+R()*.9);x.stroke()}}
  x.restore();
  x.globalCompositeOperation='destination-out';x.fill(lips);
- const M=softMask(W,H,c=>{c.fillStyle='#000';c.fill(path)},B.stub?6:3);x.globalCompositeOperation='destination-in';x.drawImage(M,0,0);
- ctx.save();if(B.stub)ctx.globalCompositeOperation='multiply';ctx.drawImage(C,0,0);ctx.restore()}
+ const M=softMask(W,H,c=>{c.fillStyle='#000';c.fill(path)},B.stub?7:4);x.globalCompositeOperation='destination-in';x.drawImage(M,0,0);
+ ctx.save();ctx.globalCompositeOperation='multiply';ctx.drawImage(C,0,0);if(!B.stub){ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.4*B.dens;ctx.drawImage(C,0,0)}ctx.restore()}
+
 
 /* ---------- natural colour from eyebrows ---------- */
 function sampleColor(c,L){const x=c.getContext('2d',{willReadFrequently:true});const ids=[70,63,105,66,107,336,296,334,293,300];const px=[];
@@ -487,7 +489,7 @@ $('#btnSave').onclick=async()=>{if(!st.L)return;const W=out.width,H=out.height,b
 /* test hook: ?src=<image url> */
 const q=new URLSearchParams(location.search);if(q.get('g')==='f')setG('F');
 if(q.get('src')){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>analyse(im);im.onerror=()=>err('Could not load the test image.');im.src=q.get('src')}
-window.AI_STATE=st;
+window.AI_STATE=st;window.AI_R={render,HAIR_M,HAIR_F,BEARD};
 </script>
 </body>
 </html>
