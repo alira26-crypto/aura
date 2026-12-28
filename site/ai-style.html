@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228180029">
+<meta name="build" content="20261228181039">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -192,8 +192,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228180029"></script>
-<script src="config.js?v=20261228180029"></script>
+<script src="data.js?v=20261228181039"></script>
+<script src="config.js?v=20261228181039"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -300,7 +300,7 @@ function hairPoly(F,L,S){const fo=i=>F.of(L[i]);const v10=fo(10).v,v152=fo(152).
  // long
  const vBot=v152+S.bot,ph0=100,q0=ph0*Math.PI/180,side=a+T(ph0),vS=vc-Math.cos(q0)*(bv+T(ph0));
  const down=sg=>{const r=[];const n=10;for(let k=1;k<=n;k++){const t=k/n,v=lerp(vS,vBot,t);let u=side+S.flare*t*t+(S.wave?.025*Math.sin(t*9):0);r.push(F.to(sg*u,v))}return r};
- const tips=(sg)=>{const r=[];const n=7;for(let k=0;k<=n;k++){const t=k/n,u=lerp(side+S.flare,S.inU,t);r.push(F.to(sg*u,vBot+(R()-.5)*.05-.04*Math.sin(t*Math.PI)))}return r};
+ const tips=(sg)=>{const r=[];const n=16;for(let k=0;k<=n;k++){const t=k/n,u=lerp(side+S.flare,S.inU,t);r.push(F.to(sg*u,vBot+(k%2?.05:-.03)+(R()-.5)*.05-.06*Math.sin(t*Math.PI)))}return r};
  const ovR=[377,400,378,379,365,397,288,361,323,454].filter(i=>fo(i).v<vBot-.05),ovL=[234,93,132,58,172,136,150,149,176,148].filter(i=>fo(i).v<vBot-.05);
  const push=(i,k)=>{const p=L[i],u=fo(i);return F.to(u.u*(1+k),u.v)};
  const lt=down(-1).reverse();P.push(...lt,...arc(-ph0,ph0),...down(1),...tips(1));
