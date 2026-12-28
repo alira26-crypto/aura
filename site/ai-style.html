@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228232948">
+<meta name="build" content="20261228233157">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -228,8 +228,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228232948"></script>
-<script src="config.js?v=20261228232948"></script>
+<script src="data.js?v=20261228233157"></script>
+<script src="config.js?v=20261228233157"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -394,6 +394,7 @@ async function refData(id){if(REFC[id])return REFC[id];const im=new Image();im.c
  const seg=await segment(c),hair=new Float32Array(n),noseV=F.of(L[1]).v,cl=new Uint8Array(n).fill(3);
  if(seg)for(let y=0,i=0;y<H;y++){const sy=Math.min(seg.h-1,(y*seg.h/H)|0);for(let X=0;X<W;X++,i++){const k=seg.d[sy*seg.w+Math.min(seg.w-1,(X*seg.w/W)|0)];cl[i]=k;if(k!==1)continue;
   const dx=X-F.O.x,dy=y-F.O.y,u=(dx*F.ex.x+dy*F.ex.y)/F.s,v=(dx*F.ey.x+dy*F.ey.y)/F.s;if(v>noseV-.05&&Math.abs(u)<.52)continue;hair[i]=1}}
+ {const r=Math.max(2,Math.round(F.s/55)),hb=blurA(hair,W,H,r);for(let i=0;i<n;i++)hair[i]=hair[i]?clamp((hb[i]-.62)/.38,0,1):0}
  const zone=maskOf(W,H,c2=>{c2.fill(smooth(zoneBeard(L,F)));c2.globalCompositeOperation='destination-out';c2.fill(smooth(LIPI.map(i=>L[i])))},2);
  const sk=skinAt(d,W,H,L,[116,117,50,345,346,280],Math.max(2,Math.round(F.s/45))),sl=sk[0]+sk[1]+sk[2],beard=new Float32Array(n);
  for(let i=0;i<n;i++){if(zone[i]<.05||!(cl[i]===1||cl[i]===2||cl[i]===3))continue;const p=i*4,lo=d[p]+d[p+1]+d[p+2];beard[i]=zone[i]*Math.pow(clamp((sl-lo)/(.38*sl),0,1),.8)}
