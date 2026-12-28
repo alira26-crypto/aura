@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261229023258">
+<meta name="build" content="20261229025207">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -230,8 +230,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261229023258"></script>
-<script src="config.js?v=20261229023258"></script>
+<script src="data.js?v=20261229025207"></script>
+<script src="config.js?v=20261229025207"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -490,15 +490,16 @@ async function tryOn(hid,bid){const P=st.P,W=P.W,H=P.H,n=W*H,L=st.L,F=st.F;let x
  return out0}
 async function ensurePrep(){if(st.P)return;busy('Reading your hair…');const seg=await segment(base);prep(seg);busy('')}
 const TURNED=()=>!!(st.m&&Math.abs(st.m.yaw)>.2);
-async function applyTry(){if(!st.L)return;if(TURNED()){render();return}const h=st.tryH,b=st.tryB;if(!h&&(!b||b==='keep')){render();return}
+async function applyTry(){if(!st.L)return;if(TURNED()){st.tryH=null;if(st.tryB&&st.tryB!=='keep'&&st.tryB!=='clean')st.tryB='keep'}const h=st.tryH,b=st.tryB;if(!h&&(!b||b==='keep')){render();return}
  busy('Fitting the style to your photo…');try{await ensurePrep();const o=await tryOn(h,b);out.width=o.width;out.height=o.height;out.getContext('2d').putImageData(o,0,0);busy('');paint()}
  catch(e){console.error(e);busy('');err('This style photo could not be fitted. Please try another style.')}}
-function tryUI(){const tn=$('#tryTurn'),tw=$('#tryWrap');if(tn&&tw){const t=TURNED();tw.classList.toggle('tryoff',t);
-  tn.innerHTML=t?'<b>Please use a straight, front-facing photo for the try-on.</b><br>Your face is turned to the side, so a style cannot be fitted to it correctly. Look straight at the camera and take a new selfie. Your face shape and style suggestions below still work.':'';tn.style.display=t?'block':'none'}
+function tryUI(){const tn=$('#tryTurn');if(tn){const t=TURNED();
+  tn.innerHTML=t?'<b>Your face is turned to the side.</b> Clean shave works on this photo. Haircuts and beard styles are taken from straight-on photos, so they need a straight, front-facing selfie: look at the camera and take a new photo to try them.':'';tn.style.display=t?'block':'none'}
  const kind=st.g==='M'?'M':'F',mk=(el,list,cur,on)=>{el.innerHTML='';list.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='tst'+(it.id===cur?' on':'');
   b.innerHTML=it.id===''||it.id==='keep'||it.id==='clean'?`<span class="ic">${it.id===''?'💇':it.id==='keep'?'🧔':'🪒'}</span><small>${esc(it.n)}</small>`:`<img loading="lazy" src="${TIMG(it.id)}" alt=""><small>${esc(it.n)}</small>`;b.onclick=()=>on(it.id);el.appendChild(b)})};
  mk($('#tryH'),[{id:'',n:'My hair'}].concat(TRY[kind]).map(x=>x.id===''?{id:'',n:'My hair'}:x),st.tryH||'',id=>{st.tryH=id||null;tryUI();applyTry()});
- $('#tryBeardBox').style.display=st.g==='M'?'':'none';if(st.g==='M')mk($('#tryB'),TRY.B,st.tryB||'keep',id=>{st.tryB=id;tryUI();applyTry()})}
+ $('#tryBeardBox').style.display=st.g==='M'?'':'none';if(st.g==='M')mk($('#tryB'),TRY.B,st.tryB||'keep',id=>{st.tryB=id;tryUI();applyTry()});
+ if(TURNED())[...$('#tryH').children].slice(1).concat([...$('#tryB').children].slice(2)).forEach(b=>b.classList.add('tryoff'))}
 
 function render(){if(!st.L)return;out.width=base.width;out.height=base.height;out.getContext('2d').drawImage(base,0,0);paint()}
 function paint(){const W=base.width,H=base.height;view.width=W;view.height=H;const c=view.getContext('2d');c.drawImage(out,0,0);
