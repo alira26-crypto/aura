@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228230908">
+<meta name="build" content="20261228231113">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -228,8 +228,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228230908"></script>
-<script src="config.js?v=20261228230908"></script>
+<script src="data.js?v=20261228231113"></script>
+<script src="config.js?v=20261228231113"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -370,12 +370,12 @@ const TRY={
  M:[{id:'1619182597083-17bda72c1d56',n:'Textured Crop'},{id:'1506794778202-cad84cf45f1d',n:'Messy Quiff'},{id:'1500648767791-00dcc994a43e',n:'Side Swept'},
   {id:'1618049049816-43a00d5b0c3d',n:'Mid Fade Quiff'},{id:'1676321976828-dde42b35ba52',n:'Slick Side Part'},{id:'1569320365468-716af5e06637',n:'Classic Short'},
   {id:'1723516138229-e9e9904d67ac',n:'Neat Short Cut'},{id:'1771926011363-e60deb02522e',n:'Short Fringe'},{id:'1600364768707-1385e68a48f6',n:'Medium Textured'},
-  {id:'1521572267360-ee0c2909d518',n:'Medium Wavy'},{id:'1645857195444-2064b4ecabf3',n:'Crew Buzz'},{id:'1645857196258-0cfa436b38db',n:'Buzz Cut'}],
+{id:'1645857195444-2064b4ecabf3',n:'Crew Buzz'},{id:'1645857196258-0cfa436b38db',n:'Buzz Cut'}],
  F:[{id:'1562750270-45948cdeb8e8',n:'Long Layers'},{id:'1570015652016-f4d63e51b2c5',n:'Curtain Bangs'},{id:'1628292179199-137f784ba047',n:'Blunt Fringe'},
   {id:'1608877607386-8698047d65a9',n:'Classic Bob'},{id:'1623156216293-022158290ebf',n:'Lob'},{id:'1674867688577-0ba3be4b7773',n:'Pixie'},
   {id:'1535295972055-1c762f4483e5',n:'Curls'},{id:'1565906353471-db6555b67554',n:'Bun'},{id:'1591844753520-3655caa8576d',n:'Long Straight'}],
  B:[{id:'keep',n:'My beard'},{id:'clean',n:'Clean shave'},{id:'1500648767791-00dcc994a43e',n:'Light Stubble'},{id:'1619182597083-17bda72c1d56',n:'Stubble'},
-  {id:'1506794778202-cad84cf45f1d',n:'Short Beard'},{id:'1618049049816-43a00d5b0c3d',n:'Short Boxed'},{id:'1521572267360-ee0c2909d518',n:'Beard + Moustache'},
+  {id:'1506794778202-cad84cf45f1d',n:'Short Beard'},{id:'1618049049816-43a00d5b0c3d',n:'Short Boxed'},
   {id:'1600364768707-1385e68a48f6',n:'Full Beard'},{id:'1629189784191-9afdcbcb0398',n:'Thick Full Beard'},{id:'1507003211169-0a1dd7228f2d',n:'Classic Beard'}]};
 const TIMG=id=>`https://images.unsplash.com/photo-${id}?w=160&h=160&fit=crop&crop=faces&auto=format&q=60`;
 const REFC={};
@@ -430,7 +430,9 @@ async function tryOn(hid,bid){const P=st.P,W=P.W,H=P.H,n=W*H,L=st.L,F=st.F;let x
  if(hid){const R=await refData(hid);const box=[Math.max(0,x0-fw*.9|0),Math.max(0,y0-fh*1.0|0),Math.min(W,x1+fw*.9|0),Math.min(H,y1+fh*(st.g==='F'?1.6:.4)|0)],lay=warpRef(R,'hair',box);
   if(P.hair){// remove the client's own hair where the new style has none, filling from the real background / skin around it
    const A=new Float32Array(n);for(let y=0;y<lay.h;y++)for(let x=0;x<lay.w;x++){const X=lay.x0+x,Y=lay.y0+y;A[Y*W+X]=lay.a[y*lay.w+x]}
-   const rem=new Uint8Array(n),known=new Uint8Array(n),noseV=F.of(L[1]).v;for(let i=0;i<n;i++){if(P.hair[i]&&A[i]<.35&&P.oval[i]<.3&&!(P.V[i]>noseV-.05&&Math.abs(P.U[i])<.52))rem[i]=1;else if(!P.hair[i])known[i]=1}
+   const rem=new Uint8Array(n),known=new Uint8Array(n),noseV=F.of(L[1]).v,v10=F.of(L[10]).v,Lf=F.of(L[152]).v-v10,vc=v10+.2*Lf,bv=.45*Lf,sa=.6;
+   for(let i=0;i<n;i++){const u=P.U[i],v=P.V[i],inSkull=(u/sa)**2+((v-vc)/bv)**2<1.08||(v>vc&&Math.abs(u)<sa);
+    if(P.hair[i]&&A[i]<.35&&!inSkull&&P.oval[i]<.3&&!(v>noseV-.05&&Math.abs(u)<.52))rem[i]=1;else if(!P.hair[i])known[i]=1}
    const fl=pushPull(d,W,H,known),rb=blurA(Float32Array.from(rem),W,H,2);for(let i=0;i<n;i++){const r=rb[i];if(r<=.02)continue;const p=i*4;for(let c=0;c<3;c++)d[p+c]=d[p+c]+(fl[p+c]-d[p+c])*Math.min(1,r*1.3)}}
   composite(d,W,lay,R.hs,st.keepCol?null:us)}
  return out0}
