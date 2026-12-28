@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228225556">
+<meta name="build" content="20261228230908">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -99,6 +99,11 @@ h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold
 .looks{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:560px){.looks{grid-template-columns:1fr 1fr;gap:9px}}
 .look img{width:calc(100% + 30px);margin:-14px -15px 4px;display:block;border-radius:15px 15px 0 0;aspect-ratio:auto;background:#000}
+.tstrip{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.tst{flex:none;width:78px;background:none;border:0;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font-family:inherit}
+.tst img,.tst .ic{width:66px;height:66px;border-radius:50%;object-fit:cover;border:2px solid var(--line);background:#1d1813;display:flex;align-items:center;justify-content:center;font-size:28px}
+.tst.on img,.tst.on .ic{border-color:var(--gold);box-shadow:0 0 0 3px #f5a62355}.tst small{font-size:11.5px;line-height:1.2;text-align:center;color:var(--cream)}
+.kc{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mut);margin-top:4px;cursor:pointer}.kc input{accent-color:#f5a623}
 .look .fit{font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;justify-self:start}.look .fit.ok{background:#1f3a22;color:#9be3a3}.look .fit.wait{background:#3a2e14;color:#ffd28a}
 .look .why{font-size:13px;color:var(--cream)}.look img{aspect-ratio:4/5;object-fit:cover}
 .chg{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:4px}.chg li{font-size:12.5px;line-height:1.4;color:var(--cream)}.chg li b{color:var(--gold2)}.chg li.no{color:var(--mut)}.chg li.no b{color:var(--mut)}
@@ -177,6 +182,7 @@ footer a{color:var(--gold2)}
   </div>
   <div class="vbar">
    
+   <button class="bb" id="btnCmp" aria-pressed="false">⇆ Before / After</button>
    <div class="sp"></div>
    <button class="bb" id="btnNew">↺ New photo</button>
   </div>
@@ -193,8 +199,13 @@ footer a{color:var(--gold2)}
    <div class="k" style="margin-top:14px">Not quite right? Pick your shape:</div>
    <div class="chips" id="shChips"></div>
   </div>
-  <h3 id="hHair">Haircuts for you</h3>
-  <p class="sub">Real photos of each style, ranked for your face. <b>✓</b> = can be cut from your hair today. <b>⏳</b> = needs a little more length first. Tap one to choose it.</p>
+  <h3>Try styles on your photo</h3>
+  <p class="sub">Tap a style: real hair from the style photo is fitted to your own head and face so you can see it on you. Best with a straight, well-lit selfie. Your eyes, nose and lips are never changed.</p>
+  <div class="k2">Haircuts</div><div class="tstrip" id="tryH"></div>
+  <div id="tryBeardBox"><div class="k2" style="margin-top:12px">Beard (khat)</div><div class="tstrip" id="tryB"></div></div>
+  <label class="kc"><input type="checkbox" id="keepCol"> Keep the style's own hair colour</label>
+  <h3 id="hHair">More ideas</h3>
+  <p class="sub">Suggestions: real photos of each style, ranked for your face. <b>✓</b> = can be cut from your hair today. <b>⏳</b> = needs a little more length first. Tap one to choose it.</p>
   <div class="looks" id="hairG"></div>
   <button class="bb" id="moreH" style="margin-top:10px">Show all styles</button>
   <div id="beardSec"><h3>Beard styles for you</h3><div class="looks" id="beardG"></div></div>
@@ -217,8 +228,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228225556"></script>
-<script src="config.js?v=20261228225556"></script>
+<script src="data.js?v=20261228230908"></script>
+<script src="config.js?v=20261228230908"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -353,6 +364,85 @@ function fillField(a){const{W,H,px,skinK}=st.P,s=px.data,c=document.createElemen
  const lv=[c];let w=W,h=H;while(w>4&&h>4&&lv.length<10){w=Math.max(1,w>>1);h=Math.max(1,h>>1);const q=document.createElement('canvas');q.width=w;q.height=h;const qx=q.getContext('2d');qx.imageSmoothingEnabled=true;qx.imageSmoothingQuality='medium';qx.drawImage(lv[lv.length-1],0,0,w,h);lv.push(q)}
  for(let k=lv.length-2;k>=0;k--){const t=lv[k].getContext('2d');t.globalCompositeOperation='destination-over';t.imageSmoothingEnabled=true;t.imageSmoothingQuality='high';t.drawImage(lv[k+1],0,0,lv[k].width,lv[k].height)}
  return x.getImageData(0,0,W,H).data}
+
+/* ---------- FREE STYLE TRY-ON: real hair / beard taken from a style photo and fitted to the client's head ---------- */
+const TRY={
+ M:[{id:'1619182597083-17bda72c1d56',n:'Textured Crop'},{id:'1506794778202-cad84cf45f1d',n:'Messy Quiff'},{id:'1500648767791-00dcc994a43e',n:'Side Swept'},
+  {id:'1618049049816-43a00d5b0c3d',n:'Mid Fade Quiff'},{id:'1676321976828-dde42b35ba52',n:'Slick Side Part'},{id:'1569320365468-716af5e06637',n:'Classic Short'},
+  {id:'1723516138229-e9e9904d67ac',n:'Neat Short Cut'},{id:'1771926011363-e60deb02522e',n:'Short Fringe'},{id:'1600364768707-1385e68a48f6',n:'Medium Textured'},
+  {id:'1521572267360-ee0c2909d518',n:'Medium Wavy'},{id:'1645857195444-2064b4ecabf3',n:'Crew Buzz'},{id:'1645857196258-0cfa436b38db',n:'Buzz Cut'}],
+ F:[{id:'1562750270-45948cdeb8e8',n:'Long Layers'},{id:'1570015652016-f4d63e51b2c5',n:'Curtain Bangs'},{id:'1628292179199-137f784ba047',n:'Blunt Fringe'},
+  {id:'1608877607386-8698047d65a9',n:'Classic Bob'},{id:'1623156216293-022158290ebf',n:'Lob'},{id:'1674867688577-0ba3be4b7773',n:'Pixie'},
+  {id:'1535295972055-1c762f4483e5',n:'Curls'},{id:'1565906353471-db6555b67554',n:'Bun'},{id:'1591844753520-3655caa8576d',n:'Long Straight'}],
+ B:[{id:'keep',n:'My beard'},{id:'clean',n:'Clean shave'},{id:'1500648767791-00dcc994a43e',n:'Light Stubble'},{id:'1619182597083-17bda72c1d56',n:'Stubble'},
+  {id:'1506794778202-cad84cf45f1d',n:'Short Beard'},{id:'1618049049816-43a00d5b0c3d',n:'Short Boxed'},{id:'1521572267360-ee0c2909d518',n:'Beard + Moustache'},
+  {id:'1600364768707-1385e68a48f6',n:'Full Beard'},{id:'1629189784191-9afdcbcb0398',n:'Thick Full Beard'},{id:'1507003211169-0a1dd7228f2d',n:'Classic Beard'}]};
+const TIMG=id=>`https://images.unsplash.com/photo-${id}?w=160&h=160&fit=crop&crop=faces&auto=format&q=60`;
+const REFC={};
+const CP=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109,33,133,362,263,1,61,291,0,17,168];
+function zoneBeard(L,F){const fo=i=>F.of(L[i]),Cf=F.to(0,.08),add=(p,du,dv)=>({x:p.x+(F.ex.x*du+F.ey.x*dv)*F.s,y:p.y+(F.ex.y*du+F.ey.y*dv)*F.s});
+ const push=(i,t,e)=>{const p=L[i],dx=p.x-Cf.x,dy=p.y-Cf.y,nn=Math.hypot(dx,dy),w=clamp(1-Math.abs(fo(i).u)/.38,0,1);return{x:p.x+dx/nn*t*F.s+F.ey.x*e*w*F.s,y:p.y+dy/nn*t*F.s+F.ey.y*e*w*F.s}};
+ const J=[234,93,132,58,172,136,150,149,176,148,152,377,400,378,379,365,397,288,361,323,454],mR=L[291],mL=L[61];
+ const mt=[lp(L[327],L[291],.2),lp(L[326],L[267],.15),lp(L[2],L[0],.15),lp(L[97],L[37],.15),lp(L[98],L[61],.2)];
+ return[lp(L[234],L[127],.3),...J.map(i=>push(i,.07,.22)),lp(L[454],L[356],.3),add(L[454],-.06,.02),add(L[323],-.08,0),add(mR,.07,-.05),add(mR,.02,-.02),...mt,add(mL,-.02,-.02),add(mL,-.07,-.05),add(L[93],.08,0),add(L[234],.06,.02)]}
+const LIPI=[61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146];
+async function refData(id){if(REFC[id])return REFC[id];const im=new Image();im.crossOrigin='anonymous';im.src=`https://images.unsplash.com/photo-${id}?w=700&auto=format&q=80`;await im.decode();
+ const W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
+ const lm=await detect(c);if(!lm)throw new Error('no face in style photo');const L=lm.map(p=>({x:p.x*W,y:p.y*H})),F=frame(L),px=x.getImageData(0,0,W,H),d=px.data,n=W*H;
+ const seg=await segment(c),hair=new Float32Array(n),noseV=F.of(L[1]).v;
+ if(seg)for(let y=0,i=0;y<H;y++){const sy=Math.min(seg.h-1,(y*seg.h/H)|0);for(let X=0;X<W;X++,i++){if(seg.d[sy*seg.w+Math.min(seg.w-1,(X*seg.w/W)|0)]!==1)continue;
+  const dx=X-F.O.x,dy=y-F.O.y,u=(dx*F.ex.x+dy*F.ex.y)/F.s,v=(dx*F.ey.x+dy*F.ey.y)/F.s;if(v>noseV-.05&&Math.abs(u)<.52)continue;hair[i]=1}}
+ const zone=maskOf(W,H,c2=>{c2.fill(smooth(zoneBeard(L,F)));c2.globalCompositeOperation='destination-out';c2.fill(smooth(LIPI.map(i=>L[i])))},2);
+ const sk=skinAt(d,W,H,L,[116,117,50,345,346,280],Math.max(2,Math.round(F.s/45))),sl=sk[0]+sk[1]+sk[2],beard=new Float32Array(n);
+ for(let i=0;i<n;i++){if(zone[i]<.05)continue;const p=i*4,lo=d[p]+d[p+1]+d[p+2];beard[i]=zone[i]*Math.pow(clamp((sl-lo)/(.38*sl),0,1),.8)}
+ const st2=(m)=>{let s=[0,0,0],q=[0,0,0],k=0;for(let i=0;i<n;i+=3){if(m[i]<.6)continue;const p=i*4;for(let c3=0;c3<3;c3++){s[c3]+=d[p+c3];q[c3]+=d[p+c3]*d[p+c3]}k++}
+  if(k<30)return null;return s.map((v,j)=>({m:v/k,s:Math.sqrt(Math.max(1,q[j]/k-(v/k)**2))}))};
+ return REFC[id]={W,H,d,L,F,hair,beard,hs:st2(hair),bs:st2(beard),yaw:measure(L).yaw}}
+function tps(src,dst,lam){const n=src.length,N=n+3,cx=src.reduce((a,p)=>a+p.x,0)/n,cy=src.reduce((a,p)=>a+p.y,0)/n,sc=Math.max(...src.map(p=>Math.hypot(p.x-cx,p.y-cy)))||1;
+ const S=src.map(p=>({x:(p.x-cx)/sc,y:(p.y-cy)/sc})),U=r=>r<1e-12?0:r*Math.log(r),A=[];
+ for(let i=0;i<N;i++)A.push(new Float64Array(N+2));
+ for(let i=0;i<n;i++){for(let j=0;j<n;j++)A[i][j]=U((S[i].x-S[j].x)**2+(S[i].y-S[j].y)**2)+(i===j?lam:0);A[i][n]=1;A[i][n+1]=S[i].x;A[i][n+2]=S[i].y;A[n][i]=1;A[n+1][i]=S[i].x;A[n+2][i]=S[i].y;A[i][N]=dst[i].x;A[i][N+1]=dst[i].y}
+ for(let k=0;k<N;k++){let p=k;for(let i=k+1;i<N;i++)if(Math.abs(A[i][k])>Math.abs(A[p][k]))p=i;[A[k],A[p]]=[A[p],A[k]];const v=A[k][k]||1e-12;for(let i=k+1;i<N;i++){const f=A[i][k]/v;if(!f)continue;for(let j=k;j<N+2;j++)A[i][j]-=f*A[k][j]}}
+ const wx=new Float64Array(N),wy=new Float64Array(N);for(let i=N-1;i>=0;i--){let sx=A[i][N],sy=A[i][N+1];for(let j=i+1;j<N;j++){sx-=A[i][j]*wx[j];sy-=A[i][j]*wy[j]}wx[i]=sx/(A[i][i]||1e-12);wy[i]=sy/(A[i][i]||1e-12)}
+ return(x,y)=>{const X=(x-cx)/sc,Y=(y-cy)/sc;let rx=wx[n]+wx[n+1]*X+wx[n+2]*Y,ry=wy[n]+wy[n+1]*X+wy[n+2]*Y;for(let i=0;i<n;i++){const u=U((X-S[i].x)**2+(Y-S[i].y)**2);rx+=wx[i]*u;ry+=wy[i]*u}return[rx,ry]}}
+function blurA(a,W,H,r){if(r<1)return a;const t=new Float32Array(a.length),o=new Float32Array(a.length);
+ for(let y=0;y<H;y++){let s=0;for(let x=-r;x<=r;x++)s+=a[y*W+clamp(x,0,W-1)];for(let x=0;x<W;x++){t[y*W+x]=s/(2*r+1);s+=a[y*W+clamp(x+r+1,0,W-1)]-a[y*W+clamp(x-r,0,W-1)]}}
+ for(let x=0;x<W;x++){let s=0;for(let y=-r;y<=r;y++)s+=t[clamp(y,0,H-1)*W+x];for(let y=0;y<H;y++){o[y*W+x]=s/(2*r+1);s+=t[clamp(y+r+1,0,H-1)*W+x]-t[clamp(y-r,0,H-1)*W+x]}}return o}
+// warp a reference layer (colour + alpha) onto the client's photo; returns {x0,y0,w,h,rgb,a}
+function warpRef(R,which,box){const L=st.L,map=tps(CP.map(i=>L[i]),CP.map(i=>R.L[i]),.002),[x0,y0,x1,y1]=box,w=x1-x0,h=y1-y0,g=8,gw=Math.ceil(w/g)+1,gh=Math.ceil(h/g)+1,G=new Float32Array(gw*gh*2);
+ for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const m=map(x0+i*g,y0+j*g);G[(j*gw+i)*2]=m[0];G[(j*gw+i)*2+1]=m[1]}
+ const src=which==='hair'?R.hair:R.beard,rgb=new Float32Array(w*h*3),a=new Float32Array(w*h);
+ for(let y=0;y<h;y++){const gy=y/g,j=Math.min(gh-2,gy|0),fy=gy-j;for(let x=0;x<w;x++){const gx=x/g,i=Math.min(gw-2,gx|0),fx=gx-i,k=(j*gw+i)*2,k2=k+gw*2;
+  const rx=(G[k]*(1-fx)+G[k+2]*fx)*(1-fy)+(G[k2]*(1-fx)+G[k2+2]*fx)*fy,ry=(G[k+1]*(1-fx)+G[k+3]*fx)*(1-fy)+(G[k2+1]*(1-fx)+G[k2+3]*fx)*fy,X=rx|0,Y=ry|0;
+  if(X<0||Y<0||X>=R.W-1||Y>=R.H-1)continue;const q=Y*R.W+X,al=src[q];if(al<=0)continue;const o=y*w+x,p=q*4;a[o]=al;rgb[o*3]=R.d[p];rgb[o*3+1]=R.d[p+1];rgb[o*3+2]=R.d[p+2]}}
+ return{x0,y0,w,h,rgb,a:blurA(a,w,h,2)}}
+function userStats(){const P=st.P,d=P.px.data,n=P.W*P.H;let s=[0,0,0],q=[0,0,0],k=0;if(P.hair)for(let i=0;i<n;i+=2){if(!P.hair[i]||P.V[i]>P.g.vEar)continue;const p=i*4;for(let c=0;c<3;c++){s[c]+=d[p+c];q[c]+=d[p+c]*d[p+c]}k++}
+ if(k<200){const c=skinAt(d,P.W,P.H,st.L,[70,63,105,66,107,336,296,334,293,300],2).map(v=>v*.55);return c.map(m=>({m,s:18}))}return s.map((v,j)=>({m:v/k,s:Math.sqrt(Math.max(1,q[j]/k-(v/k)**2))}))}
+function composite(dst,W,layer,from,to,keep){const{x0,y0,w,h,rgb,a}=layer;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const o=y*w+x,al=a[o]*(keep?1:1);if(al<=.01)continue;const X=x0+x,Y=y0+y;if(X<0||Y<0||X>=W)continue;const p=(Y*W+X)*4,pr=st.P.protect[Y*W+X];const A2=al*(1-pr);if(A2<=.01)continue;
+  for(let c=0;c<3;c++){let v=rgb[o*3+c];if(from&&to)v=(v-from[c].m)/from[c].s*Math.max(to[c].s,from[c].s*.7)+to[c].m;dst[p+c]=dst[p+c]+(clamp(v,0,255)-dst[p+c])*A2}}}
+function pushPull(d,W,H,known){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true}),im=x.createImageData(W,H),o=im.data;
+ for(let i=0;i<W*H;i++){const p=i*4;o[p]=d[p];o[p+1]=d[p+1];o[p+2]=d[p+2];o[p+3]=known[i]?255:0}x.putImageData(im,0,0);
+ const lv=[c];let w=W,h=H;while(w>4&&h>4&&lv.length<10){w=Math.max(1,w>>1);h=Math.max(1,h>>1);const q=document.createElement('canvas');q.width=w;q.height=h;const qx=q.getContext('2d');qx.imageSmoothingEnabled=true;qx.drawImage(lv[lv.length-1],0,0,w,h);lv.push(q)}
+ for(let k=lv.length-2;k>=0;k--){const t=lv[k].getContext('2d');t.globalCompositeOperation='destination-over';t.imageSmoothingEnabled=true;t.drawImage(lv[k+1],0,0,lv[k].width,lv[k].height)}return x.getImageData(0,0,W,H).data}
+async function tryOn(hid,bid){const P=st.P,W=P.W,H=P.H,n=W*H,L=st.L,F=st.F;let x0=1e9,x1=0,y0=1e9,y1=0;L.forEach(p=>{x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)});const fw=x1-x0,fh=y1-y0;
+ const out0=(bid&&bid!=='keep')?lookData('keep','shave'):new ImageData(new Uint8ClampedArray(P.px.data),W,H),d=out0.data,us=userStats();
+ if(bid&&bid!=='keep'&&bid!=='clean'){const R=await refData(bid);const box=[Math.max(0,x0-fw*.2|0),Math.max(0,y0+fh*.3|0),Math.min(W,x1+fw*.2|0),Math.min(H,y1+fh*.45|0)];composite(d,W,warpRef(R,'beard',box),R.bs,us)}
+ if(hid){const R=await refData(hid);const box=[Math.max(0,x0-fw*.9|0),Math.max(0,y0-fh*1.0|0),Math.min(W,x1+fw*.9|0),Math.min(H,y1+fh*(st.g==='F'?1.6:.4)|0)],lay=warpRef(R,'hair',box);
+  if(P.hair){// remove the client's own hair where the new style has none, filling from the real background / skin around it
+   const A=new Float32Array(n);for(let y=0;y<lay.h;y++)for(let x=0;x<lay.w;x++){const X=lay.x0+x,Y=lay.y0+y;A[Y*W+X]=lay.a[y*lay.w+x]}
+   const rem=new Uint8Array(n),known=new Uint8Array(n),noseV=F.of(L[1]).v;for(let i=0;i<n;i++){if(P.hair[i]&&A[i]<.35&&P.oval[i]<.3&&!(P.V[i]>noseV-.05&&Math.abs(P.U[i])<.52))rem[i]=1;else if(!P.hair[i])known[i]=1}
+   const fl=pushPull(d,W,H,known),rb=blurA(Float32Array.from(rem),W,H,2);for(let i=0;i<n;i++){const r=rb[i];if(r<=.02)continue;const p=i*4;for(let c=0;c<3;c++)d[p+c]=d[p+c]+(fl[p+c]-d[p+c])*Math.min(1,r*1.3)}}
+  composite(d,W,lay,R.hs,st.keepCol?null:us)}
+ return out0}
+async function ensurePrep(){if(st.P)return;busy('Reading your hair…');const seg=await segment(base);prep(seg);busy('')}
+async function applyTry(){if(!st.L)return;const h=st.tryH,b=st.tryB;if(!h&&(!b||b==='keep')){render();return}
+ busy('Fitting the style to your photo…');try{await ensurePrep();const o=await tryOn(h,b);out.width=o.width;out.height=o.height;out.getContext('2d').putImageData(o,0,0);busy('');paint()}
+ catch(e){console.error(e);busy('');err('This style photo could not be fitted. Please try another style.')}}
+function tryUI(){const kind=st.g==='M'?'M':'F',mk=(el,list,cur,on)=>{el.innerHTML='';list.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='tst'+(it.id===cur?' on':'');
+  b.innerHTML=it.id===''||it.id==='keep'||it.id==='clean'?`<span class="ic">${it.id===''?'💇':it.id==='keep'?'🧔':'🪒'}</span><small>${esc(it.n)}</small>`:`<img loading="lazy" src="${TIMG(it.id)}" alt=""><small>${esc(it.n)}</small>`;b.onclick=()=>on(it.id);el.appendChild(b)})};
+ mk($('#tryH'),[{id:'',n:'My hair'}].concat(TRY[kind]).map(x=>x.id===''?{id:'',n:'My hair'}:x),st.tryH||'',id=>{st.tryH=id||null;tryUI();applyTry()});
+ $('#tryBeardBox').style.display=st.g==='M'?'':'none';if(st.g==='M')mk($('#tryB'),TRY.B,st.tryB||'keep',id=>{st.tryB=id;tryUI();applyTry()})}
+
 function render(){if(!st.L)return;out.width=base.width;out.height=base.height;out.getContext('2d').drawImage(base,0,0);paint()}
 function paint(){const W=base.width,H=base.height;view.width=W;view.height=H;const c=view.getContext('2d');c.drawImage(out,0,0);
  if(st.cmp){const x=W*st.split;c.save();c.beginPath();c.rect(0,0,x,H);c.clip();c.drawImage(base,0,0);c.restore();$('#split').style.left=(st.split*100)+'%'}}
@@ -400,16 +490,16 @@ function grid(el,kind,limit,sel,on){el.innerHTML='';ranked(kind).slice(0,limit).
   b.onclick=()=>on(it.id);el.appendChild(b)})}
 function pick(){const h=ranked(st.g==='M'?'M':'F'),bd=ranked('B');st.selH=(h.find(x=>!x.a||x.a.now)||h[0]).it.id;st.selB=st.g==='M'?(bd.find(x=>!x.a||x.a.now)||bd[0]).it.id:'';ui();render()}
 function setG(g){st.g=g;$('#gM').classList.toggle('on',g==='M');$('#gF').classList.toggle('on',g==='F');$('#gM').setAttribute('aria-selected',g==='M');$('#gF').setAttribute('aria-selected',g==='F');
- if(st.L)(async()=>{if(st.ai&&st.ai.g!==g&&await aiRun()&&st.ai.shape)st.shape=st.ai.shape;pick()})()}
+ if(st.L)(async()=>{st.tryH=null;st.tryB='keep';if(st.ai&&st.ai.g!==g&&await aiRun()&&st.ai.shape)st.shape=st.ai.shape;pick()})()}
 $('#gM').onclick=()=>setG('M');$('#gF').onclick=()=>setG('F');
-function ui(){const s=SH[st.shape],A2=st.ai&&st.ai.g===st.g?st.ai:null;$('#shName').textContent=s.n;$('#shDesc').textContent=A2&&A2.summary||s.d;
+function ui(){tryUI();const s=SH[st.shape],A2=st.ai&&st.ai.g===st.g?st.ai:null;$('#shName').textContent=s.n;$('#shDesc').textContent=A2&&A2.summary||s.d;
  const pc=st.cls?Math.round(st.cls.sc[st.shape]*100):0;$('#shConf').innerHTML=A2&&A2.shape===st.shape?`Gemini AI ${A2.conf||''}${A2.conf?'%':''} <span class="aib">Advanced</span>`:st.cls&&st.shape===st.cls.best?`AI match ${pc}%`:'set by you';
  const hn=A2?[A2.coverage?A2.coverage+'% coverage':'',A2.hairLen,A2.cut].filter(Boolean).join(' · '):'';
  const D=A2?[['Forehead',A2.forehead],['Cheekbones',A2.cheekbones],['Jaw',A2.jaw],['Chin',A2.chin],['Hair now',hn],st.g==='M'?['Beard now',A2.beardNow]:null].filter(x=>x&&x[1]):[];
  $('#det').hidden=!D.length;$('#det').innerHTML=D.map(([k,v])=>`<div><small>${k}</small>${esc(v)}</div>`).join('');
  const T=A2&&A2.tips||[];$('#tips').hidden=!T.length;$('#tips').innerHTML=T.map(t=>`<li>${esc(t)}</li>`).join('');
  $('#shChips').innerHTML='';SHK.forEach(k=>{const b=document.createElement('button');b.className='chip'+(k===st.shape?' on':'');b.textContent=SH[k].n;b.onclick=()=>{st.shape=k;ui()};$('#shChips').appendChild(b)});
- const kind=st.g==='M'?'M':'F';$('#hHair').textContent=st.g==='M'?'Haircuts for you':'Hairstyles for you';
+ const kind=st.g==='M'?'M':'F';$('#hHair').textContent='More ideas: real photos of styles for you';
  grid($('#hairG'),kind,st.allH?99:8,st.selH,id=>{st.selH=id;ui()});$('#moreH').style.display=CAT[kind].length>8&&!st.allH?'':'none';
  $('#beardSec').style.display=st.g==='M'?'':'none';if(st.g==='M')grid($('#beardG'),'B',99,st.selB,id=>{st.selB=id;ui()});
  const hn2=(CAT[kind].find(x=>x.id===st.selH)||{}).n||'',bn=st.g==='M'?(CAT.B.find(x=>x.id===st.selB)||{}).n:'';
@@ -441,7 +531,7 @@ async function analyse(img){err('');const MAX=1100;let w=img.naturalWidth||img.v
  $('#warn').innerHTML=wn.join('<br>');$('#warn').style.display=wn.length?'block':'none';
  st.ai=null;await new Promise(r=>setTimeout(r,500));
  if(await aiRun()){if(st.ai.shape)st.shape=st.ai.shape}else if(st.aiOn&&$('#adv').checked){const w2=$('#warn');w2.innerHTML+=(w2.innerHTML?'<br>':'')+'Advanced AI is busy right now, so these looks use on-device AI.';w2.style.display='block'}
- st.allH=false;pick();
+ st.allH=false;st.P=null;st.tryH=null;st.tryB='keep';pick();
  if(innerWidth<900)setTimeout(()=>$('.shape').scrollIntoView({behavior:'smooth',block:'start'}),900)}
 function back(){$('#work').classList.remove('on');$('#intro').style.display='';st.L=null}
 function loadFile(f){if(!f)return;if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)){err('Please choose a photo (JPG or PNG).');return}
@@ -483,7 +573,8 @@ if(window.AURA_API)fetch(window.AURA_API+(window.AURA_API.includes('?')?'&':'?')
 /* test hook: ?src=<image url> */
 const q=new URLSearchParams(location.search);if(q.get('g')==='f')setG('F');
 if(q.get('src')){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>analyse(im);im.onerror=()=>err('Could not load the test image.');im.src=q.get('src')}
-window.AI_STATE=st;window.AI_R={render,analyse,applyLook,pick};
+$('#keepCol').onchange=e=>{st.keepCol=e.target.checked;applyTry()};
+window.AI_STATE=st;window.AI_R={render,analyse,applyLook,pick,applyTry,refData,tryOn,ensurePrep};
 </script>
 </body>
 </html>
