@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261229025207">
+<meta name="build" content="20261229032620">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -230,8 +230,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261229025207"></script>
-<script src="config.js?v=20261229025207"></script>
+<script src="data.js?v=20261229032620"></script>
+<script src="config.js?v=20261229032620"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -577,8 +577,6 @@ async function aiRun(){if(!st.aiOn||!$('#adv').checked||!st.L)return false;const
 function autoLevels(x,w,h){const im=x.getImageData(0,0,w,h),d=im.data,n=w*h,Hs=new Uint32Array(256);
  for(let i=0;i<n*4;i+=8)Hs[(d[i]*77+d[i+1]*150+d[i+2]*29)>>8]++;const tot=Math.ceil(n/2);let a=0,l=0,hh=255;
  for(let v=0;v<256;v++){a+=Hs[v];if(a>tot*.01){l=v;break}}a=0;for(let v=255;v>=0;v--){a+=Hs[v];if(a>tot*.01){hh=v;break}}
- {let S=[0,0,0],k=0;for(let i=0;i<n*4;i+=16){S[0]+=d[i];S[1]+=d[i+1];S[2]+=d[i+2];k++}const M=S.map(v=>v/k),A=(M[0]+M[1]+M[2])/3,dev=Math.max(...M.map(v=>Math.abs(v-A)/A));
-  if(dev>.05){const g=M.map(v=>clamp(Math.sqrt(A/v),.88,1.12));for(let i=0;i<n*4;i+=4){d[i]=d[i]*g[0];d[i+1]=d[i+1]*g[1];d[i+2]=d[i+2]*g[2]}x.putImageData(im,0,0)}}
  if(hh-l>190)return;// already has good contrast
  const g=Math.min(1.6,235/Math.max(70,hh-l)),t=new Uint8ClampedArray(256);for(let v=0;v<256;v++)t[v]=(v-l)*g+6;
  for(let i=0;i<n*4;i+=4){d[i]=t[d[i]];d[i+1]=t[d[i+1]];d[i+2]=t[d[i+2]]}x.putImageData(im,0,0)}
