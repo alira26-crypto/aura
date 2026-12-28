@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228232157">
+<meta name="build" content="20261228232338">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -228,8 +228,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228232157"></script>
-<script src="config.js?v=20261228232157"></script>
+<script src="data.js?v=20261228232338"></script>
+<script src="config.js?v=20261228232338"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -432,9 +432,9 @@ async function tryOn(hid,bid){const P=st.P,W=P.W,H=P.H,n=W*H,L=st.L,F=st.F;let x
  if(hid){const R=await refData(hid);const box=[Math.max(0,x0-fw*.9|0),Math.max(0,y0-fh*1.0|0),Math.min(W,x1+fw*.9|0),Math.min(H,y1+fh*(st.g==='F'?1.6:.4)|0)],lay=warpRef(R,'hair',box);
   if(P.hair){// remove the client's own hair where the new style has none, filling from the real background / skin around it
    const A=new Float32Array(n);for(let y=0;y<lay.h;y++)for(let x=0;x<lay.w;x++){const X=lay.x0+x,Y=lay.y0+y;A[Y*W+X]=lay.a[y*lay.w+x]}
-   const rem=new Uint8Array(n),known=new Uint8Array(n),noseV=F.of(L[1]).v,v10=F.of(L[10]).v,Lf=F.of(L[152]).v-v10,vc=v10+.2*Lf,bv=.45*Lf,sa=.6;
+   const rem=new Uint8Array(n),known=new Uint8Array(n),noseV=F.of(L[1]).v,vLobe=F.of(L[132]).v,v10=F.of(L[10]).v,Lf=F.of(L[152]).v-v10,vc=v10+.2*Lf,bv=.45*Lf,sa=.6;
    for(let i=0;i<n;i++){const u=P.U[i],v=P.V[i],inSkull=(u/sa)**2+((v-vc)/bv)**2<1.08||(v>vc&&Math.abs(u)<sa);
-    if(P.hair[i]&&A[i]<.35&&!inSkull&&P.oval[i]<.3&&v<v10+Lf*.95&&!(v>noseV-.05&&Math.abs(u)<.52))rem[i]=1;else if(!P.hair[i])known[i]=1}
+    if(P.hair[i]&&A[i]<.35&&!inSkull&&P.oval[i]<.3&&v<vLobe&&!(v>noseV-.05&&Math.abs(u)<.52))rem[i]=1;else if(!P.hair[i])known[i]=1}
    const fl=pushPull(d,W,H,known),rb=blurA(Float32Array.from(rem),W,H,2);for(let i=0;i<n;i++){const r=rb[i];if(r<=.02)continue;const p=i*4;for(let c=0;c<3;c++)d[p+c]=d[p+c]+(fl[p+c]-d[p+c])*Math.min(1,r*1.3)}}
   {const vBrow=(F.of(L[105]).v+F.of(L[334]).v)/2+.03;for(let y=0;y<lay.h;y++)for(let x=0;x<lay.w;x++){const X=lay.x0+x,Y=lay.y0+y,i=Y*W+X;if(P.oval[i]>.2&&P.V[i]>vBrow)lay.a[y*lay.w+x]*=1-Math.min(1,P.oval[i]*1.4)}}
   composite(d,W,lay,R.hs,st.keepCol?null:us)}
