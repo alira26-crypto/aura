@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228204658">
+<meta name="build" content="20261228221215">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -216,8 +216,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228204658"></script>
-<script src="config.js?v=20261228204658"></script>
+<script src="data.js?v=20261228221215"></script>
+<script src="config.js?v=20261228221215"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -318,18 +318,18 @@ function prep(seg){const W=base.width,H=base.height,L=st.L,F=st.F,n=W*H;const px
 function lookData(h,b){const P=st.P;const{W,H,px,U,V,hair,oval,beardZ,cheek,skL,skR,g}=P,n=W*H;const a=new Float32Array(n),k=new Float32Array(n).fill(1);
  if(st.g==='M'&&h!=='keep'&&hair){const lv={fade_low:g.vEar-.03,fade_mid:g.vEarTop+.03,fade_high:g.vEarTop-.1}[h];
   for(let i=0;i<n;i++){if(!hair[i]||oval[i]>.5)continue;const au=Math.abs(U[i]),v=V[i];let x=0,kk=.93;
-   if(h==='buzz'){x=.55*(1-oval[i]);kk=.55}else{const sw=sstep(.27,.4,au);if(!sw)continue;x=.93*sw*sstep(lv,lv+.17,v)*(1-oval[i])}
+   if(h==='buzz'){x=.55*(1-oval[i]);kk=.55}else{const sw=sstep(.27,.4,au);if(!sw)continue;x=.97*sw*sstep(lv,lv+.14,v)*(1-oval[i])}
    if(x>a[i]){a[i]=x;k[i]=kk}}}
  if(st.g==='M'&&b!=='keep'){const vTop=g.vEar-.05,vEnd=b==='fade_low'?g.v93+.06:g.vM+.03;
   for(let i=0;i<n;i++){let x=0,kk=.9;const bz=beardZ[i];
-   if(bz>0){if(b==='shave'){x=.88*bz;kk=.9}else if(b==='stubble'){x=.62*bz;kk=.82}
-    else if(b==='fade_low'||b==='fade_high'){const sd=sstep(.2,.34,Math.abs(U[i]));x=.9*bz*sd*clamp((vEnd-V[i])/(vEnd-vTop),0,1);kk=.9}}
-   if(b!=='keep'&&cheek[i]>0)x=Math.max(x,.82*cheek[i]);
+   if(bz>0){if(b==='shave'){x=.97*bz;kk=.93}else if(b==='stubble'){x=.78*bz;kk=.84}
+    else if(b==='fade_low'||b==='fade_high'){const sd=sstep(.2,.34,Math.abs(U[i]));x=.97*bz*sd*Math.pow(clamp((vEnd-V[i])/(vEnd-vTop),0,1),.7);kk=.92}}
+   if(b!=='keep'&&cheek[i]>0)x=Math.max(x,.95*cheek[i]);
    if(x>a[i]){a[i]=x;k[i]=kk}}}
  const o=new ImageData(new Uint8ClampedArray(px.data),W,H),d=o.data;let any=false;for(let i=0;i<n;i++)if(a[i]>.004){any=true;break}
  if(any){const fl=fillField(a);
   for(let i=0;i<n;i++){let x=a[i];if(x<=.004)continue;const p=i*4,nz=.96+.08*(((i*2654435761)>>>0)%1000)/1000,f=k[i]*nz;
-   const lf=(fl[p]+fl[p+1]+fl[p+2])*f,lo=d[p]+d[p+1]+d[p+2];x*=Math.pow(clamp((lf-lo)/(.28*lf+1),0,1),.6);if(x<=.004)continue;
+   const lf=(fl[p]+fl[p+1]+fl[p+2])*f,lo=d[p]+d[p+1]+d[p+2];x*=Math.pow(clamp((lf-lo)/(.12*lf+1),0,1),.45);if(x<=.004)continue;
    d[p]=d[p]+(fl[p]*f-d[p])*x;d[p+1]=d[p+1]+(fl[p+1]*f-d[p+1])*x;d[p+2]=d[p+2]+(fl[p+2]*f-d[p+2])*x}}
  return o}
 function applyLook(h,b){if(!st.P)return;const o=lookData(h,b);out.width=o.width;out.height=o.height;out.getContext('2d').putImageData(o,0,0);paint()}
@@ -374,8 +374,8 @@ function busy(t){$('#busy').classList.toggle('on',!!t);if(t)$('#busyT').innerHTM
 
 async function aiRun(){if(!st.aiOn||!$('#adv').checked||!st.L)return false;const g=st.g;
  const k=Math.min(1,768/Math.max(base.width,base.height)),c=document.createElement('canvas');c.width=Math.round(base.width*k);c.height=Math.round(base.height*k);c.getContext('2d').drawImage(base,0,0,c.width,c.height);
- busy('✨ Advanced AI is studying your hair, beard and face…<br><small>about 5-15 seconds</small>');
- try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),40000);const r=await fetch(window.AURA_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'aistyle',g,image:c.toDataURL('image/jpeg',.85)}),signal:ac.signal});clearTimeout(tm);
+ busy('✨ Advanced AI is studying your hair, beard and face…<br><small>about 5-20 seconds</small>');
+ try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),60000);const r=await fetch(window.AURA_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'aistyle',g,image:c.toDataURL('image/jpeg',.85)}),signal:ac.signal});clearTimeout(tm);
   const j=await r.json();busy('');window.AI_GEM=j;if(j.ok&&j.ai&&j.ai.face!==false&&j.ai.shape){st.ai=Object.assign({g},j.ai);return true}return false}
  catch(e){busy('');window.AI_GEM={ok:false,error:String(e)};return false}}
 
