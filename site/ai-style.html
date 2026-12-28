@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228224132">
+<meta name="build" content="20261228225430">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -99,6 +99,8 @@ h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold
 .looks{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:560px){.looks{grid-template-columns:1fr 1fr;gap:9px}}
 .look img{width:calc(100% + 30px);margin:-14px -15px 4px;display:block;border-radius:15px 15px 0 0;aspect-ratio:auto;background:#000}
+.look .fit{font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;justify-self:start}.look .fit.ok{background:#1f3a22;color:#9be3a3}.look .fit.wait{background:#3a2e14;color:#ffd28a}
+.look .why{font-size:13px;color:var(--cream)}.look img{aspect-ratio:4/5;object-fit:cover}
 .chg{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:4px}.chg li{font-size:12.5px;line-height:1.4;color:var(--cream)}.chg li b{color:var(--gold2)}.chg li.no{color:var(--mut)}.chg li.no b{color:var(--mut)}
 .look .ask{font-size:12.5px!important;color:var(--mut)!important}
 .look{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;color:var(--ink);cursor:pointer;display:grid;gap:6px;font-family:inherit}
@@ -148,7 +150,7 @@ footer a{color:var(--gold2)}
 <section class="intro" id="intro">
  <div class="eyebrow">Free · AI · Private</div>
  <h1>AI <em>Style</em> Finder</h1>
- <p class="lead">Take a selfie or upload a photo. Our AI reads your face, hair and beard, and shows 3-4 looks you can get from the hair you already have, previewed on your own photo.</p>
+ <p class="lead">Take a selfie or upload a photo. Our AI reads your face, hair and beard, and shows real photos of the haircuts and beard styles that suit you, and which ones you can get from the hair you have today.</p>
  <div class="seg" role="tablist" aria-label="Who is it for"><button id="gM" class="on" role="tab" aria-selected="true">Gents</button><button id="gF" role="tab" aria-selected="false">Ladies</button></div>
  <div class="start">
   <button class="bb g lg" id="btnCam">📷 Take a selfie</button>
@@ -162,7 +164,7 @@ footer a{color:var(--gold2)}
  <div class="how">
   <div><b>1 · Your photo</b><p>A clear front-facing selfie or any photo from your gallery.</p></div>
   <div><b>2 · Face shape</b><p>AI maps 478 points on your face and measures forehead, cheekbones, jaw and length.</p></div>
-  <div><b>3 · Your looks</b><p>Trims, fades and beard shapes made from your own hair, previewed on you. Book it in one tap.</p></div>
+  <div><b>3 · Your styles</b><p>Real photos of 8+ haircuts and beard styles ranked for you. Book it in one tap.</p></div>
  </div>
 </section>
 
@@ -174,7 +176,7 @@ footer a{color:var(--gold2)}
    <div class="busy" id="busy"><div class="spin"></div><div id="busyT">Loading AI…</div></div>
   </div>
   <div class="vbar">
-   <button class="bb" id="btnCmp" aria-pressed="false">⇆ Before / After</button>
+   
    <div class="sp"></div>
    <button class="bb" id="btnNew">↺ New photo</button>
   </div>
@@ -191,19 +193,17 @@ footer a{color:var(--gold2)}
    <div class="k" style="margin-top:14px">Not quite right? Pick your shape:</div>
    <div class="chips" id="shChips"></div>
   </div>
-  <h3>Your looks</h3>
-  <p class="sub">Each picture is you, with a look made only from the hair and beard you already have. Under each picture: ✓ what changed in the photo, ✎ what your barber also does. Tap one to see it big.</p>
-  <div class="looks" id="looks"></div>
-  <p class="note" id="fNote" style="display:none">The photo shows your current hair; your stylist cuts and sets the look you choose.</p>
-  <div id="tryBox"><h3>Try it yourself</h3>
-   <div class="k2">Sides &amp; back</div><div class="chips" id="chH"></div>
-   <div class="k2" style="margin-top:12px">Beard</div><div class="chips" id="chB"></div></div>
+  <h3 id="hHair">Haircuts for you</h3>
+  <p class="sub">Real photos of each style, ranked for your face. <b>✓</b> = can be cut from your hair today. <b>⏳</b> = needs a little more length first. Tap one to choose it.</p>
+  <div class="looks" id="hairG"></div>
+  <button class="bb" id="moreH" style="margin-top:10px">Show all styles</button>
+  <div id="beardSec"><h3>Beard styles for you</h3><div class="looks" id="beardG"></div></div>
   <div class="acts">
    <a class="bb g lg" id="btnBook" href="#" target="_blank" rel="noopener">💬 Book this look</a>
-   <button class="bb lg" id="btnSave">⬇ Save photo</button>
+   
    <a class="bb lg" href="index.html#book">📅 Book online</a>
   </div>
-  <p class="note">The preview only trims, fades, lines up or shaves what you already have; it never adds hair. It is an AI guide, and your barber fine-tunes the final cut. Aura Studio does not save your photo.</p>
+  <p class="note">Your own photo is never changed. Style photos are examples from Unsplash (free licence); your barber adapts the cut to your hair. Aura Studio does not save your photo.</p>
  </div>
 </section>
 </main>
@@ -217,8 +217,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228224132"></script>
-<script src="config.js?v=20261228224132"></script>
+<script src="data.js?v=20261228225430"></script>
+<script src="config.js?v=20261228225430"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -353,40 +353,68 @@ function fillField(a){const{W,H,px,skinK}=st.P,s=px.data,c=document.createElemen
  const lv=[c];let w=W,h=H;while(w>4&&h>4&&lv.length<10){w=Math.max(1,w>>1);h=Math.max(1,h>>1);const q=document.createElement('canvas');q.width=w;q.height=h;const qx=q.getContext('2d');qx.imageSmoothingEnabled=true;qx.imageSmoothingQuality='medium';qx.drawImage(lv[lv.length-1],0,0,w,h);lv.push(q)}
  for(let k=lv.length-2;k>=0;k--){const t=lv[k].getContext('2d');t.globalCompositeOperation='destination-over';t.imageSmoothingEnabled=true;t.imageSmoothingQuality='high';t.drawImage(lv[k+1],0,0,lv[k].width,lv[k].height)}
  return x.getImageData(0,0,W,H).data}
-function render(){if(!st.L)return;if(st.g==='M')applyLook(st.hair,st.beard);else{out.width=base.width;out.height=base.height;out.getContext('2d').drawImage(base,0,0);paint()}}
+function render(){if(!st.L)return;out.width=base.width;out.height=base.height;out.getContext('2d').drawImage(base,0,0);paint()}
 function paint(){const W=base.width,H=base.height;view.width=W;view.height=H;const c=view.getContext('2d');c.drawImage(out,0,0);
  if(st.cmp){const x=W*st.split;c.save();c.beginPath();c.rect(0,0,x,H);c.clip();c.drawImage(base,0,0);c.restore();$('#split').style.left=(st.split*100)+'%'}}
 
-/* ---------- UI ---------- */
-function looks(){if(st.ai&&st.ai.g===st.g&&st.ai.looks&&st.ai.looks.length)return st.ai.looks;
- if(st.g==='M')return LOOKS_M;return(LOOKS_F[st.shape]||LOOKS_F.oval).map(t=>({title:t,hair:'keep',beard:'keep',barber:t+', cut from your current length.',result:'Shaped for your '+SH[st.shape].n.toLowerCase()+' face.'}))}
-function pick(i){const L2=looks();st.look=i;const l=L2[i]||L2[0];st.hair=l.hair||'keep';st.beard=l.beard||'keep';ui();render()}
+/* ---------- UI: real photos of each style, ranked by AI for this face and hair ---------- */
+const IMG=id=>`https://images.unsplash.com/photo-${id}?w=420&h=520&fit=crop&crop=faces&auto=format&q=70`;
+const CAT={
+ M:[{id:'low_fade',n:'Low Fade',img:'1562004760-aceed7bb0fe3',ask:'Low fade on the sides and back, keep the length on top.',s:{oval:3,round:2,square:3,oblong:3,heart:3,diamond:3}},
+  {id:'mid_fade',n:'Mid Fade + Textured Top',img:'1618049049816-43a00d5b0c3d',ask:'Mid fade on the sides, texture the top with scissors.',s:{oval:3,round:3,square:3,oblong:2,heart:2,diamond:3}},
+  {id:'high_fade',n:'High Skin Fade',img:'1619182597083-17bda72c1d56',ask:'High skin fade on the sides and back, short textured top.',s:{oval:3,round:3,square:3,oblong:1,heart:1,diamond:2}},
+  {id:'crop',n:'French Crop',img:'1673118306590-0a82988ba2c3',ask:'Short textured top pushed forward with a fringe, faded sides.',s:{oval:3,round:1,square:2,oblong:3,heart:3,diamond:3}},
+  {id:'quiff',n:'Textured Quiff',img:'1627100232173-acf3733f02bc',ask:'Keep length on top for a quiff, skin fade on the sides.',s:{oval:3,round:3,square:3,oblong:0,heart:1,diamond:2}},
+  {id:'pomp',n:'Pompadour',img:'1594910344569-a542a5f4bdff',ask:'Longer top swept up and back, tapered sides.',s:{oval:3,round:3,square:2,oblong:0,heart:0,diamond:1}},
+  {id:'side',n:'Classic Side Part',img:'1676321976828-dde42b35ba52',ask:'Side part with a short taper on the sides, neat finish.',s:{oval:3,round:2,square:3,oblong:2,heart:2,diamond:2}},
+  {id:'comb',n:'Comb Over Fade',img:'1456327102063-fb5054efe647',ask:'Hard part, top combed over to one side, fade on the sides.',s:{oval:3,round:3,square:3,oblong:1,heart:2,diamond:2}},
+  {id:'slick',n:'Slick Back',img:'1584029307290-2acd5258bde4',ask:'Top long enough to comb back, short faded sides.',s:{oval:3,round:2,square:3,oblong:0,heart:1,diamond:2}},
+  {id:'crew',n:'Classic Short Cut',img:'1569320365468-716af5e06637',ask:'Short all over with scissors, a little longer on top, clean neckline.',s:{oval:3,round:2,square:3,oblong:2,heart:2,diamond:2}},
+  {id:'buzz',n:'Buzz Cut',img:'1645857196258-0cfa436b38db',ask:'Clipper buzz all over (#2 to #3), clean line-up.',s:{oval:3,round:1,square:3,oblong:1,heart:1,diamond:2}},
+  {id:'flow',n:'Medium Flow',img:'1521572267360-ee0c2909d518',ask:'Keep the length, layer and thin it so it flows back.',s:{oval:2,round:0,square:2,oblong:3,heart:3,diamond:3}}],
+ B:[{id:'stubble',n:'Light Stubble',img:'1619182597083-17bda72c1d56',ask:'Trim the beard to an even short stubble, clean neckline.',s:{oval:3,round:2,square:3,oblong:3,heart:2,diamond:3}},
+  {id:'short',n:'Short Boxed Beard',img:'1618049049816-43a00d5b0c3d',ask:'Short boxed beard with a sharp cheek line and neckline.',s:{oval:3,round:2,square:2,oblong:3,heart:3,diamond:3}},
+  {id:'faded',n:'Faded Beard',img:'1627100232173-acf3733f02bc',ask:'Fade the sideburns into the beard, keep length at the chin.',s:{oval:3,round:3,square:3,oblong:2,heart:2,diamond:3}},
+  {id:'full',n:'Full Beard',img:'1630827020718-3433092696e7',ask:'Shape the full beard, sharp lines, trim the bulk at the sides.',s:{oval:3,round:2,square:2,oblong:1,heart:3,diamond:3}},
+  {id:'long',n:'Long Full Beard',img:'1514353456378-94e73f7204b5',ask:'Keep the length, shape the bottom and clean the cheek line.',s:{oval:2,round:3,square:2,oblong:0,heart:3,diamond:2}},
+  {id:'mous',n:'Beard with Moustache',img:'1521572267360-ee0c2909d518',ask:'Even beard with a fuller moustache, edges lined up.',s:{oval:3,round:2,square:3,oblong:2,heart:2,diamond:2}},
+  {id:'clean',n:'Clean Shave',img:'1774544584952-98ded2d9a862',ask:'Hot towel clean shave.',s:{oval:2,round:1,square:2,oblong:1,heart:0,diamond:1}}],
+ F:[{id:'long_layers',n:'Long Layers',img:'1562750270-45948cdeb8e8',ask:'Long face-framing layers, keep the length.',s:{oval:3,round:3,square:3,oblong:1,heart:2,diamond:2}},
+  {id:'soft_waves',n:'Soft Waves',img:'1638064432604-8da1fc75de09',ask:'Layered trim and a soft waves blow-dry.',s:{oval:3,round:3,square:3,oblong:2,heart:3,diamond:3}},
+  {id:'curtain',n:'Curtain Bangs',img:'1570015652016-f4d63e51b2c5',ask:'Centre-parted curtain fringe cut from your length.',s:{oval:3,round:2,square:3,oblong:3,heart:3,diamond:3}},
+  {id:'blunt_bangs',n:'Blunt Fringe',img:'1628292179199-137f784ba047',ask:'Straight blunt fringe, ends trimmed.',s:{oval:3,round:0,square:1,oblong:3,heart:2,diamond:2}},
+  {id:'lob',n:'Lob (Long Bob)',img:'1623156216293-022158290ebf',ask:'Collarbone-length lob with soft ends.',s:{oval:3,round:2,square:2,oblong:3,heart:3,diamond:3}},
+  {id:'bob',n:'Classic Bob',img:'1608877607386-8698047d65a9',ask:'Chin-length sleek bob.',s:{oval:3,round:0,square:0,oblong:3,heart:3,diamond:2}},
+  {id:'wavy_bob',n:'Textured Wavy Bob',img:'1499557354967-2b2d8910bcca',ask:'Textured bob with soft waves.',s:{oval:3,round:1,square:2,oblong:3,heart:3,diamond:3}},
+  {id:'pixie',n:'Pixie Cut',img:'1674867688577-0ba3be4b7773',ask:'Short pixie with a side-swept fringe.',s:{oval:3,round:0,square:1,oblong:1,heart:2,diamond:3}},
+  {id:'straight',n:'Sleek Long Straight',img:'1591844753520-3655caa8576d',ask:'Trim the ends, sleek straight blow-dry.',s:{oval:3,round:3,square:2,oblong:1,heart:2,diamond:2}},
+  {id:'curls',n:'Defined Curls',img:'1535295972055-1c762f4483e5',ask:'Curl-friendly layered cut, defined curls styling.',s:{oval:3,round:2,square:3,oblong:2,heart:3,diamond:3}},
+  {id:'bun',n:'Messy Bun / Updo',img:'1565906353471-db6555b67554',ask:'Party updo or messy bun setting.',s:{oval:3,round:3,square:2,oblong:2,heart:3,diamond:3}}]};
+function ranked(kind){const list=CAT[kind],A2=st.ai&&st.ai.g===st.g&&st.ai.shape===st.shape?st.ai:null,src=A2?(kind==='B'?A2.beard:A2.hair):null;
+ if(src&&src.length){const pos={};src.forEach((x,i)=>pos[x.id]=i);return list.map(it=>({it,a:src.find(x=>x.id===it.id),sc:pos[it.id]!=null?100-pos[it.id]:it.s[st.shape]})).sort((x,y)=>y.sc-x.sc)}
+ return list.map((it,i)=>({it,a:null,sc:it.s[st.shape]-i*.01})).sort((x,y)=>y.sc-x.sc)}
+function grid(el,kind,limit,sel,on){el.innerHTML='';ranked(kind).slice(0,limit).forEach(({it,a},i)=>{const b=document.createElement('button');b.type='button';b.className='look sty'+(it.id===sel?' on':'');b.setAttribute('aria-pressed',it.id===sel);
+  const badge=i<3?`<em class="bd">${i===0?'Best match':'Top '+(i+1)}</em>`:'';
+  const fit=a?(a.now?'<span class="fit ok">✓ Possible with your hair now</span>':`<span class="fit wait">⏳ Grow ~${a.weeks||4} weeks first</span>`):'';
+  b.innerHTML=`<img loading="lazy" src="${IMG(it.img)}" alt="${esc(it.n)} example">${badge}<b>${esc(it.n)}</b>${fit}${a&&a.why?`<span class="why">${esc(a.why)}</span>`:''}<span class="ask"><i>✂ Ask for:</i> ${esc(it.ask)}</span>`;
+  b.onclick=()=>on(it.id);el.appendChild(b)})}
+function pick(){const h=ranked(st.g==='M'?'M':'F'),bd=ranked('B');st.selH=(h.find(x=>!x.a||x.a.now)||h[0]).it.id;st.selB=st.g==='M'?(bd.find(x=>!x.a||x.a.now)||bd[0]).it.id:'';ui();render()}
 function setG(g){st.g=g;$('#gM').classList.toggle('on',g==='M');$('#gF').classList.toggle('on',g==='F');$('#gM').setAttribute('aria-selected',g==='M');$('#gF').setAttribute('aria-selected',g==='F');
- if(st.L)(async()=>{if(st.ai&&st.ai.g!==g&&await aiRun()&&st.ai.shape)st.shape=st.ai.shape;st.th=thumbs();pick(0)})()}
+ if(st.L)(async()=>{if(st.ai&&st.ai.g!==g&&await aiRun()&&st.ai.shape)st.shape=st.ai.shape;pick()})()}
 $('#gM').onclick=()=>setG('M');$('#gF').onclick=()=>setG('F');
-function chips(el,map,cur,on){el.innerHTML='';Object.entries(map).forEach(([id,n])=>{if(id==='buzz'&&!(st.ai&&['none','buzz','short'].includes(st.ai.hairLen)))return;const b=document.createElement('button');b.className='chip'+(id===cur?' on':'');b.textContent=n;b.onclick=()=>on(id);el.appendChild(b)})}
-// what this picture shows vs what only the barber can do
-const HW={fade_low:'faded short at the bottom of the sides and back',fade_mid:'faded short up to the middle of the sides',fade_high:'faded short high on the sides',buzz:'cut short all over'};
-const BW={lineup:'cheek line cleaned and sharpened',fade_low:'faded lighter near the sideburns',fade_high:'faded lighter from the sideburns down the cheeks',stubble:'trimmed down to short stubble',shave:'shaved clean'};
-function chg(l){if(st.g!=='M')return `<ul class="chg"><li class="no">✎ Your stylist cuts and sets this from your current length; the photo shows your hair now.</li></ul>`;
- const it=[];if(l.hair&&l.hair!=='keep')it.push(`<li>✓ <b>Sides &amp; back:</b> ${HW[l.hair]} (see the sides of your head)</li>`);
- if(l.beard&&l.beard!=='keep')it.push(`<li>✓ <b>Beard:</b> ${BW[l.beard]} (see your cheeks and jaw)</li>`);
- if(/top|trim|textur|length|volume|quiff|crop|style|shape|neckline|blend/i.test(l.barber||''))it.push(`<li class="no">✎ <b>Top &amp; finishing:</b> trimmed and styled by your barber as written below; not shown in the photo</li>`);
- if(!it.length)it.push('<li>✓ Same hair and beard, just tidied</li>');return `<ul class="chg">${it.join('')}</ul>`}
 function ui(){const s=SH[st.shape],A2=st.ai&&st.ai.g===st.g?st.ai:null;$('#shName').textContent=s.n;$('#shDesc').textContent=A2&&A2.summary||s.d;
  const pc=st.cls?Math.round(st.cls.sc[st.shape]*100):0;$('#shConf').innerHTML=A2&&A2.shape===st.shape?`Gemini AI ${A2.conf||''}${A2.conf?'%':''} <span class="aib">Advanced</span>`:st.cls&&st.shape===st.cls.best?`AI match ${pc}%`:'set by you';
  const hn=A2?[A2.coverage?A2.coverage+'% coverage':'',A2.hairLen,A2.cut].filter(Boolean).join(' · '):'';
  const D=A2?[['Forehead',A2.forehead],['Cheekbones',A2.cheekbones],['Jaw',A2.jaw],['Chin',A2.chin],['Hair now',hn],st.g==='M'?['Beard now',A2.beardNow]:null].filter(x=>x&&x[1]):[];
  $('#det').hidden=!D.length;$('#det').innerHTML=D.map(([k,v])=>`<div><small>${k}</small>${esc(v)}</div>`).join('');
  const T=A2&&A2.tips||[];$('#tips').hidden=!T.length;$('#tips').innerHTML=T.map(t=>`<li>${esc(t)}</li>`).join('');
- $('#shChips').innerHTML='';SHK.forEach(k=>{const b=document.createElement('button');b.className='chip'+(k===st.shape?' on':'');b.textContent=SH[k].n;b.onclick=()=>{st.shape=k;if(!(st.ai&&st.ai.g===st.g))st.th=thumbs();ui()};$('#shChips').appendChild(b)});
- const L2=looks(),el=$('#looks');el.innerHTML='';L2.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.className='look'+(i===st.look?' on':'');b.setAttribute('aria-pressed',i===st.look);
-  const tags=st.g==='M'?[l.hair!=='keep'?HA[l.hair]:'',l.beard!=='keep'?BA[l.beard]:''].filter(Boolean):[];
-  b.title=l.result||'';b.innerHTML=`${st.th&&st.th[i]?`<img src="${st.th[i]}" alt="Look ${i+1} on your photo">`:''}<em class="bd${i?' ok':''}">Look ${i+1}</em><b>${esc(l.title)}</b>${tags.length?`<span class="tg">${tags.map(esc).join(' · ')}</span>`:''}${chg(l)}<span class="ask"><i>✂ Ask for:</i> ${esc(l.barber)}</span>`;b.onclick=()=>pick(i);el.appendChild(b)});
- $('#tryBox').style.display=st.g==='M'?'':'none';$('#fNote').style.display=st.g==='F'?'':'none';
- chips($('#chH'),HA,st.hair,id=>{st.hair=id;st.look=-1;ui();render()});chips($('#chB'),BA,st.beard,id=>{st.beard=id;st.look=-1;ui();render()});
- const l=L2[st.look];const name=l?l.title:[HA[st.hair],BA[st.beard]].join(' + ');
- $('#btnBook').href=wa(`Hi Aura Studio! I tried the AI Style Finder.\nFace shape: ${s.n}\nLook: ${name}${l?'\nAsk for: '+l.barber:''}\nI'd like to book this.`)}
+ $('#shChips').innerHTML='';SHK.forEach(k=>{const b=document.createElement('button');b.className='chip'+(k===st.shape?' on':'');b.textContent=SH[k].n;b.onclick=()=>{st.shape=k;ui()};$('#shChips').appendChild(b)});
+ const kind=st.g==='M'?'M':'F';$('#hHair').textContent=st.g==='M'?'Haircuts for you':'Hairstyles for you';
+ grid($('#hairG'),kind,st.allH?99:8,st.selH,id=>{st.selH=id;ui()});$('#moreH').style.display=CAT[kind].length>8&&!st.allH?'':'none';
+ $('#beardSec').style.display=st.g==='M'?'':'none';if(st.g==='M')grid($('#beardG'),'B',99,st.selB,id=>{st.selB=id;ui()});
+ const hn2=(CAT[kind].find(x=>x.id===st.selH)||{}).n||'',bn=st.g==='M'?(CAT.B.find(x=>x.id===st.selB)||{}).n:'';
+ $('#btnBook').href=wa(`Hi Aura Studio! I tried the AI Style Finder.\nFace shape: ${s.n}\n${st.g==='M'?'Haircut':'Hairstyle'}: ${hn2}${bn?'\nBeard: '+bn:''}\nI'd like to book this.`)}
+$('#moreH').onclick=()=>{st.allH=true;ui()};
 function err(t){const e=$('#err');e.textContent=t;e.style.display=t?'block':'none';if(t)e.scrollIntoView({behavior:'smooth',block:'center'})}
 function busy(t){$('#busy').classList.toggle('on',!!t);if(t)$('#busyT').innerHTML=t}
 
@@ -406,22 +434,21 @@ async function analyse(img){err('');const MAX=1100;let w=img.naturalWidth||img.v
  if(!lm||lm.length<468){busy('');back();err('We could not find a face in this photo. Please use a clear, front-facing photo with good light.');return}
  const L=lm.map(p=>({x:p.x*w,y:p.y*h}));
  st.L=L;st.F=frame(L);st.m=measure(L);st.cls=classify(st.m);st.shape=st.cls.best;window.AI_LAST={m:st.m,cls:st.cls};
- const seg=window.AI_DETECT?null:await segment(base);prep(seg);
  busy('');const vc=view.getContext('2d');vc.fillStyle='#ffd28a';for(let i=0;i<L.length;i++){vc.globalAlpha=.85;vc.beginPath();vc.arc(L[i].x,L[i].y,Math.max(1,w/600),0,7);vc.fill()}vc.globalAlpha=1;
  const wn=[];if(Math.abs(st.m.yaw)>.12)wn.push('Your face is turned a little to the side; a straight-on photo gives a more accurate result.');
  if(st.F.s<w*.18)wn.push('Your face is small in the photo; a closer selfie gives a better preview.');
- if(!seg&&!window.AI_DETECT)wn.push('Hair detection could not load, so side fades are not shown in the preview.');
+ 
  $('#warn').innerHTML=wn.join('<br>');$('#warn').style.display=wn.length?'block':'none';
  st.ai=null;await new Promise(r=>setTimeout(r,500));
  if(await aiRun()){if(st.ai.shape)st.shape=st.ai.shape}else if(st.aiOn&&$('#adv').checked){const w2=$('#warn');w2.innerHTML+=(w2.innerHTML?'<br>':'')+'Advanced AI is busy right now, so these looks use on-device AI.';w2.style.display='block'}
- st.th=thumbs();pick(0);
+ st.allH=false;pick();
  if(innerWidth<900)setTimeout(()=>$('.shape').scrollIntoView({behavior:'smooth',block:'start'}),900)}
 function back(){$('#work').classList.remove('on');$('#intro').style.display='';st.L=null}
 function loadFile(f){if(!f)return;if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)){err('Please choose a photo (JPG or PNG).');return}
  const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{analyse(im).finally(()=>URL.revokeObjectURL(url))};im.onerror=()=>{err('This photo format is not supported by your browser. Please choose a JPG or PNG.');URL.revokeObjectURL(url)};im.src=url}
 $('#btnUp').onclick=()=>{$('#file').value='';$('#file').click()};$('#file').onchange=e=>loadFile(e.target.files[0]);
 $('#btnNew').onclick=()=>{back();window.scrollTo({top:0,behavior:'smooth'})};
-const pre=()=>{if(!window.AI_DETECT){getLM().catch(()=>{});getSeg().catch(()=>{})}};$('#btnCam').addEventListener('pointerdown',pre,{once:true});$('#btnUp').addEventListener('pointerdown',pre,{once:true});
+const pre=()=>{if(!window.AI_DETECT)getLM().catch(()=>{})};$('#btnCam').addEventListener('pointerdown',pre,{once:true});$('#btnUp').addEventListener('pointerdown',pre,{once:true});
 
 /* camera */
 let stream=null;
@@ -434,13 +461,13 @@ $('#shot').onclick=()=>{const v=$('#vid');if(!v.videoWidth)return;const c=docume
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#cam').classList.contains('on'))closeCam()});
 
 /* compare */
-$('#btnCmp').onclick=()=>{st.cmp=!st.cmp;st.split=.5;$('#cv').classList.toggle('cmp',st.cmp);$('#btnCmp').setAttribute('aria-pressed',st.cmp);paint()};
+if($('#btnCmp'))$('#btnCmp').onclick=()=>{st.cmp=!st.cmp;st.split=.5;$('#cv').classList.toggle('cmp',st.cmp);$('#btnCmp').setAttribute('aria-pressed',st.cmp);paint()};
 const cvEl=$('#cv');let drag=false;
 const mv=e=>{if(!st.cmp)return;const r=cvEl.getBoundingClientRect();st.split=clamp((e.clientX-r.left)/r.width,0,1);paint()};
 cvEl.addEventListener('pointerdown',e=>{if(!st.cmp)return;drag=true;mv(e)});addEventListener('pointermove',e=>{if(drag)mv(e)});addEventListener('pointerup',()=>drag=false);
 
 /* save */
-$('#btnSave').onclick=async()=>{if(!st.L)return;const W=out.width,H=out.height,band=Math.round(W*.14),c=document.createElement('canvas');c.width=W;c.height=H+band;const x=c.getContext('2d');
+if($('#btnSave'))$('#btnSave').onclick=async()=>{if(!st.L)return;const W=out.width,H=out.height,band=Math.round(W*.14),c=document.createElement('canvas');c.width=W;c.height=H+band;const x=c.getContext('2d');
  x.drawImage(out,0,0);x.fillStyle='#0b0a09';x.fillRect(0,H,W,band);x.fillStyle='#f5a623';x.fillRect(0,H,W,Math.max(2,W/300));
  const logo=new Image();logo.src='img/logo.png';await new Promise(r=>{logo.onload=r;logo.onerror=r});const ls=band*.66,pad=band*.17;
  if(logo.naturalWidth){x.save();x.beginPath();x.arc(pad+ls/2,H+band/2,ls/2,0,7);x.clip();x.drawImage(logo,pad,H+band/2-ls/2,ls,ls);x.restore()}
