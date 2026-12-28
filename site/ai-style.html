@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261229022000">
+<meta name="build" content="20261229022152">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -228,8 +228,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261229022000"></script>
-<script src="config.js?v=20261229022000"></script>
+<script src="data.js?v=20261229022152"></script>
+<script src="config.js?v=20261229022152"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -447,7 +447,9 @@ function shaveData(){const P=st.P;if(P._shave)return new ImageData(new Uint8Clam
  // 1) beard: dark hair inside the beard zone, plus a long beard hanging below the jaw
  const m=new Float32Array(n);for(let i=0;i<n;i++){if(aB&&aB[i]<.05&&!(cl&&cl[i]===1))continue;const p=i*4,lu=lum(p),z=beardZ[i];let x=0;
   if(z>.02){const dark=clamp((sl*.9-lu)/(.33*sl),0,1),hc=cl&&cl[i]===1?.85:0;x=z*Math.max(dark,hc)}
-  if(cl&&cl[i]===1&&V[i]>vM&&Math.abs(U[i])<.95&&oval[i]<.7)x=Math.max(x,1);m[i]=x}
+  if(cl&&cl[i]===1&&V[i]>vM&&Math.abs(U[i])<.95&&oval[i]<.7)x=Math.max(x,1);
+  // a long beard below the chin is labelled as face skin by the segmenter: real face skin never hangs below the chin
+  if(cl&&cl[i]===3&&V[i]>vC+.02&&Math.abs(U[i])<.8&&oval[i]<.5)x=Math.max(x,clamp((V[i]-vC-.02)/.05,0,1));m[i]=x}
  const mb=blurA(m,W,H,Math.max(2,Math.round(F.s/45)));for(let i=0;i<n;i++)m[i]=Math.min(1,Math.max(m[i],mb[i]*1.6));
  const ma=blurA(m,W,H,Math.max(1,Math.round(F.s/110)));
  // 2) light of the face from the client's clean skin (keeps the photo's own shading), colour from the cheeks
