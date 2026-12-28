@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228183000">
+<meta name="build" content="20261228183120">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -202,8 +202,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228183000"></script>
-<script src="config.js?v=20261228183000"></script>
+<script src="data.js?v=20261228183120"></script>
+<script src="config.js?v=20261228183120"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -433,7 +433,7 @@ function paint(){const W=base.width,H=base.height;view.width=W;view.height=H;con
 function setG(g){st.g=g;$('#gM').classList.toggle('on',g==='M');$('#gF').classList.toggle('on',g==='F');$('#gM').setAttribute('aria-selected',g==='M');$('#gF').setAttribute('aria-selected',g==='F');
  $('#beardBox').style.display=g==='M'?'':'none';if(st.L){(async()=>{if(st.ai&&st.ai.g!==g&&await aiRun())st.shape=st.ai.shape;pickDefaults();ui();render()})()}}
 $('#gM').onclick=()=>setG('M');$('#gF').onclick=()=>setG('F');
-function aiList(list){if(!st.ai||st.ai.g!==st.g||st.shape!==st.ai.shape)return null;const src=list===BEARD?st.ai.beard:list===HAIR_F||list===HAIR_M?st.ai.hair:null;return src&&src.length?src:null}
+function aiList(list){if(!st.ai||st.ai.g!==st.g||st.shape!==st.ai.shape)return null;const isB=list.some(x=>BEARD.includes(x)),src=isB?st.ai.beard:st.ai.hair;return src&&src.length?src:null}
 function ranked(list){const a=aiList(list);if(a){const pos={};a.forEach((x,i)=>pos[x.id]=i);return list.map((s,i)=>({s,sc:pos[s.id]!=null?100-pos[s.id]:s.s[st.shape]+(3-i)*.01,why:(a.find(x=>x.id===s.id)||{}).why,rk:pos[s.id]})).sort((x,y)=>y.sc-x.sc)}
  return list.map((s,i)=>({s,sc:s.s[st.shape]+(3-i)*.01})).sort((a,b)=>b.sc-a.sc)}
 function pickDefaults(){st.hair=ranked(st.g==='M'?HAIR_M:HAIR_F)[0].s.id;st.beard=ranked(BEARD.filter(b=>b.id!=='none'))[0].s.id}
