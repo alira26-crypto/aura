@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261229022152">
+<meta name="build" content="20261229023026">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -228,8 +228,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261229022152"></script>
-<script src="config.js?v=20261229022152"></script>
+<script src="data.js?v=20261229023026"></script>
+<script src="config.js?v=20261229023026"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -439,8 +439,12 @@ function pushPull(d,W,H,known){const c=document.createElement('canvas');c.width=
 // with natural shading (jaw slightly darker, neck in shadow), a light shaved-skin shadow and the photo's own grain
 function shaveData(){const P=st.P;if(P._shave)return new ImageData(new Uint8ClampedArray(P._shave),P.W,P.H);
  const{W,H,px,U,V,beardZ,oval,skL,skR,protect,skinK}=P,n=W*H,s0=px.data,L=st.L,F=st.F,cl=P.cls,aB=P.allowB,o=new Uint8ClampedArray(s0);
- const lum=p=>(s0[p]+s0[p+1]+s0[p+2])/3,skin=[(skL[0]+skR[0])/2,(skL[1]+skR[1])/2,(skL[2]+skR[2])/2],sl=(skin[0]+skin[1]+skin[2])/3;
- const vN=F.of(L[2]).v,vC=F.of(L[152]).v,vM=(F.of(L[61]).v+F.of(L[291]).v)/2,uJ=Math.abs(F.of(L[172]).u-F.of(L[397]).u)/2;
+ const lum=p=>(s0[p]+s0[p+1]+s0[p+2])/3,vN=F.of(L[2]).v,vB=(F.of(L[105]).v+F.of(L[334]).v)/2;
+ // skin colour from the client's own clean skin (forehead, cheeks, nose), robust on turned faces where one cheek point can fall on the background
+ const SK=[];for(let i=0;i<n;i+=2){if(!skinK[i]||oval[i]<.7||protect[i]>.1)continue;const v=V[i];if(v<vB-.25||v>vN)continue;const p=i*4;SK.push([s0[p],s0[p+1],s0[p+2],lum(p)])}
+ let skin;if(SK.length>60){SK.sort((a,b)=>a[3]-b[3]);const q=SK.slice(SK.length*.35|0,SK.length*.8|0);skin=[0,1,2].map(c=>q.reduce((t,x)=>t+x[c],0)/q.length)}else skin=[(skL[0]+skR[0])/2,(skL[1]+skR[1])/2,(skL[2]+skR[2])/2];
+ const sl=(skin[0]+skin[1]+skin[2])/3;
+ const vC=F.of(L[152]).v,vM=(F.of(L[61]).v+F.of(L[291]).v)/2,uJ=Math.abs(F.of(L[172]).u-F.of(L[397]).u)/2;
  // photo grain, measured on clean cheek skin
  let gs=0,gk=0;[116,117,123,345,346,352].forEach(id=>{const c=L[id],r=Math.max(2,Math.round(F.s/40));for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const X=Math.round(c.x)+x,Y=Math.round(c.y)+y;if(X<1||Y<1||X>=W-1||Y>=H-1)continue;const p=(Y*W+X)*4;
   const m=(lum(p-4)+lum(p+4)+lum(p-W*4)+lum(p+W*4))/4;gs+=(lum(p)-m)**2;gk++}});const grain=Math.min(12,Math.sqrt(gs/Math.max(1,gk)));
@@ -456,7 +460,7 @@ function shaveData(){const P=st.P;if(P._shave)return new ImageData(new Uint8Clam
  const kS=new Uint8Array(n),kB=new Uint8Array(n);for(let i=0;i<n;i++){if(m[i]>.05)continue;if(skinK[i])kS[i]=1;if(oval[i]<.25&&!(cl&&(cl[i]===1||cl[i]===2||cl[i]===3)))kB[i]=1}
  const fS=pushPull(s0,W,H,kS),fB=pushPull(s0,W,H,kB);
  for(let i=0;i<n;i++){let a=ma[i]*(1-protect[i]);if(a<.01)continue;a=Math.min(1,a*1.15);const p=i*4,u=U[i],v=V[i],au=Math.abs(u),ws=clamp(.5+u/.8,0,1);
-  const base=[skL[0]*(1-ws)+skR[0]*ws,skL[1]*(1-ws)+skR[1]*ws,skL[2]*(1-ws)+skR[2]*ws],bl=(base[0]+base[1]+base[2])/3,fl=(fS[p]+fS[p+1]+fS[p+2])/3;
+  const base=skin,bl=sl,fl=(fS[p]+fS[p+1]+fS[p+2])/3;
   const light=clamp(fl/Math.max(1,bl),.78,1.12);
   const face=clamp(oval[i]*1.5,0,1),below=v>vN?1:0,neckW=uJ*(1.08-.36*clamp((v-vM)/(vC-vM+.15),0,1)),neck=(1-face)*below*clamp((neckW-au)/(.07),0,1)*clamp(1-(v-vC)/.55,0,1),bg=Math.max(0,1-face-neck);
   // face: cheek colour with the photo's light, slightly darker towards the jaw; neck: in the jaw's shadow
