@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261228183120">
+<meta name="build" content="20261228183947">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0907"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Aura Studio · Reception</title><link rel="icon" href="img/logo.png"><meta name="robots" content="noindex">
 <style>
@@ -104,9 +104,9 @@ input::-webkit-date-and-time-value{text-align:left}
 </style></head>
 <body>
 <div id="app"></div><div class="modal" id="modal" onclick="if(event.target.id==='modal')closeM()"><div class="card" id="mb"></div></div><div class="toast" id="toast"></div>
-<script src="config.js?v=20261228183120"></script>
-<script src="rules.js?v=20261228183120"></script>
-<script src="data.js?v=20261228183120"></script>
+<script src="config.js?v=20261228183947"></script>
+<script src="rules.js?v=20261228183947"></script>
+<script src="data.js?v=20261228183947"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -198,7 +198,10 @@ async function boot(){if(syOn())await pull(true);if(!D.users.length)return setup
 function setup(){$('#app').innerHTML=`<div class="card login"><div style="text-align:center"><img src="img/logo.png" alt="Aura Studio" style="width:64px;border-radius:50%"><h2 style="margin:8px 0">Set up reception</h2></div><p class="mut">First time on this device: create the owner login. Passwords are stored encrypted on this device only.</p><label for="un">Owner name</label><input id="un" value="Owner" autocomplete="name"><label for="ul">Username</label><input id="ul" value="owner" autocomplete="username" autocapitalize="none"><label for="up">Password (8+ characters)</label><input id="up" type="password" autocomplete="new-password"><button class="btn" style="width:100%;margin-top:14px" onclick="doSetup()">Create owner login</button><hr style="margin:18px 0;border:0;border-top:1px solid #eee"><b>Already set up on another device?</b><p class="mut">Enter the salon sync key to load the same data and logins.</p>${window.AURA_API?'':'<input id="capi" placeholder="Sync web-app URL (…/exec)">'}<input id="ckey" placeholder="Sync key"><button class="btn o" style="width:100%;margin-top:8px" onclick="connectSync()">Connect</button></div>`}
 async function connectSync(){const k=$('#ckey').value.trim(),u=$('#capi')?$('#capi').value.trim():'';if(u)localStorage.setItem('aura_api',u);if(!k)return toast('Enter the sync key');localStorage.setItem('aura_sync_key',k);toast('Connecting…');const ok=await pull(true);if(ok&&D.users.length){toast('Connected');login()}else{toast(SY.err?('Could not connect: '+SY.err):'No salon data found for this key')}}
 async function doSetup(){const p=$('#up').value;if(p.length<8)return toast('Password must be 8+ characters');D.users=[{id:uid(),name:$('#un').value,login:$('#ul').value.trim().toLowerCase(),hash:await hash(p),role:'owner'}];save();login()}
-function login(){$('#app').innerHTML=`<div class="card login"><div style="text-align:center"><img src="img/logo.png" alt="Aura Studio" style="width:64px;border-radius:50%"><h2 style="margin:8px 0">Aura reception</h2></div><label for="ll">Username</label><input id="ll" autocomplete="username"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><button class="btn" style="width:100%;margin-top:14px" onclick="doLogin()">Sign in</button></div>`}
+function login(){$('#app').innerHTML=`<div class="card login"><div style="text-align:center"><img src="img/logo.png" alt="Aura Studio" style="width:64px;border-radius:50%"><h2 style="margin:8px 0">Aura reception</h2></div><label for="ll">Username</label><input id="ll" autocomplete="username"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><button class="btn" style="width:100%;margin-top:14px" onclick="doLogin()">Sign in</button><details style="margin-top:14px"><summary style="cursor:pointer;color:var(--gold)">Forgot password?</summary><p class="mut" style="margin:8px 0">Reset it with the salon sync key (owner only).</p><label for="rk">Salon sync key</label><input id="rk" type="password" autocomplete="off"><label for="ru">Username</label><input id="ru" autocomplete="username" value="owner"><label for="rp">New password (8+ characters)</label><input id="rp" type="password" autocomplete="new-password"><button class="btn o" style="width:100%;margin-top:10px" onclick="doReset()">Reset password</button></details></div>`}
+async function doReset(){const k=$('#rk').value.trim(),l=$('#ru').value.trim().toLowerCase(),p=$('#rp').value;if(!k)return toast('Enter the sync key');if(p.length<8)return toast('Password must be 8+ characters');
+ toast('Checking key…');try{const r=await fetch(SY.api()+(SY.api().includes('?')?'&':'?')+'op=all&key='+encodeURIComponent(k)+'&t='+Date.now());const j=await r.json();if(!j||!j.ok)return toast('Wrong sync key');
+ localStorage.setItem('aura_sync_key',k);await pull(true);const u=D.users.find(x=>x.login===l);if(!u)return toast('No user with this username');u.hash=await hash(p);save();await push();$('#rp').value='';$('#rk').value='';toast('Password changed. Sign in now.');login();$('#ll').value=l}catch(e){toast('Server not reachable')}}
 async function doLogin(){const u=D.users.find(x=>x.login===$('#ll').value.trim().toLowerCase());if(!u||u.hash!==await hash($('#lp').value))return toast('Wrong username or password');ME={id:u.id,name:u.name,role:u.role};sessionStorage.setItem('aura_me',JSON.stringify(ME));shell()}
 function logout(){ME=null;sessionStorage.removeItem('aura_me');login()}
 // ---------- shell ----------
