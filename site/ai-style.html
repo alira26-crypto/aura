@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228235237">
+<meta name="build" content="20261229021303">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -228,8 +228,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228235237"></script>
-<script src="config.js?v=20261228235237"></script>
+<script src="data.js?v=20261229021303"></script>
+<script src="config.js?v=20261229021303"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -435,8 +435,29 @@ function pushPull(d,W,H,known){const c=document.createElement('canvas');c.width=
  for(let i=0;i<W*H;i++){const p=i*4;o[p]=d[p];o[p+1]=d[p+1];o[p+2]=d[p+2];o[p+3]=known[i]?255:0}x.putImageData(im,0,0);
  const lv=[c];let w=W,h=H;while(w>4&&h>4&&lv.length<10){w=Math.max(1,w>>1);h=Math.max(1,h>>1);const q=document.createElement('canvas');q.width=w;q.height=h;const qx=q.getContext('2d');qx.imageSmoothingEnabled=true;qx.drawImage(lv[lv.length-1],0,0,w,h);lv.push(q)}
  for(let k=lv.length-2;k>=0;k--){const t=lv[k].getContext('2d');t.globalCompositeOperation='destination-over';t.imageSmoothingEnabled=true;t.drawImage(lv[k+1],0,0,lv[k].width,lv[k].height)}return x.getImageData(0,0,W,H).data}
+// clean shave: remove dark beard hair inside the beard zone and rebuild skin from the client's own cheek colour,
+// with natural shading (jaw slightly darker, neck in shadow), a light shaved-skin shadow and the photo's own grain
+function shaveData(){const P=st.P;if(P._shave)return new ImageData(new Uint8ClampedArray(P._shave),P.W,P.H);
+ const{W,H,px,U,V,beardZ,oval,skL,skR,protect}=P,n=W*H,s0=px.data,L=st.L,F=st.F,cl=P.cls,aB=P.allowB,o=new Uint8ClampedArray(s0);
+ const lum=p=>(s0[p]+s0[p+1]+s0[p+2])/3,skin=[(skL[0]+skR[0])/2,(skL[1]+skR[1])/2,(skL[2]+skR[2])/2],sl=(skin[0]+skin[1]+skin[2])/3;
+ const vN=F.of(L[2]).v,vC=F.of(L[152]).v,vM=(F.of(L[61]).v+F.of(L[291]).v)/2;
+ // grain of the photo, measured on clean cheek skin
+ let gs=0,gk=0;[116,117,123,345,346,352].forEach(id=>{const c=L[id],r=Math.max(2,Math.round(F.s/40));for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const X=Math.round(c.x)+x,Y=Math.round(c.y)+y;if(X<1||Y<1||X>=W-1||Y>=H-1)continue;const p=(Y*W+X)*4;
+  const m=(lum(p-4)+lum(p+4)+lum(p-W*4)+lum(p+W*4))/4;gs+=(lum(p)-m)**2;gk++}});const grain=Math.min(14,Math.sqrt(gs/Math.max(1,gk))*1.1);
+ // beard density
+ const m=new Float32Array(n);for(let i=0;i<n;i++){const z=beardZ[i];if(z<.02)continue;if(aB&&aB[i]<.05)continue;const p=i*4,lu=lum(p);
+  const dark=clamp((sl*.9-lu)/(.33*sl),0,1),hc=cl&&cl[i]===1?.85:0;m[i]=z*Math.max(dark,hc)}
+ const mb=blurA(m,W,H,Math.max(2,Math.round(F.s/45)));for(let i=0;i<n;i++)m[i]=Math.min(1,Math.max(m[i],mb[i]*1.6));
+ const m2=blurA(m,W,H,Math.max(1,Math.round(F.s/110)));
+ for(let i=0;i<n;i++){let a=m2[i]*(1-protect[i])*(aB?aB[i]:1);if(a<.01)continue;a=Math.min(1,a*1.15);const p=i*4,u=U[i],v=V[i],ws=clamp(.5+u/.8,0,1);
+  const base=[skL[0]*(1-ws)+skR[0]*ws,skL[1]*(1-ws)+skR[1]*ws,skL[2]*(1-ws)+skR[2]*ws];
+  let f=1-.07*clamp((v-vN)/(vC-vN),0,1);const inF=clamp(oval[i]*1.4,0,1);f=f*inF+(.7-.08*clamp((v-vC)/.25,0,1))*(1-inF);
+  const sh=.22*clamp(m[i],0,1)*inF,h=((i*2654435761)>>>0)%1000/1000,h2=(((i+W)*2246822519)>>>0)%1000/1000,nz=(h+h2-1)*grain;
+  const t=[base[0]*f*(1-sh*.16),base[1]*f*(1-sh*.12),base[2]*f*(1-sh*.02)];
+  for(let c=0;c<3;c++)o[p+c]=s0[p+c]+(clamp(t[c]+nz,0,255)-s0[p+c])*a}
+ P._shave=o;return new ImageData(new Uint8ClampedArray(o),W,H)}
 async function tryOn(hid,bid){const P=st.P,W=P.W,H=P.H,n=W*H,L=st.L,F=st.F;let x0=1e9,x1=0,y0=1e9,y1=0;L.forEach(p=>{x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)});const fw=x1-x0,fh=y1-y0;
- const out0=(bid&&bid!=='keep')?lookData('keep','shave'):new ImageData(new Uint8ClampedArray(P.px.data),W,H),d=out0.data,us=userStats();
+ const out0=(bid&&bid!=='keep')?shaveData():new ImageData(new Uint8ClampedArray(P.px.data),W,H),d=out0.data,us=userStats();
  if(bid&&bid!=='keep'&&bid!=='clean'){const R=await refData(bid);const box=[Math.max(0,x0-fw*.2|0),Math.max(0,y0+fh*.3|0),Math.min(W,x1+fw*.2|0),Math.min(H,y1+fh*.45|0)];const lay=warpRef(R,'beard',box),v10=F.of(L[10]).v,Lf=F.of(L[152]).v-v10,vS=F.of(L[234]).v,vC=F.of(L[152]).v;
   // sideburns fade out towards the ear like a real fade, and nothing below the neck line
   for(let y=0;y<lay.h;y++)for(let x=0;x<lay.w;x++){const o=y*lay.w+x;if(!lay.a[o])continue;const i=(lay.y0+y)*W+lay.x0+x,v=P.V[i],u=Math.abs(P.U[i]);let f=1;
@@ -535,11 +556,12 @@ async function aiRun(){if(!st.aiOn||!$('#adv').checked||!st.L)return false;const
  catch(e){busy('');window.AI_GEM={ok:false,error:String(e)};return false}}
 
 // webcam photos are often hazy or washed out: stretch each colour channel so faces, hair and beards read clearly
-function autoLevels(x,w,h){const im=x.getImageData(0,0,w,h),d=im.data,n=w*h,H=[new Uint32Array(256),new Uint32Array(256),new Uint32Array(256)];
- for(let i=0;i<n*4;i+=8){H[0][d[i]]++;H[1][d[i+1]]++;H[2][d[i+2]]++}const tot=Math.ceil(n/2),lo=[],hi=[];
- for(let c=0;c<3;c++){let a=0,l=0,hh=255;for(let v=0;v<256;v++){a+=H[c][v];if(a>tot*.008){l=v;break}}a=0;for(let v=255;v>=0;v--){a+=H[c][v];if(a>tot*.005){hh=v;break}}lo.push(l);hi.push(hh)}
- const L0=Math.min(...lo),H0=Math.max(...hi);if(H0-L0>215)return;const lut=[0,1,2].map(c=>{const t=new Uint8ClampedArray(256),l=lo[c]*.6+L0*.4,hh=hi[c]*.6+H0*.4,r=Math.max(40,hh-l);for(let v=0;v<256;v++)t[v]=Math.pow(clamp((v-l)/r,0,1),1.05)*255;return t});
- for(let i=0;i<n*4;i+=4){d[i]=lut[0][d[i]];d[i+1]=lut[1][d[i+1]];d[i+2]=lut[2][d[i+2]]}x.putImageData(im,0,0)}
+function autoLevels(x,w,h){const im=x.getImageData(0,0,w,h),d=im.data,n=w*h,Hs=new Uint32Array(256);
+ for(let i=0;i<n*4;i+=8)Hs[(d[i]*77+d[i+1]*150+d[i+2]*29)>>8]++;const tot=Math.ceil(n/2);let a=0,l=0,hh=255;
+ for(let v=0;v<256;v++){a+=Hs[v];if(a>tot*.01){l=v;break}}a=0;for(let v=255;v>=0;v--){a+=Hs[v];if(a>tot*.01){hh=v;break}}
+ if(hh-l>190)return;// already has good contrast
+ const g=Math.min(1.6,235/Math.max(70,hh-l)),t=new Uint8ClampedArray(256);for(let v=0;v<256;v++)t[v]=(v-l)*g+6;
+ for(let i=0;i<n*4;i+=4){d[i]=t[d[i]];d[i+1]=t[d[i+1]];d[i+2]=t[d[i+2]]}x.putImageData(im,0,0)}
 async function analyse(img){err('');const MAX=1100;let w=img.naturalWidth||img.videoWidth||img.width,h=img.naturalHeight||img.videoHeight||img.height;const k=Math.min(1,MAX/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
  base.width=w;base.height=h;const bc=base.getContext('2d',{willReadFrequently:true});bc.drawImage(img,0,0,w,h);autoLevels(bc,w,h);
  view.width=w;view.height=h;view.getContext('2d').drawImage(base,0,0);$('#intro').style.display='none';$('#work').classList.add('on');st.cmp=false;$('#cv').classList.remove('cmp');
