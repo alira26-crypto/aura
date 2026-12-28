@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228165127">
+<meta name="build" content="20261228170627">
 <title>Price Brochure · Aura Studio · Ladies & Gents Salon, Lahore</title>
 <meta name="description" content="Aura Studio price brochure: deals, bridal & groom packages and service prices for ladies and gents. New Garden Town, Lahore. Call, WhatsApp or book online.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/brochure.html">
@@ -98,6 +98,16 @@ a{color:inherit}
 @media(max-width:640px){.nav{display:none}}
 #measure{position:absolute;left:-9999px;top:0;visibility:hidden}
 @media print{.bar,.nav,.hint{display:none}}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
+.feat div{border:1px solid var(--line);border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1.6) calc(var(--u)*1.8);background:#ffffff05}
+.feat span{font-size:calc(var(--u)*3.6);margin-right:calc(var(--u)*1)}
+.feat b{font-family:Georgia,serif;color:var(--gold2);font-size:1em}
+.feat p{color:var(--mut);font-size:.84em;line-height:1.32;margin-top:calc(var(--u)*.6)}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 calc(var(--u)*2.6) calc(var(--u)*10);}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;background:var(--gold);color:#140d03;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:1.1em}
+.steps b{font-family:Georgia,serif;font-size:1.12em;color:var(--ink)}.steps p{color:var(--mut);margin-top:calc(var(--u)*.6)}
+.note{margin-top:calc(var(--u)*2);padding:calc(var(--u)*2.2);border-left:3px solid var(--gold);background:rgba(245,166,35,.06);color:var(--mut);font-size:.9em;border-radius:0 calc(var(--u)*1) calc(var(--u)*1) 0}
 </style>
 </head>
 <body>
@@ -116,10 +126,10 @@ a{color:inherit}
 <button class="nav next" id="nNext" aria-label="Next page"></button>
 <div class="hint" id="hint">Tap or swipe to turn the page</div>
 <div id="measure"></div>
-<script src="data.js?v=20261228165127"></script>
-<script src="config.js?v=20261228165127"></script>
-<script src="rules.js?v=20261228165127"></script>
-<script src="qr.js?v=20261228165127"></script>
+<script src="data.js?v=20261228170627"></script>
+<script src="config.js?v=20261228170627"></script>
+<script src="rules.js?v=20261228170627"></script>
+<script src="qr.js?v=20261228170627"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
@@ -128,7 +138,9 @@ const rs=n=>'Rs '+Number(n).toLocaleString('en-PK');
 const price=n=>+n>0?rs(n):'Ask us';
 let A=null,PAGES=[],LEAVES=[],cur=0,mode='',busy=false;
 
-function applyPub(j){const D=window.AURA_DEFAULT;A=Object.assign({},D,j&&j.site||{});A.salon=Object.assign({},D.salon,(j&&j.site&&j.site.salon)||{})}
+function applyPub(j){const D=window.AURA_DEFAULT;A=Object.assign({},D,j&&j.site||{});A.salon=Object.assign({},D.salon,(j&&j.site&&j.site.salon)||{});A.settings=Object.assign({},D.settings,(j&&j.site&&j.site.settings)||{})}
+const t12=t=>{const[h,m]=String(t||'').split(':').map(Number);if(isNaN(h))return '';return ((h%12)||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?' AM':' PM')};
+const real=x=>x&&x.name&&!/^new (service|deal)$/i.test(String(x.name).trim());
 function secs(){return AuraRules.sections(A)}
 function wa(t){return 'https://wa.me/'+A.salon.whatsapp+(t?'?text='+encodeURIComponent(t):'')}
 const tel=p=>'tel:'+String(p).replace(/[^\d+]/g,'');
@@ -136,7 +148,11 @@ const tel=p=>'tel:'+String(p).replace(/[^\d+]/g,'');
 /* ---------- content as chapters of blocks ---------- */
 function chapters(){
  const S=A.salon,C=[],on=secs();
- const SV=(A.services||[]).filter(x=>on.some(s=>s.id===x.sec)),DL=(A.deals||[]).filter(d=>d.active&&on.some(s=>s.id===d.sec)),PK=A.packages||[];
+ const SV=(A.services||[]).filter(x=>real(x)&&on.some(s=>s.id===x.sec)),DL=(A.deals||[]).filter(d=>real(d)&&d.active&&on.some(s=>s.id===d.sec)),PK=(A.packages||[]).filter(real);
+ const ST=A.settings||{},hrs=(ST.open&&ST.close)?`Open daily · ${t12(ST.open)} – ${t12(ST.close)}`:(S.hours||'');
+ C.push({key:'why',eyebrow:'Welcome to Aura',title:'Why <i>Aura Studio</i>',toc:'Why Aura Studio',blocks:[
+  `<p class="intro">${esc(S.name)} is a ${esc((S.tag||'ladies & gents salon').toLowerCase())} in ${esc((S.address||'').split(',').slice(-2).join(',').trim()||'Lahore')}. Expert hands, premium products and a clean, calm space for every look.</p>`,
+  `<div class="feat">${[['✂️','Expert barbers & beauticians','Trained team for cuts, fades, skin, makeup and bridal work.'],['👩','Ladies only section','A private, separate space for our lady clients.'],['✨','Premium products','Quality brands for hair, skin and makeup.'],['🧼','Hygiene guaranteed','Clean tools and fresh towels for every client.'],['🏠','Home service',ST.homeService===false?'Ask reception about home visits.':(ST.homeNote||'We also come to you, at home.')],['🕘','Timings',hrs||'Call to confirm timings']].map(f=>`<div><span>${f[0]}</span><b>${esc(f[1])}</b><p>${esc(f[2])}</p></div>`).join('')}</div>`]});
  on.forEach(sc=>{const L=DL.filter(d=>d.sec===sc.id);if(!L.length)return;
   C.push({key:'deals-'+sc.id,eyebrow:'Fixed-price deals',title:`${esc(sc.name)} <i>Deals</i>`,toc:sc.name+' deals',blocks:L.map(d=>`<div class="deal"><div class="dt"><h3>${esc(d.name)}</h3><div class="pr">${price(d.price)}</div></div>${(d.items||[]).length?`<ul>${d.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}${+d.homePrice>0?`<div class="hp">At home: <b>${rs(d.homePrice)}</b></div>`:''}</div>`)})});
  if(PK.length)C.push({key:'pkgs',eyebrow:'Shaadi season',title:'Bridal &amp; Groom <i>Packages</i>',toc:'Bridal & groom packages',blocks:PK.map(p=>`<div class="deal pkg"><div class="dt"><h3>${esc(p.name)}</h3><div class="pr">${+p.price>0?rs(p.price):'DM for price'}</div></div>${(p.days||[]).map(d=>`<div class="day"><b>${esc(d[0])}</b><ul>${(d[1]||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}${+p.homePrice>0?`<div class="hp">At home: <b>${rs(p.homePrice)}</b></div>`:''}</div>`)});
@@ -144,6 +160,9 @@ function chapters(){
   const cats=[...new Set([...AuraRules.categories(A,sc.id).map(c=>c.name),...L.map(x=>x.cat)])].filter(c=>L.some(x=>x.cat===c));
   cats.forEach(c=>{B.push(`<div class="cat">${esc(c)}</div>`);L.filter(x=>x.cat===c).forEach(x=>B.push(`<div class="row"><span class="n">${esc(x.name)}</span><span class="p">${price(x.price)}</span><span class="h">${x.home===false?'Salon only':(+x.homePrice>0?rs(x.homePrice):(+x.price>0?'Ask us':'Ask us'))}</span></div>`))});
   C.push({key:'svc-'+sc.id,eyebrow:'Services & prices',title:`${esc(sc.name)} <i>Services</i>`,toc:sc.name+' services',blocks:B,cont:true})});
+ C.push({key:'how',eyebrow:'Easy booking',title:'How to <i>book</i>',toc:'How to book',blocks:[
+  `<ol class="steps"><li><b>Pick your service or deal</b><p>Choose from the deals, packages and price lists in this brochure.</p></li><li><b>Contact us</b><p>Call, WhatsApp or book online. Tell us the date, time, stylist (if any) and salon or home visit.</p></li><li><b>Get confirmation</b><p>Reception confirms your slot on WhatsApp and keeps you updated.</p></li><li><b>Relax and enjoy</b><p>Walk-ins are welcome too, subject to availability.</p></li></ol>`,
+  `<div class="note">${esc(hrs)}${ST.homeService===false?'':' · Home service available in Lahore'}<br>Prices are in Pakistani Rupees and may change. Please confirm the price when you book.</div>`]});
  const ph=S.phones||[];
  C.push({key:'contact',eyebrow:'Book your visit',title:'Contact &amp; <i>Booking</i>',toc:'Contact & booking',blocks:[
   `<div class="ct">`+
