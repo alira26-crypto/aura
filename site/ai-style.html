@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228225430">
+<meta name="build" content="20261228225556">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -217,8 +217,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228225430"></script>
-<script src="config.js?v=20261228225430"></script>
+<script src="data.js?v=20261228225556"></script>
+<script src="config.js?v=20261228225556"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -427,7 +427,7 @@ async function aiRun(){if(!st.aiOn||!$('#adv').checked||!st.L)return false;const
 
 async function analyse(img){err('');const MAX=1100;let w=img.naturalWidth||img.videoWidth||img.width,h=img.naturalHeight||img.videoHeight||img.height;const k=Math.min(1,MAX/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
  base.width=w;base.height=h;const bc=base.getContext('2d',{willReadFrequently:true});bc.drawImage(img,0,0,w,h);
- view.width=w;view.height=h;view.getContext('2d').drawImage(base,0,0);$('#intro').style.display='none';$('#work').classList.add('on');st.cmp=false;$('#cv').classList.remove('cmp');$('#btnCmp').setAttribute('aria-pressed','false');
+ view.width=w;view.height=h;view.getContext('2d').drawImage(base,0,0);$('#intro').style.display='none';$('#work').classList.add('on');st.cmp=false;$('#cv').classList.remove('cmp');
  window.scrollTo({top:0});busy('Loading AI model…<br><small>first time only, a few seconds</small>');
  let lm;try{const t=setTimeout(()=>busy('Reading your face and hair…'),400);lm=await detect(base);clearTimeout(t)}
  catch(e){console.error(e);busy('');back();err('The AI model could not load. Please check your internet connection and try again.');return}
