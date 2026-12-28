@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228191429">
+<meta name="build" content="20261228191652">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -213,8 +213,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228191429"></script>
-<script src="config.js?v=20261228191429"></script>
+<script src="data.js?v=20261228191652"></script>
+<script src="config.js?v=20261228191652"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -289,7 +289,7 @@ function skinAt(px,W,H,L,ids,r){const S=[];ids.forEach(i=>{const p=L[i];for(let 
  S.sort((a,b)=>a[3]-b[3]);const m=S.slice(S.length*.3|0,S.length*.8|0);const c=[0,0,0];m.forEach(p=>{c[0]+=p[0];c[1]+=p[1];c[2]+=p[2]});return c.map(v=>v/Math.max(1,m.length))}
 function prep(seg){const W=base.width,H=base.height,L=st.L,F=st.F,n=W*H;const px=base.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H);
  const U=new Float32Array(n),V=new Float32Array(n);for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){const dx=x-F.O.x,dy=y-F.O.y;U[i]=(dx*F.ex.x+dy*F.ex.y)/F.s;V[i]=(dx*F.ey.x+dy*F.ey.y)/F.s}
- let hair=null;if(seg){hair=new Uint8Array(n);for(let y=0,i=0;y<H;y++){const sy=Math.min(seg.h-1,(y*seg.h/H)|0);for(let x=0;x<W;x++,i++){const sx=Math.min(seg.w-1,(x*seg.w/W)|0);hair[i]=seg.d[sy*seg.w+sx]===1?1:0}}}
+ let hair=null,cls=null;if(seg){hair=new Uint8Array(n);cls=new Uint8Array(n);for(let y=0,i=0;y<H;y++){const sy=Math.min(seg.h-1,(y*seg.h/H)|0);for(let x=0;x<W;x++,i++){const sx=Math.min(seg.w-1,(x*seg.w/W)|0),c=seg.d[sy*seg.w+sx];cls[i]=c;hair[i]=c===1?1:0}}}
  const fo=i=>F.of(L[i]),r=Math.max(2,Math.round(F.s/45));
  const add=(p,du,dv)=>({x:p.x+(F.ex.x*du+F.ey.x*dv)*F.s,y:p.y+(F.ex.y*du+F.ey.y*dv)*F.s});
  const OV=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
@@ -306,7 +306,10 @@ function prep(seg){const W=base.width,H=base.height,L=st.L,F=st.F,n=W*H;const px
  const ck=sg=>[F.to(sg*.5,vA),F.to(sg*.49,vB-.02),F.to(sg*.33,vM-.07),F.to(sg*.25,vN-.01),F.to(sg*.32,vA-.03)];
  const cheek=maskOf(W,H,c=>{c.fill(smooth(ck(-1)));c.fill(smooth(ck(1)))},5);
  const skL=skinAt(px.data,W,H,L,[116,117,50,123],r),skR=skinAt(px.data,W,H,L,[345,346,280,352],r);
- st.P={W,H,px,U,V,hair,oval,beardZ,cheek,skL,skR,g:{vEarTop:fo(127).v,vEar:fo(234).v,v93:fo(93).v,vM,vJaw:fo(172).v}}}
+ // known clean skin (used to fill removed areas with real light and colour): skin classes, not lips, not beard zone, not dark
+ const lipsM=maskOf(W,H,c=>c.fill(smooth(LIPS)),2),sl=(skL[0]+skL[1]+skL[2]+skR[0]+skR[1]+skR[2])/2,skinK=new Uint8Array(n),dd=px.data;
+ for(let i=0;i<n;i++){const isSkin=cls?(cls[i]===2||cls[i]===3):oval[i]>.5;if(!isSkin||lipsM[i]>.1||beardZ[i]>.15)continue;const p=i*4;if(dd[p]+dd[p+1]+dd[p+2]<.5*sl)continue;skinK[i]=1}
+ st.P={W,H,px,U,V,hair,oval,beardZ,cheek,skL,skR,skinK,g:{vEarTop:fo(127).v,vEar:fo(234).v,v93:fo(93).v,vM,vJaw:fo(172).v}}}
 
 /* ---------- apply a look on the client's own photo (only removes / shortens) ---------- */
 function applyLook(h,b){const P=st.P;if(!P)return;const{W,H,px,U,V,hair,oval,beardZ,cheek,skL,skR,g}=P,n=W*H;const a=new Float32Array(n),k=new Float32Array(n).fill(1);
@@ -320,10 +323,17 @@ function applyLook(h,b){const P=st.P;if(!P)return;const{W,H,px,U,V,hair,oval,bea
     else if(b==='fade_low'||b==='fade_high'){const sd=sstep(.2,.34,Math.abs(U[i]));x=.9*bz*sd*clamp((vEnd-V[i])/(vEnd-vTop),0,1);kk=.9}}
    if(b!=='keep'&&cheek[i]>0)x=Math.max(x,.82*cheek[i]);
    if(x>a[i]){a[i]=x;k[i]=kk}}}
- const o=new ImageData(new Uint8ClampedArray(px.data),W,H),d=o.data;
- for(let i=0;i<n;i++){const x=a[i];if(x<=.004)continue;const sk=U[i]<0?skL:skR,p=i*4,nz=.95+.1*(((i*2654435761)>>>0)%1000)/1000,f=k[i]*nz;
-  d[p]=d[p]+(sk[0]*f-d[p])*x;d[p+1]=d[p+1]+(sk[1]*f-d[p+1])*x;d[p+2]=d[p+2]+(sk[2]*f-d[p+2])*x}
+ const o=new ImageData(new Uint8ClampedArray(px.data),W,H),d=o.data;let any=false;for(let i=0;i<n;i++)if(a[i]>.004){any=true;break}
+ if(any){const fl=fillField(a);
+  for(let i=0;i<n;i++){const x=a[i];if(x<=.004)continue;const p=i*4,nz=.96+.08*(((i*2654435761)>>>0)%1000)/1000,f=k[i]*nz;
+   d[p]=d[p]+(fl[p]*f-d[p])*x;d[p+1]=d[p+1]+(fl[p+1]*f-d[p+1])*x;d[p+2]=d[p+2]+(fl[p+2]*f-d[p+2])*x}}
  out.width=W;out.height=H;out.getContext('2d').putImageData(o,0,0);paint()}
+// push-pull fill: every removed pixel gets the smoothly averaged colour and light of the nearest clean skin
+function fillField(a){const{W,H,px,skinK}=st.P,s=px.data,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true}),im=x.createImageData(W,H),d=im.data;
+ for(let i=0;i<W*H;i++){const p=i*4;d[p]=s[p];d[p+1]=s[p+1];d[p+2]=s[p+2];d[p+3]=skinK[i]&&a[i]<.03?255:0}x.putImageData(im,0,0);
+ const lv=[c];let w=W,h=H;while(w>4&&h>4&&lv.length<10){w=Math.max(1,w>>1);h=Math.max(1,h>>1);const q=document.createElement('canvas');q.width=w;q.height=h;const qx=q.getContext('2d');qx.imageSmoothingEnabled=true;qx.imageSmoothingQuality='medium';qx.drawImage(lv[lv.length-1],0,0,w,h);lv.push(q)}
+ for(let k=lv.length-2;k>=0;k--){const t=lv[k].getContext('2d');t.globalCompositeOperation='destination-over';t.imageSmoothingEnabled=true;t.imageSmoothingQuality='high';t.drawImage(lv[k+1],0,0,lv[k].width,lv[k].height)}
+ return x.getImageData(0,0,W,H).data}
 function render(){if(!st.L)return;if(st.g==='M')applyLook(st.hair,st.beard);else{out.width=base.width;out.height=base.height;out.getContext('2d').drawImage(base,0,0);paint()}}
 function paint(){const W=base.width,H=base.height;view.width=W;view.height=H;const c=view.getContext('2d');c.drawImage(out,0,0);
  if(st.cmp){const x=W*st.split;c.save();c.beginPath();c.rect(0,0,x,H);c.clip();c.drawImage(base,0,0);c.restore();$('#split').style.left=(st.split*100)+'%'}}
