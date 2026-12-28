@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261229023026">
+<meta name="build" content="20261229023258">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -93,6 +93,7 @@ h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .chip{border:1px solid var(--line);background:#ffffff08;color:var(--ink);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;cursor:pointer}
 .chip.on{border-color:var(--gold);color:var(--gold2);background:#f5a62318}
+.tryoff{opacity:.35;pointer-events:none;filter:grayscale(.6)}
 .warn{margin-top:12px;font-size:13px;color:#ffcf8a;background:#f5a6230f;border:1px solid #f5a62333;border-radius:12px;padding:9px 12px;display:none}
 .sub{color:var(--mut);font-size:13.5px;line-height:1.5;margin:-4px 0 12px}
 .k2{color:var(--mut);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
@@ -201,9 +202,10 @@ footer a{color:var(--gold2)}
   </div>
   <h3>Try styles on your photo</h3>
   <p class="sub">Tap a style: real hair from the style photo is fitted to your own head and face so you can see it on you. Best with a straight, well-lit selfie. Your eyes, nose and lips are never changed.</p>
-  <div class="k2">Haircuts</div><div class="tstrip" id="tryH"></div>
+  <div class="warn" id="tryTurn"></div>
+  <div id="tryWrap"><div class="k2">Haircuts</div><div class="tstrip" id="tryH"></div>
   <div id="tryBeardBox"><div class="k2" style="margin-top:12px">Beard (khat)</div><div class="tstrip" id="tryB"></div></div>
-  <label class="kc"><input type="checkbox" id="keepCol"> Keep the style's own hair colour</label>
+  <label class="kc"><input type="checkbox" id="keepCol"> Keep the style's own hair colour</label></div>
   <h3 id="hHair">More ideas</h3>
   <p class="sub">Suggestions: real photos of each style, ranked for your face. <b>✓</b> = can be cut from your hair today. <b>⏳</b> = needs a little more length first. Tap one to choose it.</p>
   <div class="looks" id="hairG"></div>
@@ -228,8 +230,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261229023026"></script>
-<script src="config.js?v=20261229023026"></script>
+<script src="data.js?v=20261229023258"></script>
+<script src="config.js?v=20261229023258"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -487,10 +489,13 @@ async function tryOn(hid,bid){const P=st.P,W=P.W,H=P.H,n=W*H,L=st.L,F=st.F;let x
   composite(d,W,lay,R.hs,st.keepCol?null:us,false,P.allowH)}
  return out0}
 async function ensurePrep(){if(st.P)return;busy('Reading your hair…');const seg=await segment(base);prep(seg);busy('')}
-async function applyTry(){if(!st.L)return;const h=st.tryH,b=st.tryB;if(!h&&(!b||b==='keep')){render();return}
+const TURNED=()=>!!(st.m&&Math.abs(st.m.yaw)>.2);
+async function applyTry(){if(!st.L)return;if(TURNED()){render();return}const h=st.tryH,b=st.tryB;if(!h&&(!b||b==='keep')){render();return}
  busy('Fitting the style to your photo…');try{await ensurePrep();const o=await tryOn(h,b);out.width=o.width;out.height=o.height;out.getContext('2d').putImageData(o,0,0);busy('');paint()}
  catch(e){console.error(e);busy('');err('This style photo could not be fitted. Please try another style.')}}
-function tryUI(){const kind=st.g==='M'?'M':'F',mk=(el,list,cur,on)=>{el.innerHTML='';list.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='tst'+(it.id===cur?' on':'');
+function tryUI(){const tn=$('#tryTurn'),tw=$('#tryWrap');if(tn&&tw){const t=TURNED();tw.classList.toggle('tryoff',t);
+  tn.innerHTML=t?'<b>Please use a straight, front-facing photo for the try-on.</b><br>Your face is turned to the side, so a style cannot be fitted to it correctly. Look straight at the camera and take a new selfie. Your face shape and style suggestions below still work.':'';tn.style.display=t?'block':'none'}
+ const kind=st.g==='M'?'M':'F',mk=(el,list,cur,on)=>{el.innerHTML='';list.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='tst'+(it.id===cur?' on':'');
   b.innerHTML=it.id===''||it.id==='keep'||it.id==='clean'?`<span class="ic">${it.id===''?'💇':it.id==='keep'?'🧔':'🪒'}</span><small>${esc(it.n)}</small>`:`<img loading="lazy" src="${TIMG(it.id)}" alt=""><small>${esc(it.n)}</small>`;b.onclick=()=>on(it.id);el.appendChild(b)})};
  mk($('#tryH'),[{id:'',n:'My hair'}].concat(TRY[kind]).map(x=>x.id===''?{id:'',n:'My hair'}:x),st.tryH||'',id=>{st.tryH=id||null;tryUI();applyTry()});
  $('#tryBeardBox').style.display=st.g==='M'?'':'none';if(st.g==='M')mk($('#tryB'),TRY.B,st.tryB||'keep',id=>{st.tryB=id;tryUI();applyTry()})}
