@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="build" content="20261228180029">
+<title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
+<meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
+<link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
+<meta property="og:title" content="AI Style Finder · Aura Studio">
+<meta property="og:description" content="Find the haircut and beard that suit your face shape, and preview them on your own photo. Free and private.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://alira26-crypto.github.io/aura/site/img/logo.png">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://storage.googleapis.com" crossorigin>
+<style>
+:root{--bg:#0b0a09;--ink:#f6f1e7;--mut:#b9ae9a;--gold:#f5a623;--gold2:#ffd28a;--card:#15120e;--line:#2d261c;--cream:#ffecc8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:radial-gradient(ellipse at 50% 0%,#211a10 0%,#0b0a09 60%) fixed;color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;min-height:100vh}
+a{color:inherit}
+button{font-family:inherit}
+.bar{position:sticky;top:0;height:58px;display:flex;align-items:center;gap:10px;padding:0 14px;background:rgba(11,10,9,.92);border-bottom:1px solid var(--line);z-index:50;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bar .home{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:Georgia,serif;color:var(--gold2);font-size:17px;white-space:nowrap}
+.bar .home img{width:32px;height:32px;border-radius:50%}
+.bar .sp{flex:1}
+.bb{background:#ffffff10;border:1px solid var(--line);color:var(--ink);height:38px;min-width:38px;padding:0 14px;border-radius:999px;font:600 14px/1 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;white-space:nowrap}
+.bb:hover{border-color:var(--gold);color:var(--gold2)}
+.bb.g{background:var(--gold);color:#140d03;border-color:var(--gold)}.bb.g:hover{color:#140d03;filter:brightness(1.06)}
+.bb.lg{height:50px;padding:0 22px;font-size:16px}
+.bb[disabled]{opacity:.4;pointer-events:none}
+@media(max-width:640px){.bar .home span{display:none}.hide-m{display:none!important}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.eyebrow{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:700}
+h1{font-family:Georgia,serif;font-weight:700;font-size:clamp(34px,6vw,58px);line-height:1.05;margin:10px 0 12px}
+h1 em{color:var(--gold2);font-style:italic}
+h2{font-family:Georgia,serif;font-size:24px;margin-bottom:6px}
+h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:22px 0 10px}
+.lead{color:var(--mut);font-size:17px;line-height:1.55;max-width:640px}
+.intro{padding:46px 0 26px;text-align:center}
+.intro .lead{margin:0 auto}
+.seg{display:inline-flex;background:#ffffff0d;border:1px solid var(--line);border-radius:999px;padding:4px;margin:24px 0 18px}
+.seg button{background:none;border:0;color:var(--mut);font-weight:700;font-size:15px;padding:10px 22px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--gold);color:#140d03}
+.start{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.tips{display:flex;gap:10px 18px;justify-content:center;flex-wrap:wrap;margin-top:20px;color:var(--mut);font-size:13px}
+.tips span::before{content:"✓ ";color:var(--gold)}
+.priv{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:var(--cream);background:#f5a6230f;border:1px solid #f5a62333;padding:8px 14px;border-radius:999px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px auto 10px;max-width:900px;text-align:left}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.how b{display:block;color:var(--gold2);font-family:Georgia,serif;font-size:18px;margin-bottom:4px}
+.how p{color:var(--mut);font-size:14px;line-height:1.45}
+@media(max-width:720px){.how{grid-template-columns:1fr}}
+/* camera */
+.cam{position:fixed;inset:0;background:#000;z-index:80;display:none;flex-direction:column}
+.cam.on{display:flex}
+.cam video{flex:1;width:100%;min-height:0;object-fit:cover;transform:scaleX(-1);background:#000}
+.cam .guide{position:absolute;left:50%;top:44%;width:min(62vw,340px);aspect-ratio:3/4;transform:translate(-50%,-50%);border:2px dashed #ffd28acc;border-radius:50%;pointer-events:none;box-shadow:0 0 0 999px rgba(0,0,0,.28)}
+.cam .msg{position:absolute;top:calc(14px + env(safe-area-inset-top));left:0;right:0;text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 4px #000}
+.cam .ctl{display:flex;align-items:center;justify-content:space-around;padding:18px 18px calc(18px + env(safe-area-inset-bottom));background:#0b0a09}
+.shutter{width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:var(--gold);cursor:pointer}
+.shutter:active{transform:scale(.94)}
+/* work */
+.work{display:none;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;padding:26px 0 40px;align-items:start}
+.work.on{display:grid}
+@media(max-width:900px){.work{grid-template-columns:1fr;gap:18px;padding-top:16px}}
+.viewer{position:sticky;top:72px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px}
+@media(max-width:900px){.viewer{position:relative;top:0}}
+.cv{position:relative;border-radius:14px;overflow:hidden;background:#000;line-height:0;touch-action:pan-y}
+.cv canvas{width:100%;height:auto;display:block}
+.cv .split{position:absolute;top:0;bottom:0;width:2px;background:var(--gold2);box-shadow:0 0 8px #000;pointer-events:none;display:none}
+.cv .split::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--gold);color:#140d03;font:700 17px/34px Arial;text-align:center}
+.cv .tag{position:absolute;top:10px;font:700 11px/1 Arial;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;padding:6px 9px;border-radius:999px;display:none}
+.cv .tag.l{left:10px}.cv .tag.r{right:10px;color:var(--gold2)}
+.cv.cmp .split,.cv.cmp .tag{display:block}
+.busy{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(0,0,0,.55);color:#fff;font-size:15px;line-height:1.4;text-align:center;padding:20px}
+.busy.on{display:flex}
+.spin{width:38px;height:38px;border:3px solid #ffffff33;border-top-color:var(--gold);border-radius:50%;animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.vbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.vbar .sp{flex:1}
+.panel{min-width:0}
+.shape{background:linear-gradient(135deg,#1d160d,#15120e);border:1px solid #f5a62344;border-radius:20px;padding:18px}
+.shape .k{color:var(--mut);font-size:13px}
+.shape .nm{font-family:Georgia,serif;font-size:34px;color:var(--gold2);margin:2px 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.shape .nm small{font:600 13px Arial;color:var(--mut)}
+.shape p{color:var(--cream);font-size:15px;line-height:1.5}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:7px 10px;align-items:center;margin-top:14px;font-size:13px;color:var(--mut)}
+.bars i{display:block;height:7px;border-radius:9px;background:#ffffff12;overflow:hidden}
+.bars i b{display:block;height:100%;background:linear-gradient(90deg,#b8741a,var(--gold2));border-radius:9px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:#ffffff08;color:var(--ink);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{border-color:var(--gold);color:var(--gold2);background:#f5a62318}
+.warn{margin-top:12px;font-size:13px;color:#ffcf8a;background:#f5a6230f;border:1px solid #f5a62333;border-radius:12px;padding:9px 12px;display:none}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:420px){.opts{grid-template-columns:1fr}}
+.opt{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover{border-color:#f5a62388}
+.opt.on{border-color:var(--gold);background:#f5a62314;box-shadow:0 0 0 1px var(--gold) inset}
+.opt b{display:block;font-size:15px;margin-bottom:4px;padding-right:62px}
+.opt span{display:block;color:var(--mut);font-size:13px;line-height:1.4}
+.opt .bd{position:absolute;top:11px;right:10px;font:700 10px/1 Arial;letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:999px;background:var(--gold);color:#140d03}
+.opt .bd.ok{background:#ffffff14;color:var(--gold2)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);cursor:pointer;position:relative}
+.sw button.on{border-color:var(--gold2);box-shadow:0 0 0 3px #f5a62355}
+.sw button.auto{background:conic-gradient(#2a1d14,#6b4a33,#151110,#9a7048,#2a1d14);font:700 9px/34px Arial;color:#fff}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.note{color:var(--mut);font-size:12.5px;line-height:1.5;margin-top:16px}
+.err{display:none;margin:18px auto 0;max-width:560px;background:#3a1410;border:1px solid #7a2a20;color:#ffd6cc;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.45}
+footer{border-top:1px solid var(--line);padding:22px 0 calc(28px + env(safe-area-inset-bottom));color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
+footer a{color:var(--gold2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="bar">
+ <a class="home" href="index.html"><img src="img/logo.png" alt="Aura Studio"><span>Aura Studio</span></a>
+ <div class="sp"></div>
+ <a class="bb hide-m" href="brochure.html">📖 Prices</a>
+ <a class="bb" id="waTop" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>
+ <a class="bb g" href="index.html#book">Book now</a>
+</header>
+
+<main class="wrap">
+<section class="intro" id="intro">
+ <div class="eyebrow">Free · AI · Private</div>
+ <h1>AI <em>Style</em> Finder</h1>
+ <p class="lead">Take a selfie or upload a photo. Our AI reads your face shape and shows the haircut and beard that suit you best, previewed on your own photo.</p>
+ <div class="seg" role="tablist" aria-label="Who is it for"><button id="gM" class="on" role="tab" aria-selected="true">Gents</button><button id="gF" role="tab" aria-selected="false">Ladies</button></div>
+ <div class="start">
+  <button class="bb g lg" id="btnCam">📷 Take a selfie</button>
+  <button class="bb lg" id="btnUp">🖼️ Upload a photo</button>
+  <input type="file" id="file" accept="image/*" class="sr" aria-label="Upload a photo">
+ </div>
+ <div class="tips"><span>Face the camera straight</span><span>Good light, no sunglasses</span><span>Hair off your forehead</span></div>
+ <div class="priv">🔒 Your photo is analysed on your device and never uploaded.</div>
+ <div class="err" id="err"></div>
+ <div class="how">
+  <div><b>1 · Your photo</b><p>A clear front-facing selfie or any photo from your gallery.</p></div>
+  <div><b>2 · Face shape</b><p>AI maps 478 points on your face and measures forehead, cheekbones, jaw and length.</p></div>
+  <div><b>3 · Your best look</b><p>Haircuts and beards picked for your shape, previewed on you. Book it in one tap.</p></div>
+ </div>
+</section>
+
+<section class="work" id="work" aria-live="polite">
+ <div class="viewer">
+  <div class="cv" id="cv">
+   <canvas id="view" aria-label="Your style preview"></canvas>
+   <div class="split" id="split"></div><span class="tag l">Before</span><span class="tag r">After</span>
+   <div class="busy" id="busy"><div class="spin"></div><div id="busyT">Loading AI…</div></div>
+  </div>
+  <div class="vbar">
+   <button class="bb" id="btnCmp" aria-pressed="false">⇆ Before / After</button>
+   <div class="sp"></div>
+   <button class="bb" id="btnNew">↺ New photo</button>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="shape">
+   <div class="k">Your face shape</div>
+   <div class="nm"><span id="shName">–</span><small id="shConf"></small></div>
+   <p id="shDesc"></p>
+   <div class="bars" id="bars"></div>
+   <div class="warn" id="warn"></div>
+   <div class="k" style="margin-top:14px">Not quite right? Pick your shape:</div>
+   <div class="chips" id="shChips"></div>
+  </div>
+  <h3 id="hHair">Haircuts for you</h3>
+  <div class="opts" id="hairList"></div>
+  <div id="beardBox"><h3>Beard styles for you</h3><div class="opts" id="beardList"></div></div>
+  <h3>Hair colour in preview</h3>
+  <div class="sw" id="sw"></div>
+  <div class="acts">
+   <a class="bb g lg" id="btnBook" href="#" target="_blank" rel="noopener">💬 Book this look</a>
+   <button class="bb lg" id="btnSave">⬇ Save photo</button>
+   <a class="bb lg" href="index.html#book">📅 Book online</a>
+  </div>
+  <p class="note">The preview is an AI guide drawn on your photo, so your own hair or beard may still show around it. Your stylist will fine-tune the cut for your hair type and growth. Nothing is uploaded or stored.</p>
+ </div>
+</section>
+</main>
+
+<div class="cam" id="cam" role="dialog" aria-label="Camera">
+ <video id="vid" playsinline muted autoplay></video>
+ <div class="guide"></div>
+ <div class="msg">Fit your face in the oval · look straight</div>
+ <div class="ctl"><button class="bb" id="camX">Cancel</button><button class="shutter" id="shot" aria-label="Take photo"></button><button class="bb" id="camUp">Gallery</button></div>
+</div>
+
+<footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
+
+<script src="data.js?v=20261228180029"></script>
+<script src="config.js?v=20261228180029"></script>
+<script type="module">
+const $=s=>document.querySelector(s);
+/* ---------- salon data ---------- */
+let A=window.AURA_DEFAULT||{salon:{}};
+try{const j=JSON.parse(localStorage.getItem('aura_pub')||'null');if(j&&j.site&&j.site.salon)A={...A,salon:{...A.salon,...j.site.salon}}}catch(e){}
+const wa=t=>'https://wa.me/'+(A.salon.whatsapp||'923349407650')+(t?'?text='+encodeURIComponent(t):'');
+$('#waTop').href=wa('Hi Aura Studio!');
+
+/* ---------- AI model (free, Google MediaPipe Face Landmarker, runs on device) ---------- */
+const MPV='0.10.14',MPU=`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MPV}`;
+const MODEL='https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+let lmP=null;
+function getLM(){if(!lmP)lmP=(async()=>{const v=await import(MPU+'/vision_bundle.mjs');const fs=await v.FilesetResolver.forVisionTasks(MPU+'/wasm');
+ return v.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:'CPU'},runningMode:'IMAGE',numFaces:1,minFaceDetectionConfidence:0.4,minFacePresenceConfidence:0.4})})().catch(e=>{lmP=null;throw e});return lmP}
+async function detect(cnv){if(window.AI_DETECT)return window.AI_DETECT(cnv);const lm=await getLM();const r=lm.detect(cnv);return r&&r.faceLandmarks&&r.faceLandmarks[0]||null}
+
+/* ---------- helpers ---------- */
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t;
+const lp=(p,q,t)=>({x:lerp(p.x,q.x,t),y:lerp(p.y,q.y,t)});
+const dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hex(h){h=h.replace('#','');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+const rgba=(c,f,a)=>`rgba(${clamp(c[0]*f|0,0,255)},${clamp(c[1]*f|0,0,255)},${clamp(c[2]*f|0,0,255)},${a})`;
+function smooth(pts,closed=true){const p=new Path2D(),n=pts.length;if(n<3)return p;const g=i=>closed?pts[(i+n)%n]:pts[clamp(i,0,n-1)];
+ p.moveTo(pts[0].x,pts[0].y);const m=closed?n:n-1;for(let i=0;i<m;i++){const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);
+ p.bezierCurveTo(p1.x+(p2.x-p0.x)/6,p1.y+(p2.y-p0.y)/6,p2.x-(p3.x-p1.x)/6,p2.y-(p3.y-p1.y)/6,p2.x,p2.y)}if(closed)p.closePath();return p}
+function frame(L){const a=L[234],b=L[454],O={x:(a.x+b.x)/2,y:(a.y+b.y)/2};let ex={x:b.x-a.x,y:b.y-a.y};const s=Math.hypot(ex.x,ex.y);ex={x:ex.x/s,y:ex.y/s};const ey={x:-ex.y,y:ex.x};
+ const to=(u,v)=>({x:O.x+(ex.x*u+ey.x*v)*s,y:O.y+(ex.y*u+ey.y*v)*s});const of=p=>{const dx=p.x-O.x,dy=p.y-O.y;return{u:(dx*ex.x+dy*ex.y)/s,v:(dx*ey.x+dy*ey.y)/s}};
+ return{O,ex,ey,s,to,of,dir:(du,dv)=>({x:ex.x*du+ey.x*dv,y:ex.y*du+ey.y*dv})}}
+
+/* ---------- face shape ---------- */
+const SH={
+ oval:{n:'Oval',d:'Balanced proportions with a gently rounded jaw: the most versatile shape. Most cuts suit you, so we pick ones that keep that balance.'},
+ round:{n:'Round',d:'Soft jawline with similar width and length. Height on top and cleaner sides add length and definition.'},
+ square:{n:'Square',d:'Strong, angular jaw with a wide forehead. Classic, tidy cuts show it off; a softer beard line adds balance.'},
+ oblong:{n:'Oblong',d:'Face is clearly longer than it is wide. Avoid extra height; fringes and fuller sides balance the length.'},
+ heart:{n:'Heart',d:'Wider forehead and cheekbones with a narrower, pointed chin. Add fullness lower down and soften the forehead.'},
+ diamond:{n:'Diamond',d:'Cheekbones are the widest part, with a narrower forehead and chin. Texture on top and fullness at the chin balance you.'}};
+const SHK=Object.keys(SH);
+// population reference (MediaPipe ratios); calibrated on test portraits
+const REF={r:{m:1.20,s:0.07},f:{m:0.80,s:0.04},j:{m:0.81,s:0.04},a:{m:144,s:6},c:{m:0.50,s:0.05}};
+const PROTO={oval:[0.3,0,-0.3,0.2,-0.3],round:[-1.3,0.1,0.4,1.0,0.4],square:[-0.7,0.4,1.3,-1.2,0.8],oblong:[1.7,0,0,0,0],heart:[0.2,1.1,-1.1,0.3,-1.0],diamond:[0.2,-1.2,-0.9,0,-0.8]};
+function measure(L){const d=(a,b)=>dist(L[a],L[b]);const ang=(a,b,c)=>{const u={x:L[a].x-L[b].x,y:L[a].y-L[b].y},v={x:L[c].x-L[b].x,y:L[c].y-L[b].y};return Math.acos(clamp((u.x*v.x+u.y*v.y)/Math.hypot(u.x,u.y)/Math.hypot(v.x,v.y),-1,1))*180/Math.PI};
+ const len=d(10,152),wc=d(234,454),wf=d(54,284),wj=d(172,397),wch=d(148,377);
+ const dl=d(1,234),dr=d(1,454);
+ return{r:len/wc,f:wf/wc,j:wj/wc,a:(ang(234,172,152)+ang(454,397,152))/2,c:wch/wj,yaw:(dl-dr)/(dl+dr),len,wc,wf,wj}}
+function classify(m){const z=[(m.r-REF.r.m)/REF.r.s,(m.f-REF.f.m)/REF.f.s,(m.j-REF.j.m)/REF.j.s,(m.a-REF.a.m)/REF.a.s,(m.c-REF.c.m)/REF.c.s];const W=[1.4,0.8,1,0.7,0.6];
+ const sc={};let tot=0;for(const k of SHK){let e=0;PROTO[k].forEach((p,i)=>e+=W[i]*(z[i]-p)**2);sc[k]=Math.exp(-e/2.2);tot+=sc[k]}
+ for(const k of SHK)sc[k]/=tot;const best=SHK.slice().sort((a,b)=>sc[b]-sc[a]);return{best:best[0],sc,z}}
+
+/* ---------- styles + which shapes they suit (0-3) ---------- */
+const c2=ph=>Math.pow(Math.max(0,Math.cos(ph*Math.PI/180)),1.4);
+const bump=(ph,c,w)=>Math.exp(-(((ph-c)/w)**2));
+const HAIR_M=[
+ {id:'quiff',n:'Textured Quiff',w:'Lift at the front adds height; short faded sides.',pm:108,T:ph=>.035+.035*c2(ph)+.11*bump(ph,-6,36),hl:.02,flow:'quiff',len:.10,fade:1,s:{oval:3,round:3,square:3,oblong:0,heart:1,diamond:2}},
+ {id:'pomp',n:'Pompadour',w:'Classic swept-up volume that lengthens the face.',pm:108,T:ph=>.03+.04*c2(ph)+.17*bump(ph,0,44),hl:.02,flow:'up',len:.13,fade:1,s:{oval:3,round:3,square:2,oblong:0,heart:0,diamond:1}},
+ {id:'side',n:'Classic Side Part',w:'Neat, timeless and office-ready; suits almost everyone.',pm:110,T:ph=>.035+.065*c2(ph)+(ph>0?.018*c2(ph):0),hl:.015,part:-.17,flow:'part',len:.11,fade:.5,s:{oval:3,round:2,square:3,oblong:2,heart:2,diamond:2}},
+ {id:'crop',n:'Textured Crop + Fringe',w:'Forward fringe shortens a long face and softens a wide forehead.',pm:108,T:ph=>.03+.05*c2(ph),fringe:.6,ft:'straight',flow:'fwd',len:.08,fade:1,s:{oval:3,round:0,square:2,oblong:3,heart:3,diamond:3}},
+ {id:'crew',n:'Crew Cut',w:'Short and sharp; shows off a strong jaw. Low maintenance.',pm:108,T:ph=>.022+.035*c2(ph),hl:.012,flow:'crew',len:.04,fade:1,s:{oval:3,round:1,square:3,oblong:1,heart:1,diamond:2}},
+ {id:'slick',n:'Slick-back Undercut',w:'Longer top combed back with very short sides.',pm:108,T:ph=>.012+.07*c2(ph),hl:.04,flow:'back',len:.14,fade:1.4,s:{oval:3,round:2,square:3,oblong:0,heart:1,diamond:2}},
+ {id:'flow',n:'Medium Flow',w:'Longer layers over the ears add width to slim, long faces.',pm:124,T:ph=>.05+.075*c2(ph),hl:.02,part:.12,flow:'flow',len:.16,fade:0,s:{oval:2,round:0,square:2,oblong:3,heart:3,diamond:3}}];
+const HAIR_F=[
+ {id:'layers',n:'Long Layers',w:'Face-framing layers that slim and lengthen.',long:1,bot:.6,inU:.34,flare:.1,T:ph=>.05+.05*c2(ph),part:-.06,flow:'long',len:.22,s:{oval:3,round:3,square:3,oblong:1,heart:2,diamond:2}},
+ {id:'waves',n:'Side-swept Waves',w:'Soft waves and a side fringe soften angles.',long:1,bot:.48,inU:.34,flare:.16,T:ph=>.06+.06*c2(ph),part:-.24,fringe:.5,ft:'side',flow:'long',wave:1,len:.2,s:{oval:3,round:3,square:3,oblong:2,heart:3,diamond:3}},
+ {id:'lob',n:'Lob (Long Bob)',w:'Collarbone length: modern, easy and flattering.',long:1,bot:.28,inU:.38,flare:.06,T:ph=>.05+.05*c2(ph),part:-.12,flow:'long',len:.18,s:{oval:3,round:2,square:2,oblong:3,heart:3,diamond:3}},
+ {id:'bob',n:'Chin-length Bob',w:'Adds width at the jaw: great for long or heart faces.',long:1,bot:-.02,inU:.42,flare:.02,T:ph=>.06+.05*c2(ph),part:.14,flow:'long',len:.14,s:{oval:3,round:0,square:0,oblong:3,heart:3,diamond:2}},
+ {id:'curtain',n:'Curtain Bangs',w:'Centre-parted fringe that frames the cheekbones.',long:1,bot:.45,inU:.34,flare:.1,T:ph=>.05+.05*c2(ph),part:0,fringe:.55,ft:'curtain',flow:'long',len:.2,s:{oval:3,round:2,square:3,oblong:3,heart:3,diamond:3}},
+ {id:'pixie',n:'Pixie Cut',w:'Short and chic; shows off cheekbones and eyes.',pm:112,T:ph=>.04+.05*c2(ph),fringe:.45,ft:'side',flow:'pixie',len:.07,fade:.3,s:{oval:3,round:0,square:1,oblong:1,heart:2,diamond:3}}];
+const BEARD=[
+ {id:'none',n:'Clean Shave',w:'Fresh and sharp.',s:{oval:2,round:1,square:2,oblong:1,heart:0,diamond:1}},
+ {id:'stubble',n:'Light Stubble',w:'Adds shadow and definition without weight.',rg:'full',t:0,ext:0,stub:1,s:{oval:3,round:2,square:3,oblong:3,heart:2,diamond:3}},
+ {id:'boxed',n:'Short Boxed Beard',w:'Tidy lines, keeps the jaw sharp.',rg:'full',t:.025,ext:.035,dens:.72,len:.035,s:{oval:3,round:2,square:2,oblong:3,heart:3,diamond:3}},
+ {id:'full',n:'Full Beard',w:'Adds width and strength at the chin.',rg:'full',t:.055,ext:.12,dens:.86,len:.06,hi:.03,s:{oval:3,round:1,square:2,oblong:1,heart:3,diamond:3}},
+ {id:'duck',n:'Ducktail Beard',w:'Longer, pointed chin lengthens a round face.',rg:'full',t:.04,ext:.12,pt:.11,dens:.84,len:.06,s:{oval:2,round:3,square:2,oblong:0,heart:2,diamond:2}},
+ {id:'circle',n:'Circle Beard',w:'Rounds and softens a square jaw.',rg:'circle',t:.015,ext:.03,dens:.8,len:.03,s:{oval:2,round:0,square:3,oblong:2,heart:1,diamond:1}},
+ {id:'goatee',n:'Goatee',w:'Draws focus to the chin and lengthens the face.',rg:'goatee',t:.015,ext:.04,dens:.8,len:.03,s:{oval:2,round:3,square:3,oblong:0,heart:1,diamond:1}}];
+const COLORS=[['auto','Natural'],['#141110','Jet black'],['#2e211a','Dark brown'],['#5b3a26','Chestnut'],['#8b5e3c','Caramel'],['#b48a5a','Honey']];
+
+/* ---------- state ---------- */
+const st={g:'M',img:null,L:null,F:null,m:null,cls:null,shape:null,hair:null,beard:null,color:'auto',auto:'#2a201a',seed:1,cmp:false,split:.5};
+const base=document.createElement('canvas'),out=document.createElement('canvas'),view=$('#view');
+
+/* ---------- hair renderer ---------- */
+function hairPoly(F,L,S){const fo=i=>F.of(L[i]);const v10=fo(10).v,v152=fo(152).v,Lf=v152-v10;const vT=v10-.20*Lf,vc=v10+.18*Lf,bv=vc-vT,a=.54;
+ const R=rng(st.seed+7),P=[];const T=S.T;
+ const hl=S.hl||0,up=(p,w)=>({x:p.x-F.ey.x*w*F.s,y:p.y-F.ey.y*w*F.s});
+ const vBrow=(fo(105).v+fo(334).v)/2;
+ // hairline right->left, fringe aware
+ const HL=[356,389,251,284,332,297,338,10,109,67,103,54,21,162,127];
+ let inner=[];
+ if(S.fringe){const keepR=[356,389,251],keepL=[21,162,127];inner.push(...keepR.map(i=>L[i]));
+  const n=14;for(let k=0;k<=n;k++){const u=lerp(.40,-.40,k/n),au=Math.abs(u)/.4;let dep=S.fringe;
+   if(S.ft==='curtain')dep*=(.12+.88*Math.pow(au,1.1));else if(S.ft==='side')dep*=(.2+.8*(u+.4)/.8);
+   const vH=v10+.13*au*au,vF=vBrow-.05;let v=lerp(vH,vF,dep)+(R()-.5)*.025;if(S.ft==='straight')v+=u*.05;inner.push(F.to(u,v))}
+  inner.push(...keepL.map(i=>L[i]))}
+ else inner=HL.map(i=>{const u=Math.abs(fo(i).u);return up(L[i],hl*clamp(1-u/.5,0,1))});
+ const arc=(p0,p1)=>{const r=[];for(let ph=p0;p0<p1?ph<=p1+.01:ph>=p1-.01;ph+=p0<p1?4:-4){const q=ph*Math.PI/180,t=T(ph);r.push(F.to(Math.sin(q)*(a+t),vc-Math.cos(q)*(bv+t)))}return r};
+ if(!S.long){const pm=S.pm;P.push(...arc(-pm,pm));
+  const sbR=lp(L[356],L[454],.55),sbL=lp(L[127],L[234],.55),o=k=>F.dir(k,0);
+  const eR=o(.03),eL=o(-.03);
+  if(pm>118){const q=pm*Math.PI/180,vEnd=vc-Math.cos(q)*bv;P.push(F.to(.55,vEnd+.04),F.to(.5,vEnd+.06));P.push(...inner);P.push(F.to(-.5,vEnd+.06),F.to(-.55,vEnd+.04))}
+  else{P.push({x:sbR.x+eR.x*F.s,y:sbR.y+eR.y*F.s},sbR,...inner,sbL,{x:sbL.x+eL.x*F.s,y:sbL.y+eL.y*F.s})}
+  return{P,vc,vT,v10,v152}}
+ // long
+ const vBot=v152+S.bot,ph0=100,q0=ph0*Math.PI/180,side=a+T(ph0),vS=vc-Math.cos(q0)*(bv+T(ph0));
+ const down=sg=>{const r=[];const n=10;for(let k=1;k<=n;k++){const t=k/n,v=lerp(vS,vBot,t);let u=side+S.flare*t*t+(S.wave?.025*Math.sin(t*9):0);r.push(F.to(sg*u,v))}return r};
+ const tips=(sg)=>{const r=[];const n=7;for(let k=0;k<=n;k++){const t=k/n,u=lerp(side+S.flare,S.inU,t);r.push(F.to(sg*u,vBot+(R()-.5)*.05-.04*Math.sin(t*Math.PI)))}return r};
+ const ovR=[377,400,378,379,365,397,288,361,323,454].filter(i=>fo(i).v<vBot-.05),ovL=[234,93,132,58,172,136,150,149,176,148].filter(i=>fo(i).v<vBot-.05);
+ const push=(i,k)=>{const p=L[i],u=fo(i);return F.to(u.u*(1+k),u.v)};
+ const lt=down(-1).reverse();P.push(...lt,...arc(-ph0,ph0),...down(1),...tips(1));
+ P.push(F.to(S.inU*.96,Math.min(vBot-.06,v152+.12)));
+ P.push(...ovR.map(i=>push(i,.03)));P.push(...inner);P.push(...ovL.map(i=>push(i,.03)));
+ P.push(F.to(-S.inU*.96,Math.min(vBot-.06,v152+.12)));P.push(...tips(-1).reverse());
+ return{P,vc,vT,v10,v152}}
+
+function flowDir(S,u,v,g){const sg=Math.sign(u)||1,au=Math.abs(u);const side=clamp((au-.3)/.22,0,1),low=clamp((v-g.vc+.02)/.2,0,1);let w=Math.max(side,low);let d;
+ switch(S.flow){
+  case'quiff':d=[.35*Math.sign(u+.08)*(.4+au),-1];break;
+  case'up':d=[.25*u,-1];break;
+  case'back':d=[.5*u,-1];w=Math.max(side*.8,low);break;
+  case'fwd':d=[.25,1];w*=.5;break;
+  case'crew':d=[.4*u,-.6];break;
+  case'part':{const p=S.part;d=u<p?[-1,.25]:[1,-.05+.4*clamp((u-p)/.5,0,1)];break}
+  case'flow':{const p=S.part;d=u<p?[-1,.5]:[1,.5];w=Math.max(side,low)*.9;break}
+  case'pixie':d=[.8,.6];w*=.6;break;
+  case'long':{const p=S.part||0;d=[u<p?-1:1,.35];if(v>g.v10+.12)w=Math.max(w,1);break}
+  default:d=[0,1]}
+ let dx=lerp(d[0],sg*.12,w),dy=lerp(d[1],1,w);
+ if(S.fringe&&v>g.v10-.02&&au<.42){const t=S.ft;dx=t==='curtain'?sg*.8:t==='side'?.9:.25;dy=1}
+ if(S.wave&&v>g.v10){const a=Math.atan2(dy,dx)+.45*Math.sin(v*22+u*3);return[Math.cos(a),Math.sin(a)]}
+ const n=Math.hypot(dx,dy)||1;return[dx/n,dy/n]}
+
+function softMask(W,H,draw,div=4){const m=document.createElement('canvas');m.width=Math.ceil(W/div);m.height=Math.ceil(H/div);const c=m.getContext('2d');c.scale(1/div,1/div);draw(c);
+ const M=document.createElement('canvas');M.width=W;M.height=H;const x=M.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(m,0,0,W,H);return M}
+
+function drawHair(ctx,F,L,S,col){const W=ctx.canvas.width,H=ctx.canvas.height,g=hairPoly(F,L,S),path=smooth(g.P);const s=F.s,R=rng(st.seed);
+ // shadow cast on skin
+ const sh=softMask(W,H,c=>{c.fillStyle='rgba(0,0,0,.55)';c.translate(F.ey.x*s*.025,F.ey.y*s*.025);c.fill(path)},10);
+ ctx.save();ctx.globalAlpha=.55;ctx.globalCompositeOperation='multiply';ctx.drawImage(sh,0,0);ctx.restore();
+ const C=document.createElement('canvas');C.width=W;C.height=H;const x=C.getContext('2d');
+ x.save();x.clip(path);x.fillStyle=rgba(col,.78,1);x.fill(path);
+ // strands
+ const pts=g.P.map(p=>F.of(p));let u0=9,u1=-9,v0=9,v1=-9;pts.forEach(p=>{u0=Math.min(u0,p.u);u1=Math.max(u1,p.u);v0=Math.min(v0,p.v);v1=Math.max(v1,p.v)});
+ const area=(u1-u0)*(v1-v0),N=Math.round(clamp(area*5200,1500,9000)),lw=Math.max(.7,s/300),step=.007;
+ const pass=(n,fLo,fHi,aLo,aHi,lenK,wk,hiOnly)=>{for(let k=0;k<n;k++){let u=lerp(u0,u1,R()),v=lerp(v0,v1,R());const p=F.to(u,v);if(!x.isPointInPath(path,p.x,p.y))continue;
+   if(hiOnly){const t=(v-g.vT)/(g.vc-g.vT+.3);if(R()>clamp(1.1-t,0,1)*(1-Math.abs(u)*1.2))continue}
+   const len=S.len*lenK*(.55+R()*.9),ns=Math.max(3,Math.round(len/step));x.beginPath();let cu=u,cv=v;let q=F.to(cu,cv);x.moveTo(q.x,q.y);
+   for(let i=0;i<ns;i++){const d=flowDir(S,cu,cv,g);cu+=d[0]*step+(R()-.5)*.002;cv+=d[1]*step;q=F.to(cu,cv);x.lineTo(q.x,q.y)}
+   x.strokeStyle=rgba(col,lerp(fLo,fHi,R()),lerp(aLo,aHi,R()));x.lineWidth=lw*wk*(.6+R()*.8);x.stroke()}};
+ x.lineCap='round';x.lineJoin='round';
+ if(S.flow==='crew'){pass(N*1.2,.6,1.25,.5,.9,1,1)}else{pass(N,.55,1.2,.55,.95,1,1.1);pass(N*.5,.9,1.45,.35,.7,1,.9)}
+ pass(N*.35,1.5,2.0,.18,.38,.9,.8,true);
+ // depth shading
+ x.globalCompositeOperation='multiply';x.lineWidth=s*.06;x.strokeStyle='rgba(0,0,0,.35)';x.stroke(path);
+ const top=F.to(-.05,g.vT+.08),rg=x.createRadialGradient(top.x,top.y,s*.05,top.x,top.y,s*.9);rg.addColorStop(0,'rgba(255,255,255,1)');rg.addColorStop(1,'rgba(120,120,120,1)');x.fillStyle=rg;x.fill(path);
+ x.restore();
+ // fade at sides (skin fade)
+ if(S.fade&&!S.long){const p0=F.to(0,g.vc-.06),p1=F.to(0,g.vc+.22);const fg=x.createLinearGradient(p0.x,p0.y,p1.x,p1.y);fg.addColorStop(0,'rgba(0,0,0,1)');fg.addColorStop(1,`rgba(0,0,0,${clamp(1-.6*S.fade,.15,1)})`);x.globalCompositeOperation='destination-in';x.fillStyle=fg;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over'}
+ const M=softMask(W,H,c=>{c.fillStyle='#000';c.fill(path)},3);x.globalCompositeOperation='destination-in';x.drawImage(M,0,0);x.globalCompositeOperation='source-over';
+ // wispy edge strands
+ const n=g.P.length;x.lineCap='round';for(let k=0;k<n*3;k++){const i=k%n,p=g.P[i],q=g.P[(i+1)%n],t=R(),b=lp(p,q,t),f=F.of(b);const d=flowDir(S,f.u,f.v,g);
+  x.beginPath();x.moveTo(b.x,b.y);let cu=f.u,cv=f.v;for(let j=0;j<5;j++){cu+=d[0]*.006+(R()-.5)*.004;cv+=d[1]*.006;const z=F.to(cu,cv);x.lineTo(z.x,z.y)}x.strokeStyle=rgba(col,.9+R()*.4,.25+R()*.3);x.lineWidth=lw*.7;x.stroke()}
+ ctx.drawImage(C,0,0)}
+
+/* ---------- beard renderer ---------- */
+function beardPoly(F,L,B){const fo=i=>F.of(L[i]),s=F.s,Cf=F.to(0,.08);
+ const push=(i,t,ext,pt)=>{const p=L[i],dx=p.x-Cf.x,dy=p.y-Cf.y,n=Math.hypot(dx,dy),u=fo(i).u,w=clamp(1-Math.abs(u)/.38,0,1);const e=ext*Math.pow(w,1.2)+(pt||0)*Math.pow(w,4);
+  return{x:p.x+dx/n*t*s+F.ey.x*e*s,y:p.y+dy/n*t*s+F.ey.y*e*s}};
+ const mR=L[291],mL=L[61],out=k=>F.dir(k,0);
+ const mt=[lp(L[327],L[291],.35),lp(L[326],L[267],.3),lp(L[2],L[0],.3),lp(L[97],L[37],.3),lp(L[98],L[61],.35)];
+ const add=(p,du,dv)=>({x:p.x+(F.ex.x*du+F.ey.x*dv)*s,y:p.y+(F.ex.y*du+F.ey.y*dv)*s});
+ if(B.rg==='full'){const J=[234,93,132,58,172,136,150,149,176,148,152,377,400,378,379,365,397,288,361,323,454];
+  const P=J.map(i=>push(i,B.t,B.ext,B.pt));const sbR=lp(L[454],L[356],.45),sbL=lp(L[234],L[127],.45);const hi=B.hi||0;
+  const mcR=add(mR,.07,-.02-hi),mcL=add(mL,-.07,-.02-hi);
+  const cheek=(a,b)=>{const r=[];for(let k=1;k<5;k++){const t=k/5,p=lp(a,b,t);r.push(add(p,0,-(.035+hi)*Math.sin(Math.PI*t)))}return r};
+  P.push(sbR,...cheek(sbR,mcR),mcR,add(mR,.015,-.005),...mt,add(mL,-.015,-.005),mcL,...cheek(mcL,sbL),sbL);
+  return[P]}
+ const chin=[149,176,148,152,377,400,378].map(i=>push(i,B.t,B.ext,0));
+ if(B.rg==='circle'){return[[add(mR,.035,.0),...mt.map((p,i)=>i===2?p:p),add(mL,-.035,0),add(mL,-.05,.08),...chin,add(mR,.05,.08)].map(p=>p)]}
+ // goatee: chin patch + mustache
+ const lowR=add(mR,.0,.06),lowL=add(mL,0,.06);
+ return[[lowL,...chin,lowR,add(L[17],.0,.005)],[add(mR,.02,.01),...mt,add(mL,-.02,.01),L[0]]]}
+
+function drawBeard(ctx,F,L,B,col){if(!B||B.id==='none')return;const W=ctx.canvas.width,H=ctx.canvas.height,s=F.s,R=rng(st.seed+3);
+ const polys=beardPoly(F,L,B),path=new Path2D();polys.forEach(p=>path.addPath(smooth(p)));
+ const lips=smooth([61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146].map(i=>L[i]));
+ const C=document.createElement('canvas');C.width=W;C.height=H;const x=C.getContext('2d');x.save();x.clip(path);
+ let u0=9,u1=-9,v0=9,v1=-9;polys.flat().forEach(p=>{const f=F.of(p);u0=Math.min(u0,f.u);u1=Math.max(u1,f.u);v0=Math.min(v0,f.v);v1=Math.max(v1,f.v)});
+ const area=(u1-u0)*(v1-v0),lw=Math.max(.6,s/360);x.lineCap='round';
+ if(B.stub){const N=Math.round(area*26000);for(let k=0;k<N;k++){const u=lerp(u0,u1,R()),v=lerp(v0,v1,R()),p=F.to(u,v);x.fillStyle=rgba(col,.6+R()*.5,.25+R()*.4);x.fillRect(p.x,p.y,lw*(.8+R()),lw*(.8+R()))}}
+ else{x.fillStyle=rgba(col,.8,B.dens);x.fill(path);const N=Math.round(area*9000);
+  for(let k=0;k<N;k++){const u=lerp(u0,u1,R()),v=lerp(v0,v1,R()),p=F.to(u,v);if(!x.isPointInPath(path,p.x,p.y))continue;const mus=v<F.of(L[0]).v+.02&&Math.abs(u)<.3;
+   const d=mus?F.dir(Math.sign(u)*1,.6):F.dir(u*.7,1),n=Math.hypot(d.x,d.y),ln=B.len*s*(.5+R()*.8);
+   x.beginPath();x.moveTo(p.x,p.y);x.quadraticCurveTo(p.x+d.x/n*ln*.5+(R()-.5)*ln*.3,p.y+d.y/n*ln*.5,p.x+d.x/n*ln,p.y+d.y/n*ln);x.strokeStyle=rgba(col,.5+R()*.9,.35+R()*.5);x.lineWidth=lw*(.6+R()*.8);x.stroke()}}
+ x.restore();
+ x.globalCompositeOperation='destination-out';x.fill(lips);
+ const M=softMask(W,H,c=>{c.fillStyle='#000';c.fill(path)},B.stub?6:3);x.globalCompositeOperation='destination-in';x.drawImage(M,0,0);
+ ctx.save();if(B.stub)ctx.globalCompositeOperation='multiply';ctx.drawImage(C,0,0);ctx.restore()}
+
+/* ---------- natural colour from eyebrows ---------- */
+function sampleColor(c,L){const x=c.getContext('2d',{willReadFrequently:true});const ids=[70,63,105,66,107,336,296,334,293,300];const px=[];
+ const r=Math.max(2,Math.round(dist(L[234],L[454])/90));
+ ids.forEach(i=>{const p=L[i];const d=x.getImageData(Math.round(p.x)-r,Math.round(p.y)-r,2*r+1,2*r+1).data;for(let k=0;k<d.length;k+=4)px.push([d[k],d[k+1],d[k+2],d[k]+d[k+1]+d[k+2]])});
+ px.sort((a,b)=>a[3]-b[3]);const sl=px.slice(0,Math.max(1,px.length*.3|0));const m=[0,0,0];sl.forEach(p=>{m[0]+=p[0];m[1]+=p[1];m[2]+=p[2]});m.forEach((v,i)=>m[i]=v/sl.length);
+ // keep it a hair-like dark tone
+ const lum=(m[0]+m[1]+m[2])/3,k=clamp(70/Math.max(lum,1),.35,1.1);return'#'+m.map(v=>clamp(Math.round(v*k),8,150).toString(16).padStart(2,'0')).join('')}
+
+/* ---------- compose ---------- */
+function render(){if(!st.L)return;const W=base.width,H=base.height;out.width=W;out.height=H;const c=out.getContext('2d');c.drawImage(base,0,0);
+ const col=hex(st.color==='auto'?st.auto:st.color);
+ if(st.g==='M'){drawBeard(c,st.F,st.L,BEARD.find(b=>b.id===st.beard),col)}
+ const list=st.g==='M'?HAIR_M:HAIR_F;drawHair(c,st.F,st.L,list.find(h=>h.id===st.hair)||list[0],col);paint()}
+function paint(){const W=base.width,H=base.height;view.width=W;view.height=H;const c=view.getContext('2d');c.drawImage(out,0,0);
+ if(st.cmp){const x=W*st.split;c.save();c.beginPath();c.rect(0,0,x,H);c.clip();c.drawImage(base,0,0);c.restore();$('#split').style.left=(st.split*100)+'%'}}
+
+/* ---------- UI ---------- */
+function setG(g){st.g=g;$('#gM').classList.toggle('on',g==='M');$('#gF').classList.toggle('on',g==='F');$('#gM').setAttribute('aria-selected',g==='M');$('#gF').setAttribute('aria-selected',g==='F');
+ $('#beardBox').style.display=g==='M'?'':'none';if(st.L){pickDefaults();ui();render()}}
+$('#gM').onclick=()=>setG('M');$('#gF').onclick=()=>setG('F');
+function ranked(list){return list.map((s,i)=>({s,sc:s.s[st.shape]+(3-i)*.01})).sort((a,b)=>b.sc-a.sc)}
+function pickDefaults(){st.hair=ranked(st.g==='M'?HAIR_M:HAIR_F)[0].s.id;st.beard=ranked(BEARD.filter(b=>b.id!=='none'))[0].s.id}
+function opts(el,list,cur,on){el.innerHTML='';ranked(list).forEach(({s},i)=>{const b=document.createElement('button');b.className='opt'+(s.id===cur?' on':'');b.type='button';b.setAttribute('aria-pressed',s.id===cur);
+ const v=s.s[st.shape];const bd=v===3?'<em class="bd">Best match</em>':v===2?'<em class="bd ok">Good</em>':'';b.innerHTML=`${bd}<b>${s.n}</b><span>${s.w}</span>`;b.onclick=()=>on(s.id);el.appendChild(b)})}
+function ui(){const s=SH[st.shape];$('#shName').textContent=s.n;$('#shDesc').textContent=s.d;
+ const pc=st.cls?Math.round(st.cls.sc[st.shape]*100):0;$('#shConf').textContent=st.cls&&st.shape===st.cls.best?`AI match ${pc}%`:'set by you';
+ $('#shChips').innerHTML='';SHK.forEach(k=>{const b=document.createElement('button');b.className='chip'+(k===st.shape?' on':'');b.textContent=SH[k].n;b.onclick=()=>{st.shape=k;pickDefaults();ui();render()};$('#shChips').appendChild(b)});
+ $('#hHair').textContent=st.g==='M'?'Haircuts for you':'Hairstyles for you';
+ opts($('#hairList'),st.g==='M'?HAIR_M:HAIR_F,st.hair,id=>{st.hair=id;ui();render()});
+ opts($('#beardList'),BEARD,st.beard,id=>{st.beard=id;ui();render()});
+ $('#sw').innerHTML='';COLORS.forEach(([c,n])=>{const b=document.createElement('button');b.title=n;b.setAttribute('aria-label',n);b.className=(c==='auto'?'auto':'')+(c===st.color?' on':'');if(c==='auto')b.textContent='AUTO';else b.style.background=c;b.onclick=()=>{st.color=c;ui();render()};$('#sw').appendChild(b)});
+ const m=st.m,bars=[['Length ÷ width',m.r,1.0,1.6],['Forehead',m.f,.6,1],['Cheekbones',1,.6,1],['Jaw',m.j,.6,1]];
+ $('#bars').innerHTML=bars.map(([n,v,a,b])=>`<span>${n}</span><i><b style="width:${clamp((v-a)/(b-a),.04,1)*100}%"></b></i><span>${n==='Length ÷ width'?v.toFixed(2):Math.round(v*100)+'%'}</span>`).join('');
+ const hn=(st.g==='M'?HAIR_M:HAIR_F).find(h=>h.id===st.hair).n,bn=st.g==='M'?BEARD.find(b=>b.id===st.beard).n:'';
+ $('#btnBook').href=wa(`Hi Aura Studio! I tried the AI Style Finder.\nFace shape: ${s.n}\nHaircut: ${hn}${bn?'\nBeard: '+bn:''}\nI'd like to book this look.`)}
+function err(t){const e=$('#err');e.textContent=t;e.style.display=t?'block':'none';if(t)e.scrollIntoView({behavior:'smooth',block:'center'})}
+function busy(t){$('#busy').classList.toggle('on',!!t);if(t)$('#busyT').innerHTML=t}
+
+async function analyse(img){err('');const MAX=1100;let w=img.naturalWidth||img.videoWidth||img.width,h=img.naturalHeight||img.videoHeight||img.height;const k=Math.min(1,MAX/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
+ base.width=w;base.height=h;const bc=base.getContext('2d',{willReadFrequently:true});bc.drawImage(img,0,0,w,h);
+ view.width=w;view.height=h;view.getContext('2d').drawImage(base,0,0);$('#intro').style.display='none';$('#work').classList.add('on');st.cmp=false;$('#cv').classList.remove('cmp');$('#btnCmp').setAttribute('aria-pressed','false');
+ window.scrollTo({top:0});busy('Loading AI model…<br><small>first time only, a few seconds</small>');
+ let lm;try{const t=setTimeout(()=>busy('Analysing your face…'),400);lm=await detect(base);clearTimeout(t)}
+ catch(e){console.error(e);busy('');back();err('The AI model could not load. Please check your internet connection and try again.');return}
+ if(!lm||lm.length<468){busy('');back();err('We could not find a face in this photo. Please use a clear, front-facing photo with good light.');return}
+ const L=lm.map(p=>({x:p.x*w,y:p.y*h}));
+ // scan animation
+ busy('');const vc=view.getContext('2d');vc.fillStyle='#ffd28a';for(let i=0;i<L.length;i++){vc.globalAlpha=.85;vc.beginPath();vc.arc(L[i].x,L[i].y,Math.max(1,w/600),0,7);vc.fill()}vc.globalAlpha=1;
+ st.L=L;st.F=frame(L);st.m=measure(L);st.cls=classify(st.m);st.shape=st.cls.best;st.seed=(w*31+h*17+Math.round(L[1].x))>>>0;st.auto=sampleColor(base,L);st.color='auto';
+ window.AI_LAST={m:st.m,cls:st.cls};
+ const wn=[];if(Math.abs(st.m.yaw)>.12)wn.push('Your face is turned a little to the side; a straight-on photo gives a more accurate shape.');
+ if(st.F.s<w*.18)wn.push('Your face is small in the photo; a closer selfie gives a better preview.');
+ $('#warn').innerHTML=wn.join('<br>');$('#warn').style.display=wn.length?'block':'none';
+ pickDefaults();ui();await new Promise(r=>setTimeout(r,650));render();
+ if(innerWidth<900)setTimeout(()=>$('.shape').scrollIntoView({behavior:'smooth',block:'start'}),900)}
+function back(){$('#work').classList.remove('on');$('#intro').style.display='';st.L=null}
+function loadFile(f){if(!f)return;if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)){err('Please choose a photo (JPG or PNG).');return}
+ const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{analyse(im).finally(()=>URL.revokeObjectURL(url))};im.onerror=()=>{err('This photo format is not supported by your browser. Please choose a JPG or PNG.');URL.revokeObjectURL(url)};im.src=url}
+$('#btnUp').onclick=()=>{$('#file').value='';$('#file').click()};$('#file').onchange=e=>loadFile(e.target.files[0]);
+$('#btnNew').onclick=()=>{back();window.scrollTo({top:0,behavior:'smooth'})};
+// preload model in idle time
+const pre=()=>{if(!window.AI_DETECT)getLM().catch(()=>{})};$('#btnCam').addEventListener('pointerdown',pre,{once:true});$('#btnUp').addEventListener('pointerdown',pre,{once:true});
+
+/* camera */
+let stream=null;
+async function openCam(){err('');if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('#file').setAttribute('capture','user');$('#file').click();$('#file').removeAttribute('capture');return}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:1280}},audio:false});const v=$('#vid');v.srcObject=stream;$('#cam').classList.add('on');await v.play().catch(()=>{})}
+ catch(e){console.warn(e);err('Camera is blocked or not available. Allow camera access in your browser, or upload a photo instead.')}}
+function closeCam(){$('#cam').classList.remove('on');if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+$('#btnCam').onclick=openCam;$('#camX').onclick=closeCam;$('#camUp').onclick=()=>{closeCam();$('#btnUp').click()};
+$('#shot').onclick=()=>{const v=$('#vid');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;const x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(v,0,0);closeCam();analyse(c)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#cam').classList.contains('on'))closeCam()});
+
+/* compare */
+$('#btnCmp').onclick=()=>{st.cmp=!st.cmp;st.split=.5;$('#cv').classList.toggle('cmp',st.cmp);$('#btnCmp').setAttribute('aria-pressed',st.cmp);paint()};
+const cvEl=$('#cv');let drag=false;
+const mv=e=>{if(!st.cmp)return;const r=cvEl.getBoundingClientRect();st.split=clamp((e.clientX-r.left)/r.width,0,1);paint()};
+cvEl.addEventListener('pointerdown',e=>{if(!st.cmp)return;drag=true;mv(e)});addEventListener('pointermove',e=>{if(drag)mv(e)});addEventListener('pointerup',()=>drag=false);
+
+/* save */
+$('#btnSave').onclick=async()=>{if(!st.L)return;const W=out.width,H=out.height,band=Math.round(W*.14),c=document.createElement('canvas');c.width=W;c.height=H+band;const x=c.getContext('2d');
+ x.drawImage(out,0,0);x.fillStyle='#0b0a09';x.fillRect(0,H,W,band);x.fillStyle='#f5a623';x.fillRect(0,H,W,Math.max(2,W/300));
+ const logo=new Image();logo.src='img/logo.png';await new Promise(r=>{logo.onload=r;logo.onerror=r});const ls=band*.66,pad=band*.17;
+ if(logo.naturalWidth){x.save();x.beginPath();x.arc(pad+ls/2,H+band/2,ls/2,0,7);x.clip();x.drawImage(logo,pad,H+band/2-ls/2,ls,ls);x.restore()}
+ const hn=(st.g==='M'?HAIR_M:HAIR_F).find(h=>h.id===st.hair).n,bn=st.g==='M'&&st.beard!=='none'?' + '+BEARD.find(b=>b.id===st.beard).n:'';
+ x.fillStyle='#ffd28a';x.font=`700 ${Math.round(band*.24)}px Georgia,serif`;x.textBaseline='middle';const tx=pad*2+ls;x.fillText(hn+bn,tx,H+band*.36,W-tx-pad);
+ x.fillStyle='#b9ae9a';x.font=`${Math.round(band*.17)}px Arial`;x.fillText(`${SH[st.shape].n} face · AI Style Finder · Aura Studio, Lahore`,tx,H+band*.68,W-tx-pad);
+ c.toBlob(async b=>{const f=new File([b],'aura-style-preview.jpg',{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[f],title:'My Aura Studio look'});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='aura-style-preview.jpg';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)},'image/jpeg',.92)};
+
+/* test hook: ?src=<image url> */
+const q=new URLSearchParams(location.search);if(q.get('g')==='f')setG('F');
+if(q.get('src')){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>analyse(im);im.onerror=()=>err('Could not load the test image.');im.src=q.get('src')}
+window.AI_STATE=st;
+</script>
+</body>
+</html>
