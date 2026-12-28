@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228233935">
+<meta name="build" content="20261228234901">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -228,8 +228,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228233935"></script>
-<script src="config.js?v=20261228233935"></script>
+<script src="data.js?v=20261228234901"></script>
+<script src="config.js?v=20261228234901"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -333,7 +333,10 @@ function prep(seg){const W=base.width,H=base.height,L=st.L,F=st.F,n=W*H;const px
   [300,293,334,296,336,285,295,282,283,276,263,249,390,373,374,380,381,382,362,398,384,385,386,387,388,466,359,255,339,254,253,252,256,341,463],
   [61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146]];
  const protect=maskOf(W,H,c=>{c.lineWidth=F.s*.05;c.lineJoin='round';FEAT.forEach(f=>{const p=hull(f);c.fill(p);c.stroke(p)})},2);
- st.P={W,H,px,U,V,hair,cls,oval,beardZ,cheek,skL,skR,skinK,protect,g:{vEarTop:fo(127).v,vEar:fo(234).v,v93:fo(93).v,vM,vJaw:fo(172).v}}}
+ const soft=f=>{if(!cls)return null;const m=new Float32Array(n);for(let i=0;i<n;i++)m[i]=f(cls[i])?1:0;const b=blurA(m,W,H,Math.max(1,Math.round(F.s/90)));for(let i=0;i<n;i++)b[i]=m[i]?b[i]:0;return b};
+ // where clothes, a scarf, a hand or anything else covers the face/head, nothing is painted (beard only on hair/skin; hair never over clothes or objects)
+ const allowB=soft(c=>c===1||c===2||c===3),allowH=soft(c=>c!==4&&c!==5);
+ st.P={W,H,px,U,V,hair,cls,allowB,allowH,oval,beardZ,cheek,skL,skR,skinK,protect,g:{vEarTop:fo(127).v,vEar:fo(234).v,v93:fo(93).v,vM,vJaw:fo(172).v}}}
 
 /* ---------- apply a look on the client's own photo (only removes / shortens) ---------- */
 function lookData(h,b){const P=st.P;const{W,H,px,U,V,hair,oval,beardZ,cheek,skL,skR,protect,g}=P,n=W*H;const a=new Float32Array(n),k=new Float32Array(n).fill(1);
@@ -349,7 +352,7 @@ function lookData(h,b){const P=st.P;const{W,H,px,U,V,hair,oval,beardZ,cheek,skL,
    if(x>a[i]){a[i]=x;k[i]=kk}}}
  const o=new ImageData(new Uint8ClampedArray(px.data),W,H),d=o.data;let any=false;for(let i=0;i<n;i++)if(a[i]>.004){any=true;break}
  if(any){const fl=fillField(a);
-  for(let i=0;i<n;i++){let x=a[i]*(1-protect[i]);if(x<=.004)continue;const p=i*4,nz=.96+.08*(((i*2654435761)>>>0)%1000)/1000,f=k[i]*nz;
+  const aB=P.allowB;for(let i=0;i<n;i++){let x=a[i]*(1-protect[i])*(aB?aB[i]:1);if(x<=.004)continue;const p=i*4,nz=.96+.08*(((i*2654435761)>>>0)%1000)/1000,f=k[i]*nz;
    const lf=(fl[p]+fl[p+1]+fl[p+2])*f,lo=d[p]+d[p+1]+d[p+2];x*=Math.pow(clamp((lf*.9-lo)/(.14*lf+1),0,1),.6);if(x<=.004)continue;
    d[p]=d[p]+(fl[p]*f-d[p])*x;d[p+1]=d[p+1]+(fl[p+1]*f-d[p+1])*x;d[p+2]=d[p+2]+(fl[p+2]*f-d[p+2])*x}}
  return o}
@@ -426,7 +429,7 @@ function warpRef(R,which,box){const L=st.L,map=tps(CP.map(i=>L[i]),CP.map(i=>R.L
  return{x0,y0,w,h,rgb,a:blurA(blurA(a,w,h,Math.max(2,Math.round(st.F.s/80))),w,h,2)}}
 function userStats(){const P=st.P,d=P.px.data,n=P.W*P.H;let s=[0,0,0],q=[0,0,0],k=0;if(P.hair)for(let i=0;i<n;i+=2){if(!P.hair[i]||P.V[i]>P.g.vEar)continue;const p=i*4;for(let c=0;c<3;c++){s[c]+=d[p+c];q[c]+=d[p+c]*d[p+c]}k++}
  if(k<200){const c=skinAt(d,P.W,P.H,st.L,[70,63,105,66,107,336,296,334,293,300],2).map(v=>v*.55);return c.map(m=>({m,s:18}))}return s.map((v,j)=>({m:v/k,s:Math.sqrt(Math.max(1,q[j]/k-(v/k)**2))}))}
-function composite(dst,W,layer,from,to,keep){const{x0,y0,w,h,rgb,a}=layer;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const o=y*w+x,al=a[o]*(keep?1:1);if(al<=.01)continue;const X=x0+x,Y=y0+y;if(X<0||Y<0||X>=W)continue;const p=(Y*W+X)*4,pr=st.P.protect[Y*W+X];const A2=al*(1-pr);if(A2<=.01)continue;
+function composite(dst,W,layer,from,to,keep,allow){const{x0,y0,w,h,rgb,a}=layer;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const o=y*w+x,al=a[o]*(keep?1:1);if(al<=.01)continue;const X=x0+x,Y=y0+y;if(X<0||Y<0||X>=W)continue;const p=(Y*W+X)*4,pr=st.P.protect[Y*W+X];const A2=al*(1-pr)*(allow?allow[Y*W+X]:1);if(A2<=.01)continue;
   for(let c=0;c<3;c++){let v=rgb[o*3+c];if(from&&to)v=(v-from[c].m)/from[c].s*Math.max(to[c].s,from[c].s*.7)+to[c].m;dst[p+c]=dst[p+c]+(clamp(v,0,255)-dst[p+c])*A2}}}
 function pushPull(d,W,H,known){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true}),im=x.createImageData(W,H),o=im.data;
  for(let i=0;i<W*H;i++){const p=i*4;o[p]=d[p];o[p+1]=d[p+1];o[p+2]=d[p+2];o[p+3]=known[i]?255:0}x.putImageData(im,0,0);
@@ -438,17 +441,17 @@ async function tryOn(hid,bid){const P=st.P,W=P.W,H=P.H,n=W*H,L=st.L,F=st.F;let x
   // sideburns fade out towards the ear like a real fade, and nothing below the neck line
   for(let y=0;y<lay.h;y++)for(let x=0;x<lay.w;x++){const o=y*lay.w+x;if(!lay.a[o])continue;const i=(lay.y0+y)*W+lay.x0+x,v=P.V[i],u=Math.abs(P.U[i]);let f=1;
    if(u>.22)f*=Math.pow(clamp((v-vS)/(.16*Lf),0,1),.8);f*=1-clamp((v-vC-.18*Lf)/(.1*Lf),0,1);lay.a[o]*=f}
-  composite(d,W,lay,R.bs,us)}
+  composite(d,W,lay,R.bs,us,false,P.allowB)}
  if(hid){const R=await refData(hid);const box=[Math.max(0,x0-fw*.9|0),Math.max(0,y0-fh*1.0|0),Math.min(W,x1+fw*.9|0),Math.min(H,y1+fh*(st.g==='F'?1.6:.4)|0)],lay=warpRef(R,'hair',box);
   if(P.hair){// remove the client's own hair where the new style has none, filling from the real background / skin around it
    const A=new Float32Array(n);for(let y=0;y<lay.h;y++)for(let x=0;x<lay.w;x++){const X=lay.x0+x,Y=lay.y0+y;A[Y*W+X]=lay.a[y*lay.w+x]}
    const rem=new Uint8Array(n),known=new Uint8Array(n),cl=P.cls,noseV=F.of(L[1]).v,vLobe=F.of(L[132]).v,v10=F.of(L[10]).v,Lf=F.of(L[152]).v-v10,vc=v10+.2*Lf,bv=.45*Lf,sa=.6;
    for(let i=0;i<n;i++){const u=P.U[i],v=P.V[i],inSkull=(u/sa)**2+((v-vc)/bv)**2<1.08||(v>vc&&Math.abs(u)<sa);
-    if(P.hair[i]&&A[i]<.35&&!inSkull&&P.oval[i]<.3&&v<vLobe&&!(v>noseV-.05&&Math.abs(u)<.52))rem[i]=1;else if(!P.hair[i]&&(!cl||cl[i]===0))known[i]=1}
-   const r0=Math.max(3,Math.round(F.s/45)),dl=blurA(Float32Array.from(rem),W,H,r0);for(let i=0;i<n;i++){if(dl[i]>.04&&P.oval[i]<.3&&!P.protect[i]&&P.V[i]<vLobe){rem[i]=1;known[i]=0}}
+    if(P.hair[i]&&A[i]<.35&&(!cl||(cl[i]!==4&&cl[i]!==5))&&!inSkull&&P.oval[i]<.3&&v<vLobe&&!(v>noseV-.05&&Math.abs(u)<.52))rem[i]=1;else if(!P.hair[i]&&(!cl||cl[i]===0))known[i]=1}
+   const r0=Math.max(3,Math.round(F.s/45)),dl=blurA(Float32Array.from(rem),W,H,r0);for(let i=0;i<n;i++){if(dl[i]>.04&&P.oval[i]<.3&&!P.protect[i]&&P.V[i]<vLobe&&(!cl||(cl[i]!==4&&cl[i]!==5))){rem[i]=1;known[i]=0}}
    const fl=pushPull(d,W,H,known),rb=blurA(Float32Array.from(rem),W,H,2);for(let i=0;i<n;i++){const r=rb[i];if(r<=.02)continue;const p=i*4;for(let c=0;c<3;c++)d[p+c]=d[p+c]+(fl[p+c]-d[p+c])*Math.min(1,r*1.3)}}
   {const vBrow=(F.of(L[105]).v+F.of(L[334]).v)/2+.03;for(let y=0;y<lay.h;y++)for(let x=0;x<lay.w;x++){const X=lay.x0+x,Y=lay.y0+y,i=Y*W+X;if(P.oval[i]>.2&&P.V[i]>vBrow)lay.a[y*lay.w+x]*=1-Math.min(1,P.oval[i]*1.4)}}
-  composite(d,W,lay,R.hs,st.keepCol?null:us)}
+  composite(d,W,lay,R.hs,st.keepCol?null:us,false,P.allowH)}
  return out0}
 async function ensurePrep(){if(st.P)return;busy('Reading your hair…');const seg=await segment(base);prep(seg);busy('')}
 async function applyTry(){if(!st.L)return;const h=st.tryH,b=st.tryB;if(!h&&(!b||b==='keep')){render();return}

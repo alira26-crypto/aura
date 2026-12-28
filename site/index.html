@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="build" content="20261228233935">
+<meta name="build" content="20261228234901">
 <script>(function(){try{var b=document.querySelector('meta[name=build]').content;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==b&&sessionStorage.getItem('aura_upd')!==v){sessionStorage.setItem('aura_upd',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Studio · Ladies & Gents Salon · New Garden Town, Lahore</title>
@@ -304,10 +304,10 @@ nav.main a{white-space:nowrap}
  <p style="max-width:1240px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px">© <span id="yr"></span> Aura Studio · Look Good. Feel Aura.</p><p class="credit">Website crafted with care by <a href="https://www.instagram.com/aylinlight_/" target="_blank" rel="noopener">@aylinlight_</a></p></footer>
 <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Aura Studio"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></a>
 
-<script src="config.js?v=20261228233935"></script>
-<script src="qr.js?v=20261228233935BLD"></script>
-<script src="rules.js?v=20261228233935"></script>
-<script src="data.js?v=20261228233935"></script>
+<script src="config.js?v=20261228234901"></script>
+<script src="qr.js?v=20261228234901BLD"></script>
+<script src="rules.js?v=20261228234901"></script>
+<script src="data.js?v=20261228234901"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -321,7 +321,7 @@ let A=window.AURA_DEFAULT;
 function applyPub(j){A=Object.assign({},AURA_DEFAULT,j.site);A.salon=Object.assign({},AURA_DEFAULT.salon,j.site.salon);A.settings=Object.assign({},AURA_DEFAULT.settings,j.site.settings);A.busy=j.busy||[];A.reviews=j.reviews||[];A.ig=j.ig||null}
 function localOverlay(){try{const d=JSON.parse(localStorage.getItem('aura_site_draft'));if(d&&d.salon&&location.hash==='#preview')A=d}catch(e){}try{const R=JSON.parse(localStorage.getItem('aura_reception_v1'));if(R&&R.site&&R.site.staff){A.staff=R.site.staff;A.settings=Object.assign({},A.settings,R.site.settings)}}catch(e){}}
 function reveal(){document.documentElement.classList.remove('boot')}
-function safeRender(){try{render()}catch(e){console.error('render',e)}reveal()}
+function safeRender(){try{render()}catch(e){console.error('render',e)}reveal();try{applyPend()}catch(e){console.error('book link',e)}}
 window.addEventListener('error',()=>setTimeout(reveal,50));setTimeout(reveal,4500);
 async function fetchPub(){if(!window.AURA_API)return null;try{const r=await fetch(AURA_API+'?op=public&t='+Date.now());const j=await r.json();if(j&&j.ok&&j.site)return j}catch(e){}return null}
 async function load(){let cache=null;try{cache=JSON.parse(localStorage.getItem('aura_pub'))}catch(e){}
@@ -516,6 +516,14 @@ function calNav(d){const[y,m]=(CALM||TODAY.slice(0,7)).split('-').map(Number);co
 function dateTyped(final){const el=$('#fDateTxt');$('#fDateDay').textContent='';let v=el.value.replace(/[^0-9]/g,'').slice(0,8);if(!final){let o=v.slice(0,2);if(v.length>2)o+='/'+v.slice(2,4);if(v.length>4)o+='/'+v.slice(4);el.value=o}
  if(v.length===8){const d=v.slice(0,2),m=v.slice(2,4),y=v.slice(4),iv=y+'-'+m+'-'+d,t=pD(iv);if(isNaN(t)||t.getDate()!==+d||t.getMonth()+1!==+m){$('#fDateMsg').textContent='Please enter a real date (DD/MM/YYYY).';return}if(iv<TODAY){$('#fDateMsg').textContent='That date has passed. Please choose today or later.';return}if(iv>MAXD){$('#fDateMsg').textContent='Bookings are open up to 90 days ahead.';return}setDate(iv,true)}else if(final&&v.length)$('#fDateMsg').textContent='Use DD/MM/YYYY, e.g. '+dmy(TODAY)+'.'}
 function formInit(){if(!$('#fDate').value)$('#fDate').value=TODAY;$('#calBtn').onclick=e=>{e.preventDefault();calOpen()};document.addEventListener('click',e=>{if($('#cal').hidden)return;const p=e.composedPath?e.composedPath():[];if(p.some(n=>n&&(n.id==='cal'||n.id==='calBtn')))return;if(!e.target.isConnected)return;calOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')calOpen(false)});$('#fDateTxt').oninput=()=>dateTyped(false);$('#fDateTxt').onblur=()=>{dateTyped(true);if($('#fDateMsg').textContent){const v=$('#fDate').value;$('#fDateTxt').value=dmy(v);$('#fDateDay').textContent=pD(v).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});setTimeout(()=>{$('#fDateMsg').textContent=''},3500)}};if(!$('#fDateTxt').value)setDate($('#fDate').value);$$('input[name=sec],input[name=type]').forEach(r=>r.onchange=opts);$('#addRow').onclick=addRow;opts()}
+// book any deal / package / service from a link such as index.html?book=d:ID#book (used by the price brochure)
+function bookItem(v,quiet){const it=itemOf(v);if(!it)return false;const k=v[0];
+ if(k==='s'){if(quiet){setSec(it.sec);if(!it.home){const t=$('input[name=type][value="At the salon"]');if(t)t.checked=true}ROWS=[{svc:v,sty:'',time:''}];ACT_ROW=0;opts()}else bookSvc(it.id);return true}
+ if(k==='d')setSec(it.sec);else if(k==='p'){const secs=AuraRules.sections(A).map(x=>x.id),nm=(it.name||'').toLowerCase(),want=it.sec||(/bride|bridal|ladies|women/.test(nm)?'Ladies':/groom|gents|men\b/.test(nm)?'Gents':'');if(want&&secs.includes(want))setSec(want)}
+ ROWS=[{svc:v,sty:'',time:''}];ACT_ROW=0;opts();return true}
+let PEND=(()=>{try{const v=new URLSearchParams(location.search).get('book');return v&&/^[dps]:[\w-]+$/.test(v)?v:null}catch(e){return null}})(),PEND_SCROLLED=false;
+function applyPend(){if(!PEND||!A)return;if(!bookItem(PEND,true))return;const b=$('#book');if(!b)return;
+ if(!PEND_SCROLLED){PEND_SCROLLED=true;setTimeout(()=>{b.scrollIntoView({behavior:'smooth'});b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');const el=$('#rows .brow[data-i="0"]');if(el){el.classList.add('pick');setTimeout(()=>el.classList.remove('pick'),1800)}},500)}}
 function pre(id){const d=A.deals.find(x=>x.id===id);setSec(d.sec);ROWS=[{svc:'d:'+id,sty:'',time:''}];ACT_ROW=0;opts()}
 function sendBooking(e){e.preventDefault();const mi=ROWS.findIndex(r=>!r.svc||!r.time);if(mi>=0){checkAll();const el=$('#rows .brow[data-i="'+mi+'"]');if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),600)}if(!$('#rn'+mi+' .alert'))$('#rn'+mi).innerHTML='<div class="alert" role="alert"><b>⚠ Please choose a '+(ROWS[mi].svc?'free time':'service')+' for service '+(mi+1)+'.</b></div>';return false}
  if(!checkAll()){const b=$('#rows .alert');if(b)b.scrollIntoView({block:'center',behavior:'smooth'});return false}
