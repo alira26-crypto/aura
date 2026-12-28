@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228223326">
+<meta name="build" content="20261228224132">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -217,8 +217,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228223326"></script>
-<script src="config.js?v=20261228223326"></script>
+<script src="data.js?v=20261228224132"></script>
+<script src="config.js?v=20261228224132"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -313,10 +313,19 @@ function prep(seg){const W=base.width,H=base.height,L=st.L,F=st.F,n=W*H;const px
  // known clean skin (used to fill removed areas with real light and colour): skin classes, not lips, not beard zone, not dark
  const lipsM=maskOf(W,H,c=>c.fill(smooth(LIPS)),2),sl=(skL[0]+skL[1]+skL[2]+skR[0]+skR[1]+skR[2])/2,skinK=new Uint8Array(n),dd=px.data;
  for(let i=0;i<n;i++){const isSkin=cls?(cls[i]===2||cls[i]===3):oval[i]>.5;if(!isSkin||lipsM[i]>.1||beardZ[i]>.15)continue;const p=i*4;if(dd[p]+dd[p+1]+dd[p+2]<.5*sl)continue;skinK[i]=1}
- st.P={W,H,px,U,V,hair,oval,beardZ,cheek,skL,skR,skinK,g:{vEarTop:fo(127).v,vEar:fo(234).v,v93:fo(93).v,vM,vJaw:fo(172).v}}}
+ // protected features: nose, eyes, brows, lips are never changed
+ const hull=ids=>{const P=ids.map(i=>L[i]).sort((a,b)=>a.x-b.x||a.y-b.y),cr=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x),lo=[],up=[];
+  for(const p of P){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(let i=P.length-1;i>=0;i--){const p=P[i];while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
+  up.pop();lo.pop();const pa=new Path2D();lo.concat(up).forEach((p,j)=>j?pa.lineTo(p.x,p.y):pa.moveTo(p.x,p.y));pa.closePath();return pa};
+ const FEAT=[[168,6,197,195,5,4,1,19,94,2,164,98,97,326,327,129,358,49,279,48,278,64,294,102,331,115,344,220,440,45,275,131,360,198,420,209,429],
+  [70,63,105,66,107,55,65,52,53,46,33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246,130,25,110,24,23,22,26,112,243],
+  [300,293,334,296,336,285,295,282,283,276,263,249,390,373,374,380,381,382,362,398,384,385,386,387,388,466,359,255,339,254,253,252,256,341,463],
+  [61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146]];
+ const protect=maskOf(W,H,c=>{c.lineWidth=F.s*.05;c.lineJoin='round';FEAT.forEach(f=>{const p=hull(f);c.fill(p);c.stroke(p)})},2);
+ st.P={W,H,px,U,V,hair,oval,beardZ,cheek,skL,skR,skinK,protect,g:{vEarTop:fo(127).v,vEar:fo(234).v,v93:fo(93).v,vM,vJaw:fo(172).v}}}
 
 /* ---------- apply a look on the client's own photo (only removes / shortens) ---------- */
-function lookData(h,b){const P=st.P;const{W,H,px,U,V,hair,oval,beardZ,cheek,skL,skR,g}=P,n=W*H;const a=new Float32Array(n),k=new Float32Array(n).fill(1);
+function lookData(h,b){const P=st.P;const{W,H,px,U,V,hair,oval,beardZ,cheek,skL,skR,protect,g}=P,n=W*H;const a=new Float32Array(n),k=new Float32Array(n).fill(1);
  if(st.g==='M'&&h!=='keep'&&hair){const lv={fade_low:g.vEar-.03,fade_mid:g.vEarTop+.03,fade_high:g.vEarTop-.1}[h];
   for(let i=0;i<n;i++){if(!hair[i]||oval[i]>.5)continue;const au=Math.abs(U[i]),v=V[i];let x=0,kk=.93;
    if(h==='buzz'){x=.55*(1-oval[i]);kk=.55}else{const sw=sstep(.27,.4,au);if(!sw)continue;x=.97*sw*sstep(lv,lv+.14,v)*(1-oval[i])}
@@ -329,7 +338,7 @@ function lookData(h,b){const P=st.P;const{W,H,px,U,V,hair,oval,beardZ,cheek,skL,
    if(x>a[i]){a[i]=x;k[i]=kk}}}
  const o=new ImageData(new Uint8ClampedArray(px.data),W,H),d=o.data;let any=false;for(let i=0;i<n;i++)if(a[i]>.004){any=true;break}
  if(any){const fl=fillField(a);
-  for(let i=0;i<n;i++){let x=a[i];if(x<=.004)continue;const p=i*4,nz=.96+.08*(((i*2654435761)>>>0)%1000)/1000,f=k[i]*nz;
+  for(let i=0;i<n;i++){let x=a[i]*(1-protect[i]);if(x<=.004)continue;const p=i*4,nz=.96+.08*(((i*2654435761)>>>0)%1000)/1000,f=k[i]*nz;
    const lf=(fl[p]+fl[p+1]+fl[p+2])*f,lo=d[p]+d[p+1]+d[p+2];x*=Math.pow(clamp((lf-lo)/(.12*lf+1),0,1),.45);if(x<=.004)continue;
    d[p]=d[p]+(fl[p]*f-d[p])*x;d[p+1]=d[p+1]+(fl[p+1]*f-d[p+1])*x;d[p+2]=d[p+2]+(fl[p+2]*f-d[p+2])*x}}
  return o}
