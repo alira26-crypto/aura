@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228191824">
+<meta name="build" content="20261228204658">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -96,12 +96,15 @@ h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold
 .warn{margin-top:12px;font-size:13px;color:#ffcf8a;background:#f5a6230f;border:1px solid #f5a62333;border-radius:12px;padding:9px 12px;display:none}
 .sub{color:var(--mut);font-size:13.5px;line-height:1.5;margin:-4px 0 12px}
 .k2{color:var(--mut);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.looks{display:grid;gap:10px}
+.looks{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.looks{grid-template-columns:1fr 1fr;gap:9px}}
+.look img{width:calc(100% + 30px);margin:-14px -15px 4px;display:block;border-radius:15px 15px 0 0;aspect-ratio:auto;background:#000}
+.look .ask{font-size:12.5px!important;color:var(--mut)!important}
 .look{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;color:var(--ink);cursor:pointer;display:grid;gap:6px;font-family:inherit}
 .look:hover{border-color:#f5a62388}.look.on{border-color:var(--gold);background:#f5a62314;box-shadow:0 0 0 1px var(--gold) inset}
-.look b{font-size:16px;padding-right:70px}.look span{color:var(--cream);font-size:13.5px;line-height:1.45}.look span i{font-style:normal;color:var(--gold2);font-weight:700}
+.look b{font-size:15px;line-height:1.25}.look span{color:var(--cream);font-size:13.5px;line-height:1.45}.look span i{font-style:normal;color:var(--gold2);font-weight:700}
 .look .tg{color:var(--gold2);font-size:12px;font-weight:700;letter-spacing:.04em}.look .wy{color:var(--mut);font-size:12.5px}
-.look .bd{position:absolute;top:12px;right:12px;font:700 10px/1 Arial;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--gold);color:#140d03;font-style:normal}
+.look .bd{position:absolute;top:10px;left:10px;right:auto;box-shadow:0 2px 8px #0008;font:700 10px/1 Arial;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--gold);color:#140d03;font-style:normal}
 .look .bd.ok{background:#ffffff14;color:var(--gold2)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:420px){.opts{grid-template-columns:1fr}}
@@ -188,7 +191,7 @@ footer a{color:var(--gold2)}
    <div class="chips" id="shChips"></div>
   </div>
   <h3>Your looks</h3>
-  <p class="sub">Made only from the hair and beard you already have: we trim, fade, line up or shave. Nothing is added. Tap a look to see it on your photo.</p>
+  <p class="sub">Each picture is you, with a look made only from the hair and beard you already have. Tap one to see it big.</p>
   <div class="looks" id="looks"></div>
   <p class="note" id="fNote" style="display:none">The photo shows your current hair; your stylist cuts and sets the look you choose.</p>
   <div id="tryBox"><h3>Try it yourself</h3>
@@ -213,8 +216,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228191824"></script>
-<script src="config.js?v=20261228191824"></script>
+<script src="data.js?v=20261228204658"></script>
+<script src="config.js?v=20261228204658"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -312,7 +315,7 @@ function prep(seg){const W=base.width,H=base.height,L=st.L,F=st.F,n=W*H;const px
  st.P={W,H,px,U,V,hair,oval,beardZ,cheek,skL,skR,skinK,g:{vEarTop:fo(127).v,vEar:fo(234).v,v93:fo(93).v,vM,vJaw:fo(172).v}}}
 
 /* ---------- apply a look on the client's own photo (only removes / shortens) ---------- */
-function applyLook(h,b){const P=st.P;if(!P)return;const{W,H,px,U,V,hair,oval,beardZ,cheek,skL,skR,g}=P,n=W*H;const a=new Float32Array(n),k=new Float32Array(n).fill(1);
+function lookData(h,b){const P=st.P;const{W,H,px,U,V,hair,oval,beardZ,cheek,skL,skR,g}=P,n=W*H;const a=new Float32Array(n),k=new Float32Array(n).fill(1);
  if(st.g==='M'&&h!=='keep'&&hair){const lv={fade_low:g.vEar-.03,fade_mid:g.vEarTop+.03,fade_high:g.vEarTop-.1}[h];
   for(let i=0;i<n;i++){if(!hair[i]||oval[i]>.5)continue;const au=Math.abs(U[i]),v=V[i];let x=0,kk=.93;
    if(h==='buzz'){x=.55*(1-oval[i]);kk=.55}else{const sw=sstep(.27,.4,au);if(!sw)continue;x=.93*sw*sstep(lv,lv+.17,v)*(1-oval[i])}
@@ -328,7 +331,12 @@ function applyLook(h,b){const P=st.P;if(!P)return;const{W,H,px,U,V,hair,oval,bea
   for(let i=0;i<n;i++){let x=a[i];if(x<=.004)continue;const p=i*4,nz=.96+.08*(((i*2654435761)>>>0)%1000)/1000,f=k[i]*nz;
    const lf=(fl[p]+fl[p+1]+fl[p+2])*f,lo=d[p]+d[p+1]+d[p+2];x*=Math.pow(clamp((lf-lo)/(.28*lf+1),0,1),.6);if(x<=.004)continue;
    d[p]=d[p]+(fl[p]*f-d[p])*x;d[p+1]=d[p+1]+(fl[p+1]*f-d[p+1])*x;d[p+2]=d[p+2]+(fl[p+2]*f-d[p+2])*x}}
- out.width=W;out.height=H;out.getContext('2d').putImageData(o,0,0);paint()}
+ return o}
+function applyLook(h,b){if(!st.P)return;const o=lookData(h,b);out.width=o.width;out.height=o.height;out.getContext('2d').putImageData(o,0,0);paint()}
+function thumbs(){if(!st.L||!st.P)return[];const L=st.L,W=base.width,H=base.height;let x0=1e9,x1=0,y0=1e9,y1=0;L.forEach(p=>{x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)});
+ const fw=x1-x0,fh=y1-y0;let cw=fw*1.9,ch=fh*1.75;const cx=clamp((x0+x1)/2-cw/2,0,Math.max(0,W-cw)),cy=clamp(y0-fh*.55,0,Math.max(0,H-ch));cw=Math.min(cw,W-cx);ch=Math.min(ch,H-cy);
+ const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const tx=tmp.getContext('2d');const tw=420,th=Math.round(tw*ch/cw),t=document.createElement('canvas');t.width=tw;t.height=th;const c=t.getContext('2d');
+ return looks().map(l=>{if(st.g==='M')tx.putImageData(lookData(l.hair||'keep',l.beard||'keep'),0,0);else tx.drawImage(base,0,0);c.drawImage(tmp,cx,cy,cw,ch,0,0,tw,th);return t.toDataURL('image/jpeg',.86)})}
 // push-pull fill: every removed pixel gets the smoothly averaged colour and light of the nearest clean skin
 function fillField(a){const{W,H,px,skinK}=st.P,s=px.data,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true}),im=x.createImageData(W,H),d=im.data;
  for(let i=0;i<W*H;i++){const p=i*4;d[p]=s[p];d[p+1]=s[p+1];d[p+2]=s[p+2];d[p+3]=skinK[i]&&a[i]<.03?255:0}x.putImageData(im,0,0);
@@ -344,7 +352,7 @@ function looks(){if(st.ai&&st.ai.g===st.g&&st.ai.looks&&st.ai.looks.length)retur
  if(st.g==='M')return LOOKS_M;return(LOOKS_F[st.shape]||LOOKS_F.oval).map(t=>({title:t,hair:'keep',beard:'keep',barber:t+', cut from your current length.',result:'Shaped for your '+SH[st.shape].n.toLowerCase()+' face.'}))}
 function pick(i){const L2=looks();st.look=i;const l=L2[i]||L2[0];st.hair=l.hair||'keep';st.beard=l.beard||'keep';ui();render()}
 function setG(g){st.g=g;$('#gM').classList.toggle('on',g==='M');$('#gF').classList.toggle('on',g==='F');$('#gM').setAttribute('aria-selected',g==='M');$('#gF').setAttribute('aria-selected',g==='F');
- if(st.L)(async()=>{if(st.ai&&st.ai.g!==g&&await aiRun()&&st.ai.shape)st.shape=st.ai.shape;pick(0)})()}
+ if(st.L)(async()=>{if(st.ai&&st.ai.g!==g&&await aiRun()&&st.ai.shape)st.shape=st.ai.shape;st.th=thumbs();pick(0)})()}
 $('#gM').onclick=()=>setG('M');$('#gF').onclick=()=>setG('F');
 function chips(el,map,cur,on){el.innerHTML='';Object.entries(map).forEach(([id,n])=>{if(id==='buzz'&&!(st.ai&&['none','buzz','short'].includes(st.ai.hairLen)))return;const b=document.createElement('button');b.className='chip'+(id===cur?' on':'');b.textContent=n;b.onclick=()=>on(id);el.appendChild(b)})}
 function ui(){const s=SH[st.shape],A2=st.ai&&st.ai.g===st.g?st.ai:null;$('#shName').textContent=s.n;$('#shDesc').textContent=A2&&A2.summary||s.d;
@@ -353,10 +361,10 @@ function ui(){const s=SH[st.shape],A2=st.ai&&st.ai.g===st.g?st.ai:null;$('#shNam
  const D=A2?[['Forehead',A2.forehead],['Cheekbones',A2.cheekbones],['Jaw',A2.jaw],['Chin',A2.chin],['Hair now',hn],st.g==='M'?['Beard now',A2.beardNow]:null].filter(x=>x&&x[1]):[];
  $('#det').hidden=!D.length;$('#det').innerHTML=D.map(([k,v])=>`<div><small>${k}</small>${esc(v)}</div>`).join('');
  const T=A2&&A2.tips||[];$('#tips').hidden=!T.length;$('#tips').innerHTML=T.map(t=>`<li>${esc(t)}</li>`).join('');
- $('#shChips').innerHTML='';SHK.forEach(k=>{const b=document.createElement('button');b.className='chip'+(k===st.shape?' on':'');b.textContent=SH[k].n;b.onclick=()=>{st.shape=k;ui()};$('#shChips').appendChild(b)});
+ $('#shChips').innerHTML='';SHK.forEach(k=>{const b=document.createElement('button');b.className='chip'+(k===st.shape?' on':'');b.textContent=SH[k].n;b.onclick=()=>{st.shape=k;if(!(st.ai&&st.ai.g===st.g))st.th=thumbs();ui()};$('#shChips').appendChild(b)});
  const L2=looks(),el=$('#looks');el.innerHTML='';L2.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.className='look'+(i===st.look?' on':'');b.setAttribute('aria-pressed',i===st.look);
   const tags=st.g==='M'?[l.hair!=='keep'?HA[l.hair]:'',l.beard!=='keep'?BA[l.beard]:''].filter(Boolean):[];
-  b.innerHTML=`<em class="bd${i?' ok':''}">Look ${i+1}</em><b>${esc(l.title)}</b>${tags.length?`<span class="tg">${tags.map(esc).join(' · ')}</span>`:''}<span><i>✂ Ask for:</i> ${esc(l.barber)}</span><span><i>→ Result:</i> ${esc(l.result)}</span>${l.why?`<span class="wy">${esc(l.why)}</span>`:''}`;b.onclick=()=>pick(i);el.appendChild(b)});
+  b.title=l.result||'';b.innerHTML=`${st.th&&st.th[i]?`<img src="${st.th[i]}" alt="Look ${i+1} on your photo">`:''}<em class="bd${i?' ok':''}">Look ${i+1}</em><b>${esc(l.title)}</b>${tags.length?`<span class="tg">${tags.map(esc).join(' · ')}</span>`:''}<span class="ask"><i>✂ Ask for:</i> ${esc(l.barber)}</span>`;b.onclick=()=>pick(i);el.appendChild(b)});
  $('#tryBox').style.display=st.g==='M'?'':'none';$('#fNote').style.display=st.g==='F'?'':'none';
  chips($('#chH'),HA,st.hair,id=>{st.hair=id;st.look=-1;ui();render()});chips($('#chB'),BA,st.beard,id=>{st.beard=id;st.look=-1;ui();render()});
  const l=L2[st.look];const name=l?l.title:[HA[st.hair],BA[st.beard]].join(' + ');
@@ -388,7 +396,7 @@ async function analyse(img){err('');const MAX=1100;let w=img.naturalWidth||img.v
  $('#warn').innerHTML=wn.join('<br>');$('#warn').style.display=wn.length?'block':'none';
  st.ai=null;await new Promise(r=>setTimeout(r,500));
  if(await aiRun()){if(st.ai.shape)st.shape=st.ai.shape}else if(st.aiOn&&$('#adv').checked){const w2=$('#warn');w2.innerHTML+=(w2.innerHTML?'<br>':'')+'Advanced AI is busy right now, so these looks use on-device AI.';w2.style.display='block'}
- pick(0);
+ st.th=thumbs();pick(0);
  if(innerWidth<900)setTimeout(()=>$('.shape').scrollIntoView({behavior:'smooth',block:'start'}),900)}
 function back(){$('#work').classList.remove('on');$('#intro').style.display='';st.L=null}
 function loadFile(f){if(!f)return;if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)){err('Please choose a photo (JPG or PNG).');return}
