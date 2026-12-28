@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228181234">
+<meta name="build" content="20261228183000">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -109,6 +109,13 @@ h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold
 .sw button.auto{background:conic-gradient(#2a1d14,#6b4a33,#151110,#9a7048,#2a1d14);font:700 9px/34px Arial;color:#fff}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .note{color:var(--mut);font-size:12.5px;line-height:1.5;margin-top:16px}
+.adv{display:flex;gap:10px;align-items:flex-start;text-align:left;max-width:560px;margin:18px auto 0;background:#f5a62312;border:1px solid #f5a62344;border-radius:14px;padding:11px 14px;font-size:13.5px;line-height:1.45;color:var(--cream);cursor:pointer}
+.adv[hidden]{display:none}.adv input{width:18px;height:18px;margin-top:2px;accent-color:#f5a623;flex:none}
+.det{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.det div{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--cream)}
+.det div small{display:block;color:var(--mut);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.tipl{margin:12px 0 0 0;padding:0;list-style:none;display:grid;gap:6px}.tipl li{font-size:13.5px;color:var(--cream);line-height:1.45}.tipl li::before{content:"✦ ";color:var(--gold)}
+.aib{display:inline-block;font:700 10px/1 Arial;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(90deg,#f5a623,#ffd28a);color:#140d03;padding:5px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
 .err{display:none;margin:18px auto 0;max-width:560px;background:#3a1410;border:1px solid #7a2a20;color:#ffd6cc;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.45}
 footer{border-top:1px solid var(--line);padding:22px 0 calc(28px + env(safe-area-inset-bottom));color:var(--mut);font-size:13px;text-align:center;margin-top:30px}
 footer a{color:var(--gold2)}
@@ -136,7 +143,8 @@ footer a{color:var(--gold2)}
   <input type="file" id="file" accept="image/*" class="sr" aria-label="Upload a photo">
  </div>
  <div class="tips"><span>Face the camera straight</span><span>Good light, no sunglasses</span><span>Hair off your forehead</span></div>
- <div class="priv">🔒 Your photo is analysed on your device and never uploaded.</div>
+ <label class="adv" id="advBox" hidden><input type="checkbox" id="adv" checked><span><b>✨ Advanced AI (Google Gemini)</b> for a deeper face, hair and beard analysis. Your photo is sent securely for this analysis only and is not saved by Aura Studio.</span></label>
+ <div class="priv" id="privNote">🔒 Your photo is analysed on your device and never uploaded.</div>
  <div class="err" id="err"></div>
  <div class="how">
   <div><b>1 · Your photo</b><p>A clear front-facing selfie or any photo from your gallery.</p></div>
@@ -163,6 +171,8 @@ footer a{color:var(--gold2)}
    <div class="k">Your face shape</div>
    <div class="nm"><span id="shName">–</span><small id="shConf"></small></div>
    <p id="shDesc"></p>
+   <div class="det" id="det" hidden></div>
+   <ul class="tipl" id="tips" hidden></ul>
    <div class="bars" id="bars"></div>
    <div class="warn" id="warn"></div>
    <div class="k" style="margin-top:14px">Not quite right? Pick your shape:</div>
@@ -178,7 +188,7 @@ footer a{color:var(--gold2)}
    <button class="bb lg" id="btnSave">⬇ Save photo</button>
    <a class="bb lg" href="index.html#book">📅 Book online</a>
   </div>
-  <p class="note">The preview is an AI guide drawn on your photo, so your own hair or beard may still show around it. Your stylist will fine-tune the cut for your hair type and growth. Nothing is uploaded or stored.</p>
+  <p class="note">The preview is an AI guide drawn on your photo, so your own hair or beard may still show around it. Your stylist will fine-tune the cut for your hair type and growth. Aura Studio does not save your photo.</p>
  </div>
 </section>
 </main>
@@ -192,8 +202,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228181234"></script>
-<script src="config.js?v=20261228181234"></script>
+<script src="data.js?v=20261228183000"></script>
+<script src="config.js?v=20261228183000"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -273,7 +283,7 @@ const BEARD=[
 const COLORS=[['auto','Natural'],['#141110','Jet black'],['#2e211a','Dark brown'],['#5b3a26','Chestnut'],['#8b5e3c','Caramel'],['#b48a5a','Honey']];
 
 /* ---------- state ---------- */
-const st={g:'M',img:null,L:null,F:null,m:null,cls:null,shape:null,hair:null,beard:null,color:'auto',auto:'#2a201a',seed:1,cmp:false,split:.5};
+const st={g:'M',img:null,L:null,F:null,m:null,cls:null,shape:null,hair:null,beard:null,color:'auto',auto:'#2a201a',seed:1,cmp:false,split:.5,ai:null,aiOn:false};
 const base=document.createElement('canvas'),out=document.createElement('canvas'),view=$('#view');
 
 /* ---------- hair renderer ---------- */
@@ -421,14 +431,20 @@ function paint(){const W=base.width,H=base.height;view.width=W;view.height=H;con
 
 /* ---------- UI ---------- */
 function setG(g){st.g=g;$('#gM').classList.toggle('on',g==='M');$('#gF').classList.toggle('on',g==='F');$('#gM').setAttribute('aria-selected',g==='M');$('#gF').setAttribute('aria-selected',g==='F');
- $('#beardBox').style.display=g==='M'?'':'none';if(st.L){pickDefaults();ui();render()}}
+ $('#beardBox').style.display=g==='M'?'':'none';if(st.L){(async()=>{if(st.ai&&st.ai.g!==g&&await aiRun())st.shape=st.ai.shape;pickDefaults();ui();render()})()}}
 $('#gM').onclick=()=>setG('M');$('#gF').onclick=()=>setG('F');
-function ranked(list){return list.map((s,i)=>({s,sc:s.s[st.shape]+(3-i)*.01})).sort((a,b)=>b.sc-a.sc)}
+function aiList(list){if(!st.ai||st.ai.g!==st.g||st.shape!==st.ai.shape)return null;const src=list===BEARD?st.ai.beard:list===HAIR_F||list===HAIR_M?st.ai.hair:null;return src&&src.length?src:null}
+function ranked(list){const a=aiList(list);if(a){const pos={};a.forEach((x,i)=>pos[x.id]=i);return list.map((s,i)=>({s,sc:pos[s.id]!=null?100-pos[s.id]:s.s[st.shape]+(3-i)*.01,why:(a.find(x=>x.id===s.id)||{}).why,rk:pos[s.id]})).sort((x,y)=>y.sc-x.sc)}
+ return list.map((s,i)=>({s,sc:s.s[st.shape]+(3-i)*.01})).sort((a,b)=>b.sc-a.sc)}
 function pickDefaults(){st.hair=ranked(st.g==='M'?HAIR_M:HAIR_F)[0].s.id;st.beard=ranked(BEARD.filter(b=>b.id!=='none'))[0].s.id}
-function opts(el,list,cur,on){el.innerHTML='';ranked(list).forEach(({s},i)=>{const b=document.createElement('button');b.className='opt'+(s.id===cur?' on':'');b.type='button';b.setAttribute('aria-pressed',s.id===cur);
- const v=s.s[st.shape];const bd=v===3?'<em class="bd">Best match</em>':v===2?'<em class="bd ok">Good</em>':'';b.innerHTML=`${bd}<b>${s.n}</b><span>${s.w}</span>`;b.onclick=()=>on(s.id);el.appendChild(b)})}
-function ui(){const s=SH[st.shape];$('#shName').textContent=s.n;$('#shDesc').textContent=s.d;
- const pc=st.cls?Math.round(st.cls.sc[st.shape]*100):0;$('#shConf').textContent=st.cls&&st.shape===st.cls.best?`AI match ${pc}%`:'set by you';
+const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function opts(el,list,cur,on){el.innerHTML='';ranked(list).forEach(({s,why,rk},i)=>{const b=document.createElement('button');b.className='opt'+(s.id===cur?' on':'');b.type='button';b.setAttribute('aria-pressed',s.id===cur);
+ const v=rk!=null?(rk<2?3:rk<4?2:0):s.s[st.shape];const bd=v===3?'<em class="bd">Best match</em>':v===2?'<em class="bd ok">Good</em>':'';b.innerHTML=`${bd}<b>${s.n}</b><span>${esc(why||s.w)}</span>`;b.onclick=()=>on(s.id);el.appendChild(b)})}
+function ui(){const s=SH[st.shape];$('#shName').textContent=s.n;const A2=st.ai&&st.ai.g===st.g&&st.ai.shape===st.shape?st.ai:null;$('#shDesc').textContent=A2&&A2.summary||s.d;
+ const pc=st.cls?Math.round(st.cls.sc[st.shape]*100):0;$('#shConf').innerHTML=A2?`Gemini AI ${A2.conf||''}${A2.conf?'%':''} <span class="aib">Advanced</span>`:st.cls&&st.shape===st.cls.best?`AI match ${pc}%`:'set by you';
+ const D=A2?[['Forehead',A2.forehead],['Cheekbones',A2.cheekbones],['Jaw',A2.jaw],['Chin',A2.chin],['Hair',A2.hairType],st.g==='M'?['Beard now',A2.beardNow]:null].filter(x=>x&&x[1]):[];
+ $('#det').hidden=!D.length;$('#det').innerHTML=D.map(([k,v])=>`<div><small>${k}</small>${esc(v)}</div>`).join('');
+ const T=A2&&A2.tips||[];$('#tips').hidden=!T.length;$('#tips').innerHTML=T.map(t=>`<li>${esc(t)}</li>`).join('');
  $('#shChips').innerHTML='';SHK.forEach(k=>{const b=document.createElement('button');b.className='chip'+(k===st.shape?' on':'');b.textContent=SH[k].n;b.onclick=()=>{st.shape=k;pickDefaults();ui();render()};$('#shChips').appendChild(b)});
  $('#hHair').textContent=st.g==='M'?'Haircuts for you':'Hairstyles for you';
  opts($('#hairList'),st.g==='M'?HAIR_M:HAIR_F,st.hair,id=>{st.hair=id;ui();render()});
@@ -438,6 +454,12 @@ function ui(){const s=SH[st.shape];$('#shName').textContent=s.n;$('#shDesc').tex
  $('#bars').innerHTML=bars.map(([n,v,a,b])=>`<span>${n}</span><i><b style="width:${clamp((v-a)/(b-a),.04,1)*100}%"></b></i><span>${n==='Length ÷ width'?v.toFixed(2):Math.round(v*100)+'%'}</span>`).join('');
  const hn=(st.g==='M'?HAIR_M:HAIR_F).find(h=>h.id===st.hair).n,bn=st.g==='M'?BEARD.find(b=>b.id===st.beard).n:'';
  $('#btnBook').href=wa(`Hi Aura Studio! I tried the AI Style Finder.\nFace shape: ${s.n}\nHaircut: ${hn}${bn?'\nBeard: '+bn:''}\nI'd like to book this look.`)}
+async function aiRun(){if(!st.aiOn||!$('#adv').checked||!st.L)return false;const g=st.g;
+ const k=Math.min(1,768/Math.max(base.width,base.height)),c=document.createElement('canvas');c.width=Math.round(base.width*k);c.height=Math.round(base.height*k);c.getContext('2d').drawImage(base,0,0,c.width,c.height);
+ const image=c.toDataURL('image/jpeg',.85);busy('✨ Advanced AI is studying your face…<br><small>about 5-10 seconds</small>');
+ try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),35000);const r=await fetch(window.AURA_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'aistyle',g,image}),signal:ac.signal});clearTimeout(tm);
+  const j=await r.json();busy('');if(j.ok&&j.ai&&j.ai.face!==false&&j.ai.shape){st.ai=Object.assign({g},j.ai);window.AI_GEM=j;return true}
+  window.AI_GEM=j;return false}catch(e){busy('');window.AI_GEM={ok:false,error:String(e)};return false}}
 function err(t){const e=$('#err');e.textContent=t;e.style.display=t?'block':'none';if(t)e.scrollIntoView({behavior:'smooth',block:'center'})}
 function busy(t){$('#busy').classList.toggle('on',!!t);if(t)$('#busyT').innerHTML=t}
 
@@ -456,7 +478,9 @@ async function analyse(img){err('');const MAX=1100;let w=img.naturalWidth||img.v
  const wn=[];if(Math.abs(st.m.yaw)>.12)wn.push('Your face is turned a little to the side; a straight-on photo gives a more accurate shape.');
  if(st.F.s<w*.18)wn.push('Your face is small in the photo; a closer selfie gives a better preview.');
  $('#warn').innerHTML=wn.join('<br>');$('#warn').style.display=wn.length?'block':'none';
- pickDefaults();ui();await new Promise(r=>setTimeout(r,650));render();
+ st.ai=null;await new Promise(r=>setTimeout(r,650));
+ if(await aiRun())st.shape=st.ai.shape;else if(st.aiOn&&$('#adv').checked){const w2=$('#warn');w2.innerHTML+=(w2.innerHTML?'<br>':'')+'Advanced AI is busy right now, so this result uses on-device AI.';w2.style.display='block'}
+ pickDefaults();ui();render();
  if(innerWidth<900)setTimeout(()=>$('.shape').scrollIntoView({behavior:'smooth',block:'start'}),900)}
 function back(){$('#work').classList.remove('on');$('#intro').style.display='';st.L=null}
 function loadFile(f){if(!f)return;if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)){err('Please choose a photo (JPG or PNG).');return}
@@ -494,10 +518,12 @@ $('#btnSave').onclick=async()=>{if(!st.L)return;const W=out.width,H=out.height,b
   if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[f],title:'My Aura Studio look'});return}catch(e){if(e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='aura-style-preview.jpg';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)},'image/jpeg',.92)};
 
+/* advanced AI available? */
+if(window.AURA_API)fetch(window.AURA_API+(window.AURA_API.includes('?')?'&':'?')+'op=ai').then(r=>r.json()).then(j=>{if(j&&j.on){st.aiOn=true;$('#advBox').hidden=false;const upd=()=>$('#privNote').textContent=$('#adv').checked?'🔒 Face points are found on your device; with Advanced AI on, the photo goes only to Google Gemini for analysis.':'🔒 Your photo is analysed on your device and never uploaded.';$('#adv').onchange=upd;upd()}}).catch(()=>{});
 /* test hook: ?src=<image url> */
 const q=new URLSearchParams(location.search);if(q.get('g')==='f')setG('F');
 if(q.get('src')){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>analyse(im);im.onerror=()=>err('Could not load the test image.');im.src=q.get('src')}
-window.AI_STATE=st;window.AI_R={render,HAIR_M,HAIR_F,BEARD};
+window.AI_STATE=st;window.AI_R={render,analyse,HAIR_M,HAIR_F,BEARD};
 </script>
 </body>
 </html>
