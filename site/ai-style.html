@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20261228221215">
+<meta name="build" content="20261228223326">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -99,6 +99,7 @@ h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold
 .looks{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:560px){.looks{grid-template-columns:1fr 1fr;gap:9px}}
 .look img{width:calc(100% + 30px);margin:-14px -15px 4px;display:block;border-radius:15px 15px 0 0;aspect-ratio:auto;background:#000}
+.chg{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:4px}.chg li{font-size:12.5px;line-height:1.4;color:var(--cream)}.chg li b{color:var(--gold2)}.chg li.no{color:var(--mut)}.chg li.no b{color:var(--mut)}
 .look .ask{font-size:12.5px!important;color:var(--mut)!important}
 .look{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;color:var(--ink);cursor:pointer;display:grid;gap:6px;font-family:inherit}
 .look:hover{border-color:#f5a62388}.look.on{border-color:var(--gold);background:#f5a62314;box-shadow:0 0 0 1px var(--gold) inset}
@@ -191,7 +192,7 @@ footer a{color:var(--gold2)}
    <div class="chips" id="shChips"></div>
   </div>
   <h3>Your looks</h3>
-  <p class="sub">Each picture is you, with a look made only from the hair and beard you already have. Tap one to see it big.</p>
+  <p class="sub">Each picture is you, with a look made only from the hair and beard you already have. Under each picture: ✓ what changed in the photo, ✎ what your barber also does. Tap one to see it big.</p>
   <div class="looks" id="looks"></div>
   <p class="note" id="fNote" style="display:none">The photo shows your current hair; your stylist cuts and sets the look you choose.</p>
   <div id="tryBox"><h3>Try it yourself</h3>
@@ -216,8 +217,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20261228221215"></script>
-<script src="config.js?v=20261228221215"></script>
+<script src="data.js?v=20261228223326"></script>
+<script src="config.js?v=20261228223326"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -355,6 +356,14 @@ function setG(g){st.g=g;$('#gM').classList.toggle('on',g==='M');$('#gF').classLi
  if(st.L)(async()=>{if(st.ai&&st.ai.g!==g&&await aiRun()&&st.ai.shape)st.shape=st.ai.shape;st.th=thumbs();pick(0)})()}
 $('#gM').onclick=()=>setG('M');$('#gF').onclick=()=>setG('F');
 function chips(el,map,cur,on){el.innerHTML='';Object.entries(map).forEach(([id,n])=>{if(id==='buzz'&&!(st.ai&&['none','buzz','short'].includes(st.ai.hairLen)))return;const b=document.createElement('button');b.className='chip'+(id===cur?' on':'');b.textContent=n;b.onclick=()=>on(id);el.appendChild(b)})}
+// what this picture shows vs what only the barber can do
+const HW={fade_low:'faded short at the bottom of the sides and back',fade_mid:'faded short up to the middle of the sides',fade_high:'faded short high on the sides',buzz:'cut short all over'};
+const BW={lineup:'cheek line cleaned and sharpened',fade_low:'faded lighter near the sideburns',fade_high:'faded lighter from the sideburns down the cheeks',stubble:'trimmed down to short stubble',shave:'shaved clean'};
+function chg(l){if(st.g!=='M')return `<ul class="chg"><li class="no">✎ Your stylist cuts and sets this from your current length; the photo shows your hair now.</li></ul>`;
+ const it=[];if(l.hair&&l.hair!=='keep')it.push(`<li>✓ <b>Sides &amp; back:</b> ${HW[l.hair]} (see the sides of your head)</li>`);
+ if(l.beard&&l.beard!=='keep')it.push(`<li>✓ <b>Beard:</b> ${BW[l.beard]} (see your cheeks and jaw)</li>`);
+ if(/top|trim|textur|length|volume|quiff|crop|style|shape|neckline|blend/i.test(l.barber||''))it.push(`<li class="no">✎ <b>Top &amp; finishing:</b> trimmed and styled by your barber as written below; not shown in the photo</li>`);
+ if(!it.length)it.push('<li>✓ Same hair and beard, just tidied</li>');return `<ul class="chg">${it.join('')}</ul>`}
 function ui(){const s=SH[st.shape],A2=st.ai&&st.ai.g===st.g?st.ai:null;$('#shName').textContent=s.n;$('#shDesc').textContent=A2&&A2.summary||s.d;
  const pc=st.cls?Math.round(st.cls.sc[st.shape]*100):0;$('#shConf').innerHTML=A2&&A2.shape===st.shape?`Gemini AI ${A2.conf||''}${A2.conf?'%':''} <span class="aib">Advanced</span>`:st.cls&&st.shape===st.cls.best?`AI match ${pc}%`:'set by you';
  const hn=A2?[A2.coverage?A2.coverage+'% coverage':'',A2.hairLen,A2.cut].filter(Boolean).join(' · '):'';
@@ -364,7 +373,7 @@ function ui(){const s=SH[st.shape],A2=st.ai&&st.ai.g===st.g?st.ai:null;$('#shNam
  $('#shChips').innerHTML='';SHK.forEach(k=>{const b=document.createElement('button');b.className='chip'+(k===st.shape?' on':'');b.textContent=SH[k].n;b.onclick=()=>{st.shape=k;if(!(st.ai&&st.ai.g===st.g))st.th=thumbs();ui()};$('#shChips').appendChild(b)});
  const L2=looks(),el=$('#looks');el.innerHTML='';L2.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.className='look'+(i===st.look?' on':'');b.setAttribute('aria-pressed',i===st.look);
   const tags=st.g==='M'?[l.hair!=='keep'?HA[l.hair]:'',l.beard!=='keep'?BA[l.beard]:''].filter(Boolean):[];
-  b.title=l.result||'';b.innerHTML=`${st.th&&st.th[i]?`<img src="${st.th[i]}" alt="Look ${i+1} on your photo">`:''}<em class="bd${i?' ok':''}">Look ${i+1}</em><b>${esc(l.title)}</b>${tags.length?`<span class="tg">${tags.map(esc).join(' · ')}</span>`:''}<span class="ask"><i>✂ Ask for:</i> ${esc(l.barber)}</span>`;b.onclick=()=>pick(i);el.appendChild(b)});
+  b.title=l.result||'';b.innerHTML=`${st.th&&st.th[i]?`<img src="${st.th[i]}" alt="Look ${i+1} on your photo">`:''}<em class="bd${i?' ok':''}">Look ${i+1}</em><b>${esc(l.title)}</b>${tags.length?`<span class="tg">${tags.map(esc).join(' · ')}</span>`:''}${chg(l)}<span class="ask"><i>✂ Ask for:</i> ${esc(l.barber)}</span>`;b.onclick=()=>pick(i);el.appendChild(b)});
  $('#tryBox').style.display=st.g==='M'?'':'none';$('#fNote').style.display=st.g==='F'?'':'none';
  chips($('#chH'),HA,st.hair,id=>{st.hair=id;st.look=-1;ui();render()});chips($('#chB'),BA,st.beard,id=>{st.beard=id;st.look=-1;ui();render()});
  const l=L2[st.look];const name=l?l.title:[HA[st.hair],BA[st.beard]].join(' + ');
