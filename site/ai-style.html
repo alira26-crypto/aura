@@ -248,13 +248,13 @@ function classify(m){const z=[(m.r-REF.r.m)/REF.r.s,(m.f-REF.f.m)/REF.f.s,(m.j-R
 const c2=ph=>Math.pow(Math.max(0,Math.cos(ph*Math.PI/180)),1.4);
 const bump=(ph,c,w)=>Math.exp(-(((ph-c)/w)**2));
 const HAIR_M=[
- {id:'quiff',n:'Textured Quiff',w:'Lift at the front adds height; short faded sides.',pm:108,T:ph=>.035+.035*c2(ph)+.11*bump(ph,-6,36),hl:.02,flow:'quiff',len:.10,fade:1,s:{oval:3,round:3,square:3,oblong:0,heart:1,diamond:2}},
- {id:'pomp',n:'Pompadour',w:'Classic swept-up volume that lengthens the face.',pm:108,T:ph=>.03+.04*c2(ph)+.17*bump(ph,0,44),hl:.02,flow:'up',len:.13,fade:1,s:{oval:3,round:3,square:2,oblong:0,heart:0,diamond:1}},
- {id:'side',n:'Classic Side Part',w:'Neat, timeless and office-ready; suits almost everyone.',pm:110,T:ph=>.035+.065*c2(ph)+(ph>0?.018*c2(ph):0),hl:.015,part:-.17,flow:'part',len:.11,fade:.5,s:{oval:3,round:2,square:3,oblong:2,heart:2,diamond:2}},
- {id:'crop',n:'Textured Crop + Fringe',w:'Forward fringe shortens a long face and softens a wide forehead.',pm:108,T:ph=>.03+.05*c2(ph),fringe:.6,ft:'straight',flow:'fwd',len:.08,fade:1,s:{oval:3,round:0,square:2,oblong:3,heart:3,diamond:3}},
- {id:'crew',n:'Crew Cut',w:'Short and sharp; shows off a strong jaw. Low maintenance.',pm:108,T:ph=>.022+.035*c2(ph),hl:.012,flow:'crew',len:.04,fade:1,s:{oval:3,round:1,square:3,oblong:1,heart:1,diamond:2}},
- {id:'slick',n:'Slick-back Undercut',w:'Longer top combed back with very short sides.',pm:108,T:ph=>.012+.07*c2(ph),hl:.04,flow:'back',len:.14,fade:1.4,s:{oval:3,round:2,square:3,oblong:0,heart:1,diamond:2}},
- {id:'flow',n:'Medium Flow',w:'Longer layers over the ears add width to slim, long faces.',pm:124,T:ph=>.05+.075*c2(ph),hl:.02,part:.12,flow:'flow',len:.16,fade:0,s:{oval:2,round:0,square:2,oblong:3,heart:3,diamond:3}}];
+ {id:'quiff',n:'Textured Quiff',w:'Lift at the front adds height; short faded sides.',pm:108,T:ph=>.05+.04*c2(ph)+.15*bump(ph,-6,34),hl:.02,flow:'quiff',len:.10,fade:1,s:{oval:3,round:3,square:3,oblong:0,heart:1,diamond:2}},
+ {id:'pomp',n:'Pompadour',w:'Classic swept-up volume that lengthens the face.',pm:108,T:ph=>.05+.04*c2(ph)+.22*bump(ph,0,42),hl:.02,flow:'up',len:.13,fade:1,s:{oval:3,round:3,square:2,oblong:0,heart:0,diamond:1}},
+ {id:'side',n:'Classic Side Part',w:'Neat, timeless and office-ready; suits almost everyone.',pm:110,T:ph=>.05+.07*c2(ph)+(ph>0?.02*c2(ph):0),hl:.015,part:-.17,flow:'part',len:.11,fade:.5,s:{oval:3,round:2,square:3,oblong:2,heart:2,diamond:2}},
+ {id:'crop',n:'Textured Crop + Fringe',w:'Forward fringe shortens a long face and softens a wide forehead.',pm:108,T:ph=>.045+.06*c2(ph),fringe:.6,ft:'straight',flow:'fwd',len:.08,fade:1,s:{oval:3,round:0,square:2,oblong:3,heart:3,diamond:3}},
+ {id:'crew',n:'Crew Cut',w:'Short and sharp; shows off a strong jaw. Low maintenance.',pm:108,T:ph=>.03+.035*c2(ph),hl:.012,flow:'crew',len:.04,fade:1,s:{oval:3,round:1,square:3,oblong:1,heart:1,diamond:2}},
+ {id:'slick',n:'Slick-back Undercut',w:'Longer top combed back with very short sides.',pm:108,T:ph=>.02+.08*c2(ph),hl:.04,flow:'back',len:.14,fade:1.4,s:{oval:3,round:2,square:3,oblong:0,heart:1,diamond:2}},
+ {id:'flow',n:'Medium Flow',w:'Longer layers over the ears add width to slim, long faces.',pm:124,T:ph=>.07+.08*c2(ph),hl:.02,part:.12,flow:'flow',len:.16,fade:0,s:{oval:2,round:0,square:2,oblong:3,heart:3,diamond:3}}];
 const HAIR_F=[
  {id:'layers',n:'Long Layers',w:'Face-framing layers that slim and lengthen.',long:1,bot:.6,inU:.34,flare:.1,T:ph=>.05+.05*c2(ph),part:-.06,flow:'long',len:.22,s:{oval:3,round:3,square:3,oblong:1,heart:2,diamond:2}},
  {id:'waves',n:'Side-swept Waves',w:'Soft waves and a side fringe soften angles.',long:1,bot:.48,inU:.34,flare:.16,T:ph=>.06+.06*c2(ph),part:-.24,fringe:.5,ft:'side',flow:'long',wave:1,len:.2,s:{oval:3,round:3,square:3,oblong:2,heart:3,diamond:3}},
@@ -289,14 +289,14 @@ function hairPoly(F,L,S){const fo=i=>F.of(L[i]);const v10=fo(10).v,v152=fo(152).
    if(S.ft==='curtain')dep*=(.12+.88*Math.pow(au,1.1));else if(S.ft==='side')dep*=(.2+.8*(u+.4)/.8);
    const vH=v10+.13*au*au,vF=vBrow-.05;let v=lerp(vH,vF,dep)+(k%2?.03:-.012)*dep+(R()-.5)*.02;if(S.ft==='straight')v+=u*.05;inner.push(F.to(u,v))}
   inner.push(...keepL.map(i=>L[i]))}
- else inner=HL.map(i=>{const u=Math.abs(fo(i).u);return up(L[i],hl*clamp(1-u/.5,0,1))});
- const arc=(p0,p1)=>{const r=[];for(let ph=p0;p0<p1?ph<=p1+.01:ph>=p1-.01;ph+=p0<p1?4:-4){const q=ph*Math.PI/180,t=T(ph);r.push(F.to(Math.sin(q)*(a+t),vc-Math.cos(q)*(bv+t)))}return r};
+ else inner=HL.map(i=>{const u=Math.abs(fo(i).u);return up(L[i],hl*clamp(1-u/.5,0,1)+.035*bump(u*100,30,12))});
+ const arc=(p0,p1)=>{const r=[];for(let ph=p0;p0<p1?ph<=p1+.01:ph>=p1-.01;ph+=p0<p1?4:-4){const q=ph*Math.PI/180,t=T(ph)+(S.flow==='crew'?0:.012*Math.sin(ph*.7+st.seed%7)+(R()-.5)*.012);r.push(F.to(Math.sin(q)*(a+t),vc-Math.cos(q)*(bv+t)))}return r};
  if(!S.long){const pm=S.pm;P.push(...arc(-pm,pm));
   const sbR=lp(L[356],L[454],.55),sbL=lp(L[127],L[234],.55),o=k=>F.dir(k,0);
   const eR=o(.03),eL=o(-.03);
   if(pm>118){const q=pm*Math.PI/180,vEnd=vc-Math.cos(q)*bv;P.push(F.to(.55,vEnd+.04),F.to(.5,vEnd+.06));P.push(...inner);P.push(F.to(-.5,vEnd+.06),F.to(-.55,vEnd+.04))}
   else{P.push({x:sbR.x+eR.x*F.s,y:sbR.y+eR.y*F.s},sbR,...inner,sbL,{x:sbL.x+eL.x*F.s,y:sbL.y+eL.y*F.s})}
-  return{P,vc,vT,v10,v152}}
+  return{P,vc,vT,v10,v152,inner}}
  // long
  const vBot=v152+S.bot,ph0=100,q0=ph0*Math.PI/180,side=a+T(ph0),vS=vc-Math.cos(q0)*(bv+T(ph0));
  const down=sg=>{const r=[];const n=10;for(let k=1;k<=n;k++){const t=k/n,v=lerp(vS,vBot,t);let u=side+S.flare*t*t+(S.wave?.025*Math.sin(t*9):0);r.push(F.to(sg*u,v))}return r};
@@ -307,7 +307,7 @@ function hairPoly(F,L,S){const fo=i=>F.of(L[i]);const v10=fo(10).v,v152=fo(152).
  P.push(F.to(S.inU*.96,Math.min(vBot-.06,v152+.12)));
  P.push(...ovR.map(i=>push(i,.03)));P.push(...inner);P.push(...ovL.map(i=>push(i,.03)));
  P.push(F.to(-S.inU*.96,Math.min(vBot-.06,v152+.12)));P.push(...tips(-1).reverse());
- return{P,vc,vT,v10,v152}}
+ return{P,vc,vT,v10,v152,inner}}
 
 function flowDir(S,u,v,g){const sg=Math.sign(u)||1,au=Math.abs(u);const side=clamp((au-.3)/.22,0,1),low=clamp((v-g.vc+.02)/.2,0,1);let w=Math.max(side,low);let d;
  switch(S.flow){
@@ -344,15 +344,22 @@ function drawHair(ctx,F,L,S,col){const W=ctx.canvas.width,H=ctx.canvas.height,g=
    for(let i=0;i<ns;i++){const d=flowDir(S,cu,cv,g);cu+=d[0]*step+(R()-.5)*.002;cv+=d[1]*step;q=F.to(cu,cv);x.lineTo(q.x,q.y)}
    x.strokeStyle=rgba(col,lerp(fLo,fHi,R()),lerp(aLo,aHi,R()));x.lineWidth=lw*wk*(.6+R()*.8);x.stroke()}};
  x.lineCap='round';x.lineJoin='round';
- if(S.flow==='crew'){pass(N*1.3,.55,1.3,.35,.8,1,1)}else{pass(N,.5,1.15,.35,.8,1,1.1);pass(N*.6,.85,1.4,.22,.55,1,.9)}
+ const ribbon=(u,v,len,wd,al)=>{const st2=.012,n=Math.max(4,Math.round(len/st2)),c=[];let cu=u,cv=v;for(let i=0;i<=n;i++){c.push([cu,cv]);const d=flowDir(S,cu,cv,g);cu+=d[0]*st2+(R()-.5)*.003;cv+=d[1]*st2}
+  const Lt=[],Rt=[];for(let i=0;i<=n;i++){const t=i/n,a2=c[Math.min(n,i+1)],a0=c[Math.max(0,i-1)];let tx=a2[0]-a0[0],ty=a2[1]-a0[1];const m=Math.hypot(tx,ty)||1;tx/=m;ty/=m;
+   const hw=wd*Math.pow(1-t,.8)*(.45+.55*Math.min(1,t*5));Lt.push(F.to(c[i][0]-ty*hw,c[i][1]+tx*hw));Rt.push(F.to(c[i][0]+ty*hw,c[i][1]-tx*hw))}
+  const pth=new Path2D();pth.moveTo(Lt[0].x,Lt[0].y);Lt.forEach(p=>pth.lineTo(p.x,p.y));for(let i=Rt.length-1;i>=0;i--)pth.lineTo(Rt[i].x,Rt[i].y);pth.closePath();
+  const h=Math.floor(n/2),gr=x.createLinearGradient(Lt[h].x,Lt[h].y,Rt[h].x,Rt[h].y),f=.8+R()*.5;gr.addColorStop(0,rgba(col,.45*f,al));gr.addColorStop(.45,rgba(col,1.35*f,al));gr.addColorStop(.6,rgba(col,1.1*f,al));gr.addColorStop(1,rgba(col,.45*f,al));x.fillStyle=gr;x.fill(pth)};
+ if(S.flow==='crew'){pass(N*1.3,.55,1.3,.35,.8,1,1)}else{const K=Math.round(clamp(area*520,250,1100));for(let k=0;k<K;k++){const u=lerp(u0,u1,R()),v=lerp(v0,v1,R()),p=F.to(u,v);if(!x.isPointInPath(path,p.x,p.y))continue;ribbon(u,v,S.len*1.5*(.6+R()*.8),.012+R()*.014,.75+R()*.25)}
+  pass(N*.55,.55,1.2,.25,.6,1,1);pass(N*.4,.9,1.5,.18,.45,1,.85)}
  pass(N*.4,1.5,2.1,.12,.3,.9,.8,true);
  // depth shading
  x.globalCompositeOperation='multiply';
  const top=F.to(-.05,g.vT+.1),rg=x.createRadialGradient(top.x,top.y,s*.05,top.x,top.y,s*.95);rg.addColorStop(0,'rgba(255,255,255,1)');rg.addColorStop(1,'rgba(150,150,150,1)');x.fillStyle=rg;x.fill(path);
+ x.globalCompositeOperation='screen';const b0=F.to(0,g.vT+.05),b1=F.to(0,g.vT+.42),sg=x.createLinearGradient(b0.x,b0.y,b1.x,b1.y);sg.addColorStop(0,'rgba(255,240,220,0)');sg.addColorStop(.45,'rgba(255,240,220,.13)');sg.addColorStop(1,'rgba(255,240,220,0)');x.fillStyle=sg;x.fill(path);
  x.restore();
  // fade at sides (skin fade)
  if(S.fade&&!S.long){const p0=F.to(0,g.vc-.06),p1=F.to(0,g.vc+.22);const fg=x.createLinearGradient(p0.x,p0.y,p1.x,p1.y);fg.addColorStop(0,'rgba(0,0,0,1)');fg.addColorStop(1,`rgba(0,0,0,${clamp(1-.6*S.fade,.15,1)})`);x.globalCompositeOperation='destination-in';x.fillStyle=fg;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over'}
- const M=softMask(W,H,c=>{c.fillStyle='#000';c.fill(path)},3);x.globalCompositeOperation='destination-in';x.drawImage(M,0,0);x.globalCompositeOperation='source-over';
+ const M=softMask(W,H,c=>{c.fillStyle='#000';c.fill(path);c.globalCompositeOperation='destination-out';c.lineWidth=s*.035;c.lineJoin='round';c.strokeStyle='rgba(0,0,0,.6)';c.stroke(smooth(g.inner,false))},4);x.globalCompositeOperation='destination-in';x.drawImage(M,0,0);x.globalCompositeOperation='source-over';
  // wispy edge strands
  const n=g.P.length;x.lineCap='round';for(let k=0;k<n*3;k++){const i=k%n,p=g.P[i],q=g.P[(i+1)%n],t=R(),b=lp(p,q,t),f=F.of(b);const d=flowDir(S,f.u,f.v,g);
   x.beginPath();x.moveTo(b.x,b.y);let cu=f.u,cv=f.v;for(let j=0;j<5;j++){cu+=d[0]*.006+(R()-.5)*.004;cv+=d[1]*.006;const z=F.to(cu,cv);x.lineTo(z.x,z.y)}x.strokeStyle=rgba(col,.9+R()*.4,.25+R()*.3);x.lineWidth=lw*.7;x.stroke()}
@@ -391,7 +398,7 @@ function drawBeard(ctx,F,L,B,col){if(!B||B.id==='none')return;const W=ctx.canvas
    x.beginPath();x.moveTo(p.x,p.y);x.quadraticCurveTo(p.x+d.x/n*ln*.5+(R()-.5)*ln*.4,p.y+d.y/n*ln*.5,p.x+d.x/n*ln,p.y+d.y/n*ln);x.strokeStyle=rgba(col,.45+R()*1,.3+R()*.5);x.lineWidth=lw2*(.6+R()*.9);x.stroke()}}
  x.restore();
  x.globalCompositeOperation='destination-out';x.fill(lips);
- const M=softMask(W,H,c=>{c.fillStyle='#000';c.fill(path)},B.stub?7:4);x.globalCompositeOperation='destination-in';x.drawImage(M,0,0);
+ const M=softMask(W,H,c=>{c.fillStyle='#000';c.fill(path)},B.stub?7:6);x.globalCompositeOperation='destination-in';x.drawImage(M,0,0);
  ctx.save();ctx.globalCompositeOperation='multiply';ctx.drawImage(C,0,0);if(!B.stub){ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.4*B.dens;ctx.drawImage(C,0,0)}ctx.restore()}
 
 
