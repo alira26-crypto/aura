@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="20270101065114">
+<meta name="build" content="20270101065310">
 <title>AI Style Finder · Haircut &amp; Beard for Your Face Shape · Aura Studio Lahore</title>
 <meta name="description" content="Free AI Style Finder by Aura Studio, Lahore. Upload a photo or take a selfie: we detect your face shape and show which haircut and beard suit you, with a preview on your own photo. Private: your photo never leaves your phone.">
 <link rel="canonical" href="https://alira26-crypto.github.io/aura/site/ai-style.html">
@@ -234,8 +234,8 @@ footer a{color:var(--gold2)}
 
 <footer><div class="wrap"><a href="index.html">Aura Studio</a> · Ladies &amp; Gents Salon · New Garden Town, Lahore · <a href="brochure.html">Price brochure</a> · <a href="index.html#book">Book now</a></div></footer>
 
-<script src="data.js?v=20270101065114"></script>
-<script src="config.js?v=20270101065114"></script>
+<script src="data.js?v=20270101065310"></script>
+<script src="config.js?v=20270101065310"></script>
 <script type="module">
 const $=s=>document.querySelector(s);
 /* ---------- salon data ---------- */
@@ -519,7 +519,7 @@ function aiHint(){const m=$('#aiMsg');if(!m||st.aiBusy)return;const b=st.g!=='F'
 async function aiPhoto(){if(!st.L||st.aiBusy)return;const p=aiPrompt(),m=$('#aiMsg');if(!p){m.textContent='Pick a haircut or a beard style above first.';return}
  st.aiBusy=true;const btn=$('#btnAI');btn.disabled=true;const t0=Date.now(),tick=setInterval(()=>{m.textContent=`Making your AI photo… ${Math.round((Date.now()-t0)/1000)} s (usually 30–60 s)`},1000);
  try{const S=1024,k=Math.min(1,S/Math.max(base.width,base.height)),c=document.createElement('canvas');c.width=Math.round(base.width*k);c.height=Math.round(base.height*k);c.getContext('2d').drawImage(base,0,0,c.width,c.height);
-  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));const G=window._gradio||(window._gradio=await import('https://cdn.jsdelivr.net/npm/@gradio/client@1/dist/index.min.js'));
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));const G=window._gradio||(window._gradio=await import('https://cdn.jsdelivr.net/npm/@gradio/client@2.9.0/dist/index.min.js'));
   let last='';for(const sp of AI_SPACES){try{const cl=await G.Client.connect(sp.id);const r=await cl.predict('/infer',sp.args(G.handle_file(blob),p));let d=r.data&&r.data[0];if(Array.isArray(d))d=d[0];const url=d&&(d.url||(d.image&&d.image.url));if(!url)throw new Error('no image');
     const im=await createImageBitmap(await (await fetch(url)).blob());out.width=base.width;out.height=base.height;out.getContext('2d').drawImage(im,0,0,base.width,base.height);st.aiShown=true;paint();
     m.textContent='✨ AI photo ready. Use Before / After to compare. It is an AI preview; your barber will match it as closely as your hair allows.';last='';break}
